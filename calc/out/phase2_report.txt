@@ -1,0 +1,75 @@
+PHASE 2 MOTOR ELECTROMAGNETIC DESIGN (analytical; [C] unless labelled)
+============================================================================
+1. Slot/pole comparison (double-layer tooth coils)
+   Q/2p   kw1    LCM  Ct  force-mode  f_e@60km/h  coils  verdict
+   27/30  0.945   270   3       3         140 Hz    27   low force mode (noise)
+   36/32  0.945   288   4       4         150 Hz    36   good
+   36/40  0.945   360   4       4         187 Hz    36   good
+   36/42  0.933   252   6       6         197 Hz    36   lower kw
+   48/44  0.949   528   4       4         206 Hz    48   more coils to wind
+   54/48  0.945   432   6       6         225 Hz    54   more coils to wind
+   Selected 36/32: highest kw in the 36-coil group, force mode 4, cogging factor 4,
+   36 coils (practical for in-house winding), lowest iron frequency of the good options.
+
+2. Constrained grid search: 21717 feasible designs. Top 8 (score = cruise loss + 0.25 grade loss
+   + 4 W per kg active mass + 1.5 W per mm diameter above 226 + 40 W per kg magnet x relative cost):
+   grade  Ds  L  hm  Bt   hs  a  Nc  str  fill  R120mOhm  cruise loss  grade loss  active kg  score
+   N38UH  244 46 3.0 1.70 29 2   8   9  0.40    19.6       204 W       475 W     9.72      421
+   N38UH  238 46 3.0 1.70 28 4  17   4  0.40    23.2       206 W       515 W     9.21      422
+   N38UH  242 46 3.0 1.70 27 4  17   4  0.40    23.4       203 W       502 W     9.28      422
+   N38UH  246 46 3.0 1.70 26 4  17   4  0.40    23.5       199 W       489 W     9.34      422
+   N38UH  242 46 3.0 1.70 30 2   8   9  0.40    19.5       206 W       481 W     9.75      422
+   N38UH  242 44 3.0 1.70 30 2   9   8  0.40    23.9       205 W       502 W     9.34      423
+   N38UH  242 44 3.0 1.70 30 4  18   4  0.40    23.9       205 W       502 W     9.34      423
+   N38UH  236 46 3.0 1.70 29 4  17   4  0.40    23.2       209 W       522 W     9.24      423
+
+3. Selected design: main dimensions
+   Stator OD 244.0 mm, ID 167.2 mm, stack 46 mm, 35W300 0.35 mm
+   Air gap 0.70 mm, magnets N38UH 3.0 mm thick x 19.94 mm wide x 46 mm long, 32 pcs
+   Rotor ring inner diameter 251.40 mm, magnetic thickness needed 5.79 mm
+   Tooth width 12.13 mm, slot depth 29.0 mm, slot opening 3.5 mm, stator yoke 6.90 mm
+   Slot width at tip 8.73 mm, at bottom 3.66 mm, net area 160 mm2
+   Air-gap flux density 0.930 T at 20 C, 0.863 T at 80 C; Carter 1.028
+
+4. Winding
+   kw1 0.9452; 12 coils per phase, 2 parallel path(s), 6 coils in series per path
+   Turns per coil 8 (exact need 8.34); series turns per phase 48
+   Conductor per turn: 9 strands x 0.75 mm bare, 3.98 mm2; copper fill 0.397
+   Mean turn 135.0 mm, end-turn overhang 5.1 mm per side
+   Phase resistance 14.0 mOhm at 20 C, 19.6 mOhm at 120 C (line-line = 2x)
+   Coil phase by tooth (tooth 1..36; '-' = wound in reverse):
+      1:+A  2:-A  3:-C  4:+C  5:-C  6:-B  7:+B  8:-B  9:-A 10:+A 11:-A 12:-C
+     13:+C 14:-C 15:-B 16:+B 17:-B 18:-A 19:+A 20:-A 21:-C 22:+C 23:-C 24:-B
+     25:+B 26:-B 27:-A 28:+A 29:-A 30:-C 31:+C 32:-C 33:-B 34:+B 35:-B 36:-A
+   Pattern: four identical 9-tooth sectors, each A(-+-) C(-+-) B(-+-). Electrical sequence of the
+   physical layout is A-C-B; connect terminals so the controller sees A-B-C for forward rotation.
+
+5. Motor constants
+   Ke 0.5412 V/(rad/s) phase peak at 80 C (target 0.5639); 0.5831 at 20 C; 0.5132 at 120 C
+   Ke line-line 98.2 V peak per 1000 rpm (69.4 V rms)
+   Kt 0.8117 Nm/A phase peak (1.1480 Nm/A rms)
+   PM flux linkage 33.82 mWb; pole pairs 16
+   Inductance Ld = Lq: magnetizing 30 uH, slot 23 uH, total 79 uH (+-30 %)
+   Characteristic current lam/L 428 A peak
+
+6. Operating points (winding 120 C, magnets 80 C unless stated)
+   point                             T Nm   rpm   Iq A   Id A  Vreq/Vavail  Pcu W  Pfe W  Prot W  Pmech W  eff %  Bt T
+   Nameplate 1500 W at 60 km/h       25.5   562   31.4    0.0  32.5/39.5     29     93      9      12   91.3  1.58
+   Cruise 60 km/h two up (2.5 kW)    42.2   562   52.0    0.0  33.1/39.5     79     93     19      12   92.4  1.58
+   Cruise 60 km/h, cold motor        42.2   562   48.8    0.0  34.8/39.5     54    106     17      12   92.9  1.68
+   Cruise 50 km/h two up             32.9   468   40.5    0.0  27.4/39.5     48     74      9       9   92.0  1.58
+   10 % grade 30 km/h two up         95.8   281  118.0    0.0  18.7/39.5    409     39     22       5   85.6  1.58
+   Peak torque at corner speed      175.0   164  215.6    0.0  14.3/39.5   1364     21     24       3   68.0  1.60
+   Peak torque at standstill        175.0     5  215.6    0.0   4.5/39.5   1364      1      0       0    6.3  1.60
+   Top speed cap, full pack, cold    42.2   562   48.9    0.0  34.8/48.0     54    106     17      12   92.9  1.68
+
+7. Demagnetization check (current fully on the negative d-axis)
+   Peak phase current on -d axis            magnet 150 C, Id  216 A -> |H|  272 kA/m vs knee  627 kA/m: OK (limit  533)
+   Three-phase short transient 2 x lam/L    magnet 120 C, Id  856 A -> |H|  620 kA/m vs knee  896 kA/m: OK (limit  761)
+   Rotor temperature must stay below 120 C in service (checked in Phase 3).
+
+8. Masses and other data
+   Magnets 0.66 kg, teeth 4.72 kg, stator yoke 1.27 kg, copper 1.37 kg, rotor ring (magnetic part) 1.69 kg, active total 9.72 kg
+   Cogging fundamental period 1.25 deg mechanical (288 cycles per revolution)
+   Hall sensors in slot openings after teeth [1, 4, 7]: 0/120/240 deg electrical
+   Flags: none

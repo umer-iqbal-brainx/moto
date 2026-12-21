@@ -1,0 +1,22 @@
+{
+  "Vds_hs_peak_V": 107.812066743,
+  "Vds_ls_peak_V": 99.1010395,
+  "bus_peak_V": 106.917,
+  "bus_min_V": 70.8089161,
+  "Vgs_hs_die_max_V": 14.945934499999993,
+  "Vgs_hs_die_min_V": -0.170943654,
+  "Vgs_ls_die_max_V": 15.0529194993,
+  "Vgs_ls_die_min_V": -1.102858831,
+  "Vgs_ls_during_hs_turn_on_max_V": 2.034268300000001,
+  "hs_peak_current_turn_on_A": 429.599528,
+  "diode_recovery_A": 213.59952800000002,
+  "hs_share_min_max_A": [
+    54.011218,
+    54.011218
+  ],
+  "hs_turnon_rise_ns": 26.64138899999999,
+  "hs_turnoff_fall_ns": 150.00000000000026,
+  "deadtime_margin_ns": 265.17592000000036,
+  "hs_gate_below_2V5_after_cmd_ns": 825.801,
+  "pass": true
+}

@@ -1,0 +1,70 @@
+PHASE 5 CONTROLLER POWER STAGE ([C] unless labelled; Tamb 50 C)
+==============================================================================
+MOSFET IPB048N15N5ATMA1 150 V, Rds(on) 4.8 mOhm max at 25 C [S]; Qg 80 nC, Qrr 166 nC [A]
+Gate driver UCC27712 1.8 A / 2.8 A [S]; PWM 16 kHz, dead time 1000 ns, gate 15 V
+
+1. MOSFET losses and temperatures for 3 and 4 parallel FETs per switch
+   --- 3 FETs per switch (18 total) ---
+   Cruise 60 km/h two up              Iph    37 A rms  M 0.92  per FET  1.3 W (cond 0.6, sw 0.5)  total    23 W  case  60.6 C  Tj  67.7 C  OK [continuous]
+   10 % grade 30 km/h two up          Iph    83 A rms  M 0.52  per FET  4.1 W (cond 2.4, sw 1.0)  total    75 W  case  82.5 C  Tj 105.3 C  OK [18.3 min]
+   Peak torque                        Iph   159 A rms  M 0.40  per FET 11.5 W (cond 8.2, sw 1.8)  total   208 W  case  73.1 C  Tj 136.5 C  HOT [60 s]
+   Peak torque at standstill (stall)  Iph   159 A rms  M 0.13  per FET 33.0 W (cond 25.0, sw 5.7)  total   595 W  case  61.3 C  Tj 142.8 C  HOT [1 s]
+   --- 4 FETs per switch (24 total) ---
+   Cruise 60 km/h two up              Iph    37 A rms  M 0.92  per FET  1.0 W (cond 0.3, sw 0.5)  total    23 W  case  60.3 C  Tj  65.6 C  OK [continuous]
+   10 % grade 30 km/h two up          Iph    83 A rms  M 0.52  per FET  2.8 W (cond 1.4, sw 0.9)  total    68 W  case  79.5 C  Tj  95.0 C  OK [18.3 min]
+   Peak torque                        Iph   159 A rms  M 0.40  per FET  7.4 W (cond 4.6, sw 1.7)  total   178 W  case  70.9 C  Tj 111.6 C  OK [60 s]
+   Peak torque at standstill (stall)  Iph   159 A rms  M 0.13  per FET 21.0 W (cond 14.0, sw 5.2)  total   505 W  case  60.9 C  Tj 112.8 C  OK [1 s]
+   Locked rotor: firmware clamps to 80 A after 1 s below 0.3 km/h (review 3: 5 K/W FET-to-case). Creeping at 0.3-1 km/h
+   (hill start) counts at 40 % because the current moves between legs (electrical period under 1.5 s), so 2.5 s.
+   -> Selected: 4 FETs per switch (24 MOSFETs). Tj limit used: 135 C (175 C rating, 40 K margin)
+   Controller efficiency at cruise: 98.9 % (incl. 6 W logic and shunt losses)
+   Switching transitions: turn-on 76 ns, turn-off 80 ns per FET
+
+2. DC-link capacitor ripple current
+   Cruise 60 km/h two up               20.5 A rms [continuous]
+   10 % grade 30 km/h two up           51.9 A rms [18.3 min]
+   Peak torque                         93.4 A rms [60 s]
+   Bank: 6 x 100 uF 450 V PP film, 27.4 A each listed, 13.7 A each used (50 % derating) = 82 A rms capability; no electrolytics
+   Margin over the 18.3 min grade case: 1.58x; over peak (60 s): 0.88x
+   Bulk capacitance 600 uF; switching ripple voltage about 2.19 V peak at peak torque
+   Battery-lead resonance 6.5 kHz, damping ratio 0.55 (battery resistance damps it). Peak 60 s relies on the listed rating: 1.76x, film thermal time constant is minutes
+   BMS opens during full regen: bus peaks 93.2 V in the SIL model (hardware trip 96 V, film 450 V, FETs 150 V)
+   Voltage rating: 450 V film, 250 V MLCC for an 87.6 V bus
+
+   Hardware OC at high duty (review 3): low-side shunts see phase current only while the low FET conducts.
+   At 95 % duty the low-side window is 3.1 us (> 3 x 1 us comparator filter), so a trip is seen within one PWM period: overshoot 35 A, worst current at trip about 324 A
+   Magnet demag (phase 2): safe to 856 A at 120 C. FETs: 4 x IPB048N15N5 pulse rating far above 330 A. A hard B+ to
+   phase short with the high FET on bypasses the shunts: covered by the 80 A main fuse (125 V DC, 3 kA)
+
+3. Current sensing (3 low-side shunts + STM32G431 internal PGA)
+   Shunt 0.25 mOhm (2 x 0.5 mOhm parallel), gain 16: full scale +-400 A (peak demand 225 A)
+   Resolution 195 mA per LSB (12-bit)
+   Shunt power (total per phase, shared by 2 x 10 W parts): peak 3.2 W (60 s), grade 0.9 W, stall 6.3 W (1 s, then the firmware clamps to 80 A)
+   Hardware overcurrent trip: 280 A peak (2 x LM339 window comparators on all 3 phases + bus OV -> TIM1 BKIN, CPU-independent)
+   Software limits: phase 225 A peak, battery 55 A
+
+4. Gate drive and bootstrap
+   Gate charge per switch 920 nC; total gate-drive power 1.32 W (88 mA at 15 V)
+   Bootstrap cap >= 18.40 uF for 0.5 V droop with 10x margin -> 2 x 10 uF 25 V X7R (20 uF fitted); diode ES1D (200 V, 1 A)
+   UCC27712: 4 FETs x (10 nF + Qg) per output at 16 kHz and 12 V: about 0.37 W, about 40 K rise in SOIC-8 [E]; measure its case temperature in the enclosure at the grade test (limit 125 C).
+   Gate resistors: 4.7 Ohm per FET turn-on; 1 Ohm + MBR0540 Schottky turn-off path; 10 nF + 10 kOhm gate-source
+   Max duty with SVPWM limited to 95 % keeps the bootstrap refreshed every PWM period
+   15 V rail load about 168 mA -> 100 V+ input buck rated >= 300 mA (LM5164 1 A or LM5169 class)
+
+5. Protection thresholds (hardware H / firmware F)
+   bus_overvoltage_hw_V             96.0
+   bus_overvoltage_fw_V             92.0
+   regen_taper_start_V              86.0
+   regen_zero_V                     89.5
+   bus_undervoltage_fw_V            67.2
+   undervoltage_derate_start_V      70.0
+   phase_oc_hw_A                    280.0
+   phase_limit_fw_A                 225.0
+   batt_limit_fw_A                  55
+   fet_temp_derate_start_C          85.0
+   fet_temp_cut_C                   105.0
+   motor_temp_derate_start_C        125.0
+   motor_temp_cut_C                 140.0
+   throttle_valid_V                 [0.8, 4.2]
+   throttle_off_V                   1.0
+   Bus capacitors and MOSFETs see at most 96 V before the hardware trip (MOSFET 150 V, caps 160/250 V).

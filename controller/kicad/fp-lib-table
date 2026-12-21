@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "cd70_ctrl")(type "KiCad")(uri "${KIPRJMOD}/cd70_ctrl.pretty")(options "")(descr "CD70 controller footprints"))
+)

@@ -1,0 +1,67 @@
+PHASE 3 THERMAL AND MECHANICAL CHECKS ([C] unless labelled; ambient 50 C, solar 40 W)
+==============================================================================
+Shell OD 273 mm, shell width 74 mm, external area 0.213 m2 [C]
+
+1. Steady state
+   Nameplate 1500 W, 60 km/h                  winding  92.2 C  stator  91.8  rotor  68.5  shell  68.0  -> PASS
+   Cruise 2.5 kW, 60 km/h two up              winding 108.4 C  stator 106.7  rotor  74.5  shell  73.8  -> PASS
+   Cruise 50 km/h two up                      winding  93.6 C  stator  92.7  rotor  70.1  shell  69.6  -> PASS
+   10 % grade at 30 km/h (if held forever)    no steady state below 400 C -> not continuous; time limit in section 3
+   (h_conv at 60 km/h 40 W/m2K, winding-to-stator 32.3 W/K, gap 2.0 W/K)
+
+2. Sensitivity of cruise (2.5 kW, 60 km/h) to the uncertain inputs
+   internal h 15 W/m2K (poor stirring)                  winding 114.3 C  rotor  74.7 C  PASS
+   internal h 30 W/m2K (baseline)                       winding 108.4 C  rotor  74.5 C  PASS
+   internal h 50 W/m2K (with stirring fins on covers)   winding 102.7 C  rotor  74.3 C  PASS
+   external shielding 0.4 (heavy mudguard / panniers)   winding 118.3 C  rotor  83.9 C  PASS
+   external shielding 0.8 (open wheel)                  winding 102.9 C  rotor  69.2 C  PASS
+
+3. Transient duty (start from steady cruise at 50 km/h two up)
+   10 % grade at 30 km/h two up: winding reaches 160 C after 18.3 min [C]
+   Review 3 firmware limits (hall ICs 150 C): derate starts at 125 C after 6.3 min of the 10 % grade; full derate 140 C, hard stop 150 C
+   Peak torque 175 Nm (launch / steep ramp): winding reaches 160 C after 116 s [C]
+   Peak torque starting from hot cruise: 66 s [C]
+   -> Controller must derate on the winding NTC and model I2t (Phase 6). Review 3: limits set so the hall ICs
+      (A1220, 150 C max) are never exceeded: linear derate 125 to 140 C winding, hard stop 150 C.
+      No design case exceeds 108 C, so these limits cost no rated performance.
+
+4. Mechanical checks
+   Axle 42CrMo4 Q+T, yield 785 MPa [S typical]. Rear 190 kg x 3.0 dynamic; peak torque 175 Nm, shock 262 Nm. Double-D section approximated as a round of the flat width.
+     Bearing seat d20, solid (brake side)             von Mises   333 MPa, safety  2.4
+     Bearing seat d20, 13 mm cable bore               von Mises   406 MPa, safety  1.9
+     DD18 hollow, both plates sharing shock torque    von Mises   281 MPa, safety  2.8
+     DD18 hollow, ONE plate carrying peak torque      von Mises   370 MPa, safety  2.1
+     DD18 hollow, ONE plate carrying shock torque     von Mises   550 MPa, safety  1.4
+     Centre d28 with 13 mm cable cross hole, shock torque: tau   218 MPa, safety  2.1 (d25 gave 1.3, rejected)
+     Centre d28 / 13 bore / 13 cross hole, bending + shock torque, Kt 2.0: von Mises   456 MPa, safety  1.7
+     Seat fillet R0.8 ground (Kt 1.75/1.4), hollow d20, mean 117 MPa:
+       10^7 road + 90 Nm reversed: alternating 145 MPa vs Se 334 -> Goodman safety 1.81
+       10^5 peak launches 175 Nm reversed: alternating 202 MPa vs 461 -> Goodman safety 1.79
+     Rare overload 3 g + shock torque: nominal 406 MPa (safety 1.93), local at the fillet 710 MPa (local yield only, ductile). Fillet rolling, if the shop has the tool, adds margin.
+     Axle nut DIN 985 M20x1.5-8, 80 Nm -> clamp 20 kN. Hollow M20x1.5 thread (13 bore): 144 MPa, safety 5.5
+     Distance collar C45, contact face d26/d20.2 on the 6204 inner ring: 95 MPa, safety 3.7 (inner ring face hardened, no issue)
+     Clamp path: nut > washer > dropout > torque plate > [brake panel boss] > collar > bearing inner ring > d26 shoulder relief.
+     Stock brake-panel boss (cast Al, d32 assumed, bored 12 -> 20.2): 41 MPa vs about 150 MPa (ADC12) -> safety 3.6. If the measured boss is under d28, fit a steel sleeve instead.
+     Axle slip in the open slot: 2 sides x 2 faces x mu 0.15 x 20 kN = 12.0 kN vs rear braking 1.5 kN -> safety 8.1. No chain, so no adjuster; paint witness marks at the slot.
+     Nut thread engagement: 20 mm full-round thread (DD stops past the dropout): stripping 32 MPa (0.71 kept as margin) vs 0.6 x 640 MPa
+     Seals run on the collars (TC 28x40x7), never in the clamp path.
+     Rule: both torque plates must be fitted and torqued. One loose plate still keeps safety >= 2 at peak torque.
+     (Rejected earlier: torque through 14 mm flats alone, safety 1.1; M16 end too thin for a 10 mm cable bore.)
+     -> Dropout and torque-plate slots: 18 mm. Dropouts are part of the new swingarm (integration/build_swingarm.py).
+   Cable bore 13 mm: 3 x PTFE 10 AWG (OD 4.1) + sensor cable (OD 5.0): needs 12.1 mm, area fill 45 % -> FITS
+     (3 x 6 mm2 silicone, OD 6.0, would need 14.5 mm: does NOT fit. Rejected.)
+     Lead heating at 83 A rms: 35 W/m; PTFE 0.25 mm wall on the axle bore, about 1 K.m/W -> about 35 K above the axle [E]. Rated 260 C: OK. Verify on the first motor (thermocouple on a lead).
+     Threading (review 3): the bore/cross-hole edge is radiused R2 and polished. Pull one cable at a time with a steel pull
+     wire: sensor cable first, then the three PTFE leads with silicone grease. Trial-pull on the first axle before the stator
+     is fitted (acceptance step). Sensor cable: 6-core shielded, PTFE-insulated, rated 200 C, OD 5.0 max.
+     Leads are PTFE from the winding to a crimped, adhesive-lined splice 250 mm outside the axle, then 10 mm2 harness.
+   Torque plates: bolt r 80 mm, horizontal lever 69.3 mm; worst case one plate 3.8 kN. Plate 8 mm S355 root section 34 mm: 147 MPa, safety 2.4
+   Spider key 8x7x32 in a C45 insert: hub-side pressure 260 MPa at shock torque vs 0.9 x 430 = 387 MPa (static); Loctite 648 on the insert bore carries torque in parallel. Axial stop: M6 cone-point set screw into a dimple in the key.
+   Bearing 6204-2RS (20x47x14): C 13.5 kN [S SKF catalogue], P 1210 N, L10 2,471 thousand km
+   Bearing 6205-2RS (25x52x15): C 14.8 kN [S SKF catalogue], P 1210 N, L10 3,255 thousand km
+   Magnets: centrifugal 20 N per magnet at 91 km/h pushes INTO the ring (outer rotor), so retention is inherent
+   Magnet tangential load 66 N -> adhesive shear 0.072 MPa vs about 10 MPa for structural acrylic/epoxy: safety > 100. Backup: glass-epoxy spacers between magnets + end retaining ring
+   Unbalanced magnetic pull at 0.15 mm eccentricity: about 214 N (bearings and axle sized above cover it)
+   Brake: one stop from 60 km/h two up = 38 kJ, about 15 kJ at the rear drum without regen.
+     Shell (5.5 kg Al) temperature rise per stop: 3.1 K. Drum liner: grey cast iron HT250, 110 mm ID [M B1].
+     Max rear brake torque about 316 Nm (mu 0.6 x rear load): liner-to-casting key and cover bolts sized for 2x this

@@ -1,0 +1,25 @@
+from,to,gauge,colour,fuse,note
+Battery + (BMS P+),Main fuse 80 A,10 mm2 silicone,Red,"80 A, 125 V DC, >= 3 kA: Littelfuse 0MBB080 (MBB)",Fuse within 150 mm of the battery. NOT a MIDI/ANL (32 V DC parts)
+Main fuse 80 A,Anti-spark connector Amass AS150 (+),10 mm2 silicone,Red,,Anti-spark: pre-charges the 0.6 mF bus. Do not use XT90-S at 88 V
+Anti-spark connector (+),Controller B+ (M6 lug),10 mm2 silicone,Red,,
+Battery - (BMS P-),Controller B- (M6 lug),10 mm2 silicone,Black,,
+Controller U/V/W (M6 lugs),"Motor leads U/V/W (8 mm bullets, heat shrink)",10 mm2 silicone to a crimped adhesive-lined splice 250 mm outside the axle; motor side 3 x PTFE 10 AWG (M22759/12-10) through the axle,Yellow / Green / Blue,,"Never swap phase wires to fix direction: use the controller CLI (learn, spin, confirm / swap, save). See production/test-procedures.md section 5"
+Motor sensor cable,Controller J5 (6-pin),6 x 0.35 mm2 shielded,"Red 5V, Black GND, Yellow HA, Green HB, Blue HC, White NTC",,Shield to controller GND only
+Battery + (after main fuse),Key switch,1.0 mm2,Red/White,2 A,Stock CD 70 ignition switch can be reused if rated 100 V DC; otherwise replace (check)
+Key switch out,Controller J3-1 KSI,1.0 mm2,Orange,,Controller power on
+Key switch out,DC-DC 72/12 V enable pin (or input relay),1.0 mm2,Orange,,Main DC-DC is off with the key off
+Battery + (after main fuse),DC-DC 72 V -> 12 V 10 A input,1.5 mm2,Red,5 A,"NON-isolated (12 V negative = B-), 40-120 V input"
+Battery + (after main fuse),Always-on DC-DC 72 V -> 12 V 0.5 A (alarm only),0.5 mm2,Red/Green,1 A,"Non-isolated, 40-120 V input, no-load current < 2 mA; feeds the alarm with the key off"
+DC-DC 12 V out,12 V fuse box,2.5 mm2,Red/Blue,15 A,"Lights, horn, indicators, brake light"
+12 V fuse box,Headlight / tail / indicators / horn,stock CD 70 loom,stock,per circuit,Replace 6 V bulbs with 12 V LED if the bike is 6 V (E1-E4)
+Front brake lever switch + rear pedal switch,Brake light + controller J3-6 BRK_H,0.5 mm2,Green/Yellow,,12 V when braking: brake light and regen together
+"Throttle (hall, 3-wire)","Controller J3-3 5V, J3-2 GND, J3-4 THR",0.35 mm2,"Red, Black, Green",,Hall throttle 0.8-4.2 V
+3-speed switch,"Controller J3-7 SPD_L, J3-8 SPD_H, GND",0.35 mm2,"Brown, Purple, Black",,Middle position = mode 2
+P (park) button,"Controller J3-10, GND",0.35 mm2,White,,"Momentary, normally open"
+Reverse switch,"Controller J3-9, GND",0.35 mm2,Grey,,
+Cruise button,"Controller J3-11, GND",0.35 mm2,Pink,,Momentary
+Side stand switch,"Controller J3-12, GND",0.35 mm2,Black/White,,Closed = stand down
+Alarm module lock output,Controller J3-13 THEFT_IN,0.35 mm2,Blue/White,,Low = locked
+Display one-wire,Controller J3-15 DISP_LINE,0.35 mm2,Blue,,Match protocol to the chosen cluster
+Speed sensor output,Controller J3-14 SPD_OUT (optional),0.35 mm2,Brown/White,,1 pulse per wheel revolution
+Charger port (3-pin XLR or Anderson SB50),BMS charge port C- / P+,4 mm2,Red / Black,10 A,LiFePO4 87.6 V charger

@@ -1,0 +1,90 @@
+* half bridge, 4 parallel FETs per switch
+.subckt FET d g s
+Rg g gi 1.0
+Mint di gi si si NCH W=1 L=1
+.model NCH NMOS(LEVEL=1 VTO=3.8 KP=33 LAMBDA=0.001)
+Rd d di 6.0m
+Rs si s 1.0m
+Cgs gi si 5.8n
+Cgd gi di 213p
+Cds di si 600p
+Dbody s d DB
+.model DB D(IS=1e-11 N=1.05 RS=2m TT=60n CJO=1.5n VJ=0.8 M=0.5 BV=160)
+.ends FET
+Vbat bat 0 88.0
+Lbat bat bus 20n
+Rbat bus busb 5m
+Cfilm busb 0 10u
+Lel busb el1 15n
+Rel el1 el2 15m
+Cel el2 0 660u
+Lloop busb vp 1.2e-08
+Cmlcc vp 0 3u
+Vhs_cmd hcmd 0 PULSE(0 1 0.5u 5n 5n 5e-06 20u)
+Vls_cmd lcmd 0 PULSE(0 1 6.5000000000000004e-06 5n 5n 4e-06 20u)
+Bho ho_i sw V = 15*V(hcmd)
+Rho ho_i ho 5.4
+Blo lo_i 0 V = 15*V(lcmd)
+Rlo lo_i lo 5.4
+.model DS D(IS=2e-7 N=1.0 RS=0.5 CJO=10p)
+Rgh0 ho gh0 4.7
+Dgh0 gh0 gho0 DS
+Rgho0 gho0 ho 1.0
+Dgl0 gl0 glo0 DS
+Rglo0 glo0 lo 1.0
+Lsh0 sw_s0 sw 1n
+Xh0 vp gh0 sw_s0 FET
+Cgsh0 gh0 sw_s0 1e-08
+Rgl0 lo gl0 4.7
+Lsl0 ls_s0 0 1n
+Xl0 sw gl0 ls_s0 FET
+Cgsl0 gl0 ls_s0 1e-08
+Rgh1 ho gh1 4.7
+Dgh1 gh1 gho1 DS
+Rgho1 gho1 ho 1.0
+Dgl1 gl1 glo1 DS
+Rglo1 glo1 lo 1.0
+Lsh1 sw_s1 sw 1n
+Xh1 vp gh1 sw_s1 FET
+Cgsh1 gh1 sw_s1 1e-08
+Rgl1 lo gl1 4.7
+Lsl1 ls_s1 0 1n
+Xl1 sw gl1 ls_s1 FET
+Cgsl1 gl1 ls_s1 1e-08
+Rgh2 ho gh2 4.7
+Dgh2 gh2 gho2 DS
+Rgho2 gho2 ho 1.0
+Dgl2 gl2 glo2 DS
+Rglo2 glo2 lo 1.0
+Lsh2 sw_s2 sw 1n
+Xh2 vp gh2 sw_s2 FET
+Cgsh2 gh2 sw_s2 1e-08
+Rgl2 lo gl2 4.7
+Lsl2 ls_s2 0 1n
+Xl2 sw gl2 ls_s2 FET
+Cgsl2 gl2 ls_s2 1e-08
+Rgh3 ho gh3 4.7
+Dgh3 gh3 gho3 DS
+Rgho3 gho3 ho 1.0
+Dgl3 gl3 glo3 DS
+Rglo3 glo3 lo 1.0
+Lsh3 sw_s3 sw 1n
+Xh3 vp gh3 sw_s3 FET
+Cgsh3 gh3 sw_s3 1e-08
+Rgl3 lo gl3 4.7
+Lsl3 ls_s3 0 1n
+Xl3 sw gl3 ls_s3 FET
+Cgsl3 gl3 ls_s3 1e-08
+Iload sw 0 216.0
+Csw sw 0 200p
+Rdamp_ho ho_i sw 10k
+Chs ho sw 100p
+Cls lo 0 100p
+.options method=gear reltol=2e-3 abstol=1e-5 vntol=1e-4 itl4=500 gmin=1e-10 rshunt=1e9
+.tran 0.2n 12u 0 0.5n
+.control
+run
+set wr_singlescale
+wrdata /Users/brainxtechnologies/testing_projects/moto/calc/spice/hb_out.txt v(vp) v(sw) v(xh0.gi) v(xh0.si) v(xl0.gi) v(xl0.si) i(Lloop) i(Lsh0) i(Lsl0) i(Lsh1) i(Lsl1) i(Lsh2) i(Lsl2) i(Lsh3) i(Lsl3)
+.endc
+.end

@@ -1,0 +1,100 @@
+{
+  "fets_per_switch": 4,
+  "fet": {
+    "mpn": "IPB048N15N5ATMA1",
+    "Vds": 150,
+    "Rds25_max": 0.0048,
+    "k_T125": 1.85,
+    "Qg": 8e-08,
+    "Qsw": 2.8e-08,
+    "Vplateau": 5.5,
+    "Rg_int": 1.0,
+    "Qrr": 1.66e-07,
+    "Qoss": 2.25e-07,
+    "Rth_jc": 0.5,
+    "Vf_diode": 0.9
+  },
+  "driver": {
+    "mpn": "UCC27712",
+    "I_src": 1.8,
+    "I_snk": 2.8,
+    "R_on_src": 5.0,
+    "R_on_snk": 2.5,
+    "UVLO": 8.9
+  },
+  "f_sw_Hz": 16000.0,
+  "dead_time_s": 1e-06,
+  "R_shunt_ohm": 0.00025,
+  "opamp_gain": 16.0,
+  "I_full_scale_A": 399.99999999999994,
+  "cap_ripple_A": {
+    "Cruise 60 km/h two up": 20.48512336799779,
+    "10 % grade 30 km/h two up": 51.874795174335304,
+    "Peak torque": 93.36106145313732
+  },
+  "cap_bank": {
+    "film": [
+      6,
+      "100uF 450V PP C4AQGBW6100P3MK"
+    ],
+    "elco": [
+      0,
+      "none"
+    ]
+  },
+  "protection": {
+    "bus_overvoltage_hw_V": 96.0,
+    "bus_overvoltage_fw_V": 92.0,
+    "regen_taper_start_V": 86.0,
+    "regen_zero_V": 89.5,
+    "bus_undervoltage_fw_V": 67.2,
+    "undervoltage_derate_start_V": 70.0,
+    "phase_oc_hw_A": 280.0,
+    "phase_limit_fw_A": 225.0,
+    "batt_limit_fw_A": 55,
+    "fet_temp_derate_start_C": 85.0,
+    "fet_temp_cut_C": 105.0,
+    "motor_temp_derate_start_C": 125.0,
+    "motor_temp_cut_C": 140.0,
+    "throttle_valid_V": [
+      0.8,
+      4.2
+    ],
+    "throttle_off_V": 1.0
+  },
+  "eta_ctrl_cruise": 0.9892324901478289,
+  "temps": {
+    "3_Cruise 60 km/h two up": {
+      "Tj": 67.7,
+      "Tcase": 60.6
+    },
+    "3_10 % grade 30 km/h two up": {
+      "Tj": 105.3,
+      "Tcase": 82.5
+    },
+    "3_Peak torque": {
+      "Tj": 136.5,
+      "Tcase": 73.1
+    },
+    "3_Peak torque at standstill (stall)": {
+      "Tj": 142.8,
+      "Tcase": 61.3
+    },
+    "4_Cruise 60 km/h two up": {
+      "Tj": 65.6,
+      "Tcase": 60.3
+    },
+    "4_10 % grade 30 km/h two up": {
+      "Tj": 95.0,
+      "Tcase": 79.5
+    },
+    "4_Peak torque": {
+      "Tj": 111.6,
+      "Tcase": 70.9
+    },
+    "4_Peak torque at standstill (stall)": {
+      "Tj": 112.8,
+      "Tcase": 60.9
+    }
+  }
+}

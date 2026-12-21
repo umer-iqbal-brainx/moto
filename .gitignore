@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+firmware/build/
+*.o
+*-backups/
+fp-info-cache
+*.lck
+_autosave-*

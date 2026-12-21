@@ -1,0 +1,55 @@
+{
+  "steady": {
+    "Nameplate 1500 W, 60 km/h": {
+      "winding": 92.2,
+      "stator": 91.8,
+      "spider": 90.5,
+      "air": 76.6,
+      "rotor/magnets": 68.5,
+      "shell": 68.0
+    },
+    "Cruise 2.5 kW, 60 km/h two up": {
+      "winding": 108.4,
+      "stator": 106.7,
+      "spider": 104.8,
+      "air": 85.8,
+      "rotor/magnets": 74.5,
+      "shell": 73.8
+    },
+    "Cruise 50 km/h two up": {
+      "winding": 93.6,
+      "stator": 92.7,
+      "spider": 91.4,
+      "air": 78.0,
+      "rotor/magnets": 70.1,
+      "shell": 69.6
+    },
+    "10 % grade at 30 km/h (if held forever)": "no steady state (runaway)"
+  },
+  "t_grade10_min": 18.275,
+  "t_grade10_to_derate_min": 6.341666666666667,
+  "t_peak_s": 115.5999999999977,
+  "t_peak_hot_s": 66.10000000000052,
+  "shell_od_mm": 273.40000000000003,
+  "shell_width_mm": 74.19518891068422,
+  "ring_t_mm": 6.0,
+  "axle": {
+    "bearing_seat_d_mm": 20,
+    "outboard_d_mm": 20,
+    "dd_flats_mm": 18,
+    "thread": "M20x1.5",
+    "cable_bore_mm": 13,
+    "span_dropout_mm": 169.2,
+    "span_bearing_mm": 76.2,
+    "cross_hole_z_mm": -21.0,
+    "centre_section_safety": 1.72192785376423,
+    "fillet_goodman_safety": 1.7927447044278753,
+    "nut_torque_Nm": 80.0,
+    "lead": "3 x M22759/12-10 PTFE 10 AWG",
+    "bore_fill_pct": 44.63313609467457,
+    "nut_clamp_kN": 20.0,
+    "center_d_mm": 28,
+    "material": "42CrMo4 Q+T"
+  },
+  "bearings": "6204-2RS both sides (6205-2RS option on brake side)"
+}

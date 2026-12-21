@@ -1,0 +1,141 @@
+section,qty_per_vehicle,part,mpn_or_drawing,alternate,source,verification
+motor,126,Stator lamination 35W300 0.35 mm,CUSTOM (die from stator_lamination.dxf),,"Baosteel / Shougang 35W300 coil, stamped locally or in China",CUSTOM
+motor,32,"Magnet N38UH arc R122.70/R125.70 x 9.34 deg x 46 mm, NiCuNi",CUSTOM to magnet.dxf,,Ningbo / Baotou magnet makers (China),CUSTOM
+motor,1.6 kg,Enamelled copper wire 0.75 mm grade 2 class H,Generic IEC 60317-13,,Pakistan (Lahore wire mills) or China,TO VERIFY
+motor,1,"Cast wheel A356-T6 (barrel, rim 1.85x17, spokes)",CUSTOM cast_wheel.step,,Low-pressure die caster (China or Pakistan auto-parts casters),CUSTOM
+motor,1,Brake cover A356 with HT250 drum liner,CUSTOM brake_cover.step / drum_liner_HT250.step,,Caster,CUSTOM
+motor,1,Rotor ring 10#/Q235 tube 251.40 ID x 263.40 OD x 52,CUSTOM rotor_ring.step,,Machine shop,CUSTOM
+motor,1,Stator spider A356-T6 with cast-in insert,CUSTOM stator_spider.step,,Caster,CUSTOM
+motor,1,"Spider hub insert C45, OD 40 x 46, knurled + 2 flats (cast in)",CUSTOM spider_insert_C45.step,,Machine shop,CUSTOM
+motor,1,Set screw M6x10 cone point 45H + Loctite 243,ISO 4027,,Pakistan,VERIFIED
+motor,as req.,Retaining compound Loctite 648 (spider insert) and 641 (bearing outer rings),Henkel Loctite,,Global,VERIFIED
+motor,1,"Circlip DIN 472 47 x 1.75 (brake bearing, inboard)",DIN 472,,Pakistan / China,VERIFIED
+motor,1,Axle 42CrMo4 Q+T,CUSTOM axle_42CrMo4.step,,CNC shop,CUSTOM
+motor,1,"Key 8x7x32 DIN 6885 A, C45 (0.6 mm dimple for the set screw)","Standard, modified",,Pakistan / China,VERIFIED
+motor,2,Bearing 6204-2RS C3,SKF 6204-2RSH/C3 or C&U / ZWZ,,Pakistan bearing market / China,VERIFIED
+motor,2,Shaft seal TC 28x40x7 FKM (runs on the distance collar),Generic,,Pakistan / China,TO VERIFY
+motor,2,"Distance collar C45, d20.2 / d28 with d26 x 3 contact step (cable 28.5 mm; brake 19.0 mm with d32 x 3 flange)",CUSTOM CD70EV-108,,Machine shop,CUSTOM
+motor,1,O-ring FKM about 250 x 2.5 (size from groove),Generic,,Pakistan / China,TO VERIFY
+motor,12,Cover bolt M5x16 A2-70,ISO 4762,,Pakistan,VERIFIED
+motor,32,Magnet spacer G10 2 mm strip,CUSTOM,,Local,CUSTOM
+motor,2,Magnet retaining ring 6061 2 mm,CUSTOM,,Machine shop,CUSTOM
+motor,as req.,Magnet adhesive 150 C structural,"Loctite AA 326 + SF 7649, or 3M DP460",,Global,TO VERIFY
+motor,set,"Insulation: Nomex 410 0.25, PA66-GF30 end caps, class H varnish",Generic,,China,TO VERIFY
+motor,3,Hall sensor 150 C latch SOT-23W (firmware hard stop 150 C winding),Allegro A1220LLHLX-T,,Global (DigiKey/Farnell),VERIFIED
+motor,1,"Winding NTC 10k glass B25/85 3950, rated >= 200 C (NOT a KTY84: firmware uses the NTC beta equation)",Generic glass NTC,,China,TO VERIFY
+motor,3 m,"Phase leads PTFE 10 AWG 260 C, OD <= 4.1 mm (through the axle)",M22759/12-10 or equal,,Global / China,TO VERIFY (OD)
+motor,3,Splice: 10 AWG to 10 mm2 butt crimp + adhesive-lined heat shrink,Generic,,Pakistan / China,TO VERIFY
+motor,1 m,"Signal cable 6x0.35 mm2 shielded, PTFE insulated, 200 C, OD <= 5.0 mm",Generic,,China / Pakistan,"TO VERIFY (OD, rating)"
+motor,1,Cable gland + PU potting,Generic,,China,TO VERIFY
+motor,2,"Torque plates S355 8 mm, bolt at 80 mm",CUSTOM torque_plate.dxf,,Laser cut locally,CUSTOM
+motor,2,Torque-plate bolt M8x25 8.8 + ISO 7089 washer + ISO 10511 nyloc,ISO 4017 / 7089 / 10511,,Pakistan,VERIFIED
+motor,2,"Axle nut M20x1.5 class 8 nyloc, h 20 + washer ISO 7089 20 (3 mm)",DIN 985 / ISO 7089,,Pakistan / China,TO VERIFY (fine-pitch stock)
+motor,1,Tire 3.00-17 8PR LI>=52 + tube,"Local tyre makers (Service, Panther, General) or import",,Pakistan,TO VERIFY (8PR availability)
+controller,28,100nF [C9 C25 C41 C60 C64 C71 C73 C74 C75 C76 C78 C84 C85 C86 C87 C88 C90 C91 C92 C93 C94 C95 C96 C97 C101 C102 C103 C104],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,24,10nF 50V X7R [C12 C13 C14 C15 C16 C17 C18 C19 C28 C29 C30 C31 C32 C33 C34 C35 C44 C45 C46 C47 C48 C49 C50 C51],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,24,1R [R12 R14 R16 R18 R20 R22 R24 R26 R44 R46 R48 R50 R52 R54 R56 R58 R76 R78 R80 R82 R84 R86 R88 R90],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,24,4.7R [R11 R13 R15 R17 R19 R21 R23 R25 R43 R45 R47 R49 R51 R53 R55 R57 R75 R77 R79 R81 R83 R85 R87 R89],R_0805_2012Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,24,IPB048N15N5 [Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q11 Q12 Q13 Q14 Q15 Q16 Q17 Q18 Q19 Q20 Q21 Q22 Q23 Q24],Infineon IPB048N15N5ATMA1,"NCE NCEP15T14D (LCSC C775786), check Rds(on)",China (LCSC) / global,VERIFIED
+controller,24,MBR0540 [D2 D3 D4 D5 D6 D7 D8 D9 D11 D12 D13 D14 D15 D16 D17 D18 D20 D21 D22 D23 D24 D25 D26 D27],onsemi MBR0540T1G,Nexperia PMEG4005EJ / Diodes B0540W,China (LCSC) / global,TO VERIFY
+controller,21,10k [R7 R9 R27 R28 R39 R41 R59 R60 R71 R73 R91 R92 R113 R125 R127 R129 R131 R133 R135 R137 R142],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,13,4.7k [R123 R124 R126 R128 R130 R132 R134 R143 R145 R147 R154 R155 R156],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,12,10R 0.1% [R30 R31 R33 R34 R62 R63 R65 R66 R94 R95 R97 R98],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,9,1uF 250V X7R [C20 C21 C22 C36 C37 C38 C52 C53 C54],PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220),Murata GRM55DR72E105KW01L (2220),China (LCSC C381468),CORRECTED
+controller,8,1k [R114 R115 R116 R141 R144 R146 R148 R150],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,8,BAT54S [D30 D31 D32 D33 D34 D35 D36 D37],"Nexperia BAT54S,215",CJ BAT54S (LCSC C8592),China (LCSC C47546),VERIFIED
+controller,6,0.5mR 10W [R29 R32 R61 R64 R93 R96],Bourns CSS4J-4026R-L500F,"Milliohm HOVB4026-5W-0.5mR (LCSC C481533), check 4-terminal",China (LCSC C2076423) / global,VERIFIED
+controller,6,100uF 450V film [C1 C2 C3 C4 C5 C6],KEMET C4AQGBW6100P3MK,KEMET C4AQ-P 100 uF 450 V other lead codes; confirm 27.4 A rms conditions and pin pitch,Global (Farnell),TO VERIFY
+controller,6,10uF 25V X7R [C10 C11 C26 C27 C42 C43],C_0805_2012Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,6,22R [R6 R8 R38 R40 R70 R72],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,5,10k 1% [R108 R118 R119 R138 R140],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,0R [R35 R67 R99],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,1k 0.1% [R36 R68 R100],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,1nF [C98 C99 C100],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,1nF C0G [C81 C82 C83],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,1uF [C68 C69 C70],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,1uF 25V [C8 C24 C40],C_0805_2012Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,2.2R [R10 R42 R74],R_0805_2012Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,220pF C0G [C23 C39 C55],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,31.6k 0.1% [R37 R69 R101],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,3,ES1D [D1 D10 D19],Vishay ES1D-E3/61T,Taiwan Semi ES1D R3G (LCSC C5252335),China (LCSC C82648),VERIFIED
+controller,3,UCC27712DR [U1 U2 U3],TI UCC27712DR,None pin-compatible (TI UCC27734 has a different pinout),China (LCSC C485818) / global,VERIFIED
+controller,2,100R [R157 R158],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,2,100k [R1 R2],R_1206_3216Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,2,100k 0.1% [R3 R4],R_1206_3216Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,2,10k 0.5% [R149 R151],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,2,10uF 25V [C62 C63],C_1206_3216Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,2,12pF C0G [C79 C80],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,2,1uF 250V [C56 C57],PSA FS43X105K251EGG,Murata GRM55DR72E105KW01L (2220),China (LCSC C381468),CORRECTED
+controller,2,2.05k 1% [R117 R120],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,2,22uF 10V [C66 C67],C_0805_2012Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,2,LM339DR [U7 U8],TI LM339DR,onsemi LM339DR2G (LCSC C63821),China (LCSC C7948),VERIFIED
+controller,2,MMBT3904 [Q25 Q26],"Nexperia MMBT3904,215",JSCJ MMBT3904 (LCSC C20526),China (LCSC C426835),VERIFIED
+controller,1,0.1A PTC [F1],"Bourns MF-NSMF010/30X-2 (alt TECHFUSE nSMD010, LCSC C70065)",TECHFUSE nSMD010 (LCSC C70065),Global,CORRECTED
+controller,1,0R DNP [R109],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),DNP
+controller,1,100k [R110],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,100k 1% [R111],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,100pF [C89],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,100uF 25V [C61],Panasonic EEE-FK1E101P (verify),,,TO VERIFY
+controller,1,100uH [L1],Bourns SRN6028-101M (TO VERIFY Isat >= 0.5 A),,,TO VERIFY
+controller,1,10R [R102],R_1206_3216Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,10nF [C7],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,10uF 10V [C72],C_0805_2012Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,10uH [L2],Bourns SRN4018-100M,TO VERIFY,China (LCSC C503307),VERIFIED
+controller,1,113k 1% [R107],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,120R DNP [R159],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),DNP
+controller,1,124k 1% [R105],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,1M [R103],R_1206_3216Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,2.2nF [C58],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,20k 1% [R139],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,220R [R153],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,22k [R136],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,24.9k 1% [R112],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,3.3nF [C59],C_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,30.1k 1% [R122],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,36k [R104],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,4.7uF [C77],C_0805_2012Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,4.7uF 25V [C65],C_0805_2012Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,475k 1% [R106],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,5.1k 1% [R121],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,6.04k 0.1% [R5],R_0603_1608Metric,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,600R@100MHz [FB1],Murata BLM18KG601SN1D,Sunlord GZ1608D601TF (signal only),China (LCSC C85833),CORRECTED
+controller,1,8MHz [Y1],"Abracon ABM8-8.000MHZ-12-D2Y-T (alt TKD SX32Y008000BC1T001, LCSC C20617233)",TKD SX32Y008000BC1T001 (LCSC C20617233),Global,CORRECTED
+controller,1,B+ (M6) [J1],MountingHole_6.4mm_M6_Pad_Via,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,B- (M6) [J2],MountingHole_6.4mm_M6_Pad_Via,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,CAN [J7],JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,generic equivalent,China (LCSC) generic,TO VERIFY
+controller,1,Config [J6],JST SM04B-GHS-TB,TO VERIFY,China (LCSC C189895),VERIFIED
+controller,1,LM5169FDDAR [U4],TI LM5169FDDAR,"LM5164DDAR (100 V, add input clamp margin)",China / global,VERIFIED
+controller,1,Main harness [J3],Molex 5566-16A (prototype); sealed equivalent for production,Sealed: Molex MX150L 19428-0016 (TO VERIFY),China (LCSC C5339222),VERIFIED
+controller,1,Motor sensors [J5],JST B6B-XH-A (prototype); sealed 6-pin for production,B6B-XH-A-GU (LCSC C265366),China (LCSC C144397),VERIFIED
+controller,1,NTC 10k B3380 [R152],Murata NCP18XH103F03RB,TDK NTCG163JF103FT1 (LCSC C76589),China (LCSC C13564),VERIFIED
+controller,1,Phase U (M6) [J8],MountingHole_6.4mm_M6_Pad_Via,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,Phase V (M6) [J9],MountingHole_6.4mm_M6_Pad_Via,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,Phase W (M6) [J10],MountingHole_6.4mm_M6_Pad_Via,"Any AEC/industrial thick-film or X7R/C0G of the stated value, size and voltage",China (LCSC basic parts),GENERIC
+controller,1,S1M [D28],Diodes Inc S1M-13-F,MDD S1M (LCSC C64915),China (LCSC C155378),VERIFIED
+controller,1,SMBJ90A [D29],Littelfuse SMBJ90A,,,TO VERIFY
+controller,1,STM32G431CBT6 [U10],ST STM32G431CBT6,STM32G431CBT6TR (LCSC C37706925),China (LCSC C529355),VERIFIED
+controller,1,SWD [J4],PinHeader_1x05_P1.27mm_Vertical,generic equivalent,China (LCSC) generic,TO VERIFY
+controller,1,TCAN1042VDRQ1 [U9],"TI TCAN1042VDRQ1 (2 Mbps, enough for classic CAN; TCAN1042GVDRQ1 for CAN FD 5 Mbps)",TCAN1042HGVDRQ1 (LCSC C132550),China (LCSC C485806),VERIFIED
+controller,1,TLV75533PDBVR [U6],TI TLV75533PDBVR,MICRONE ME6211C33M5G-N (LCSC C82942),China (LCSC C404027),VERIFIED
+controller,1,TPS560430XDBVR [U5],TI TPS560430XDBVR,"TPS560430YFDBVR (fixed freq option), check",China (LCSC C524782),VERIFIED
+controller,1,"PCB 4-layer 2 oz, 240 x 205 mm, FR4 Tg170",CUSTOM (to be routed),,JLCPCB / PCBWay or local,CUSTOM
+controller,1,Enclosure 6063-T5 extrusion + 2 end caps,CUSTOM controller_case.step,,Extruder (Pakistan/China),CUSTOM
+controller,1,"Gap pad 1.5 W/mK insulating 3 kV, 240 x 205 mm",Bergquist Gap Pad 1500 or equivalent,Chinese silicone pad,China,TO VERIFY
+controller,set,"Copper bus bars 2 x 6 mm, tinned",CUSTOM,,Local,CUSTOM
+controller,5,Cable gland M16 IP68 nylon,Generic,,China / Pakistan,TO VERIFY
+integration,1,"Battery 24S LiFePO4 30-32 Ah with BMS 60 A cont / 90 A 10 s, pre-charge or SC delay >= 100 us",Spec in DESIGN_BRIEF section 6,,Pakistan pack assemblers / China,TO VERIFY
+integration,1,Charger 87.6 V LiFePO4 5 A (or 10 A),Generic,,China / Pakistan,TO VERIFY
+integration,1,"Main fuse 80 A, 125 V DC, 3 kA (MBB battery fuse) + holder",Littelfuse 0MBB080,,Global,TO VERIFY (breaking capacity on datasheet)
+integration,1,Anti-spark connector AS150,Amass AS150,,China,TO VERIFY (voltage rating)
+integration,1,"DC-DC 72 V -> 12 V 10 A, NON-isolated, 40-120 V input",Generic,,China,TO VERIFY
+integration,1,"DC-DC 72 V -> 12 V 0.5 A always-on (alarm), no-load < 2 mA, 40-120 V input",Generic,,China,TO VERIFY
+integration,1,Hall throttle 3-wire 0.8-4.2 V,Generic,,Pakistan EV market / China,TO VERIFY
+integration,1,"Switch set: 3-speed, P, reverse, cruise",Generic handlebar switch pod,,China,TO VERIFY
+integration,1,Brake lever switch (front),Generic,,Pakistan,TO VERIFY
+integration,1,Side stand switch,Generic,,Pakistan / China,TO VERIFY
+integration,1,Display cluster one-wire,Choose with protocol documentation,,China,TO VERIFY (protocol)
+integration,2 m,Cable 10 mm2 silicone (B+/B-),Generic,,Pakistan / China,TO VERIFY
+integration,3 m,"Cable 10 mm2 silicone (phases, controller to motor)",Generic,,Pakistan / China,TO VERIFY
+integration,1,"Swingarm: RHS 50x25x2 S355 1.2 m, tube 25x2.5 0.2 m, plates S355 6 mm",CUSTOM swingarm_weldment.step (CD70EV-201),,Local fabricator,CUSTOM
+integration,set,LED lamps 12 V (if bike is 6 V),Generic,,Pakistan,TO VERIFY
+integration,1,LED flasher relay 12 V,Generic electronic,,Pakistan,TO VERIFY

@@ -1,0 +1,6439 @@
+{
+ "components": [
+  {
+   "ref": "J1",
+   "sym": "LUG",
+   "value": "B+ (M6)",
+   "fp": "MountingHole:MountingHole_6.4mm_M6_Pad_Via",
+   "nets": {
+    "1": "VBAT"
+   },
+   "mpn": "",
+   "note": "Battery + via 80 A fuse and anti-spark connector",
+   "block": "bus",
+   "at": [
+    45.72,
+    44.45
+   ]
+  },
+  {
+   "ref": "J2",
+   "sym": "LUG",
+   "value": "B- (M6)",
+   "fp": "MountingHole:MountingHole_6.4mm_M6_Pad_Via",
+   "nets": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "note": "Battery -",
+   "block": "bus",
+   "at": [
+    45.72,
+    57.15
+   ]
+  },
+  {
+   "ref": "C1",
+   "sym": "C",
+   "value": "100uF 450V film",
+   "fp": "cd70_ctrl:C_Film_L57.5_W30_P52.5x20.3_4pin",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "KEMET C4AQGBW6100P3MK",
+   "note": "DC link PP film, 27.4 A rms (distributor data, confirm conditions), 57.5x30x45 mm, 125 C [S, verify footprint]",
+   "block": "bus",
+   "at": [
+    45.72,
+    69.85
+   ]
+  },
+  {
+   "ref": "C2",
+   "sym": "C",
+   "value": "100uF 450V film",
+   "fp": "cd70_ctrl:C_Film_L57.5_W30_P52.5x20.3_4pin",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "KEMET C4AQGBW6100P3MK",
+   "note": "DC link PP film, 27.4 A rms (distributor data, confirm conditions), 57.5x30x45 mm, 125 C [S, verify footprint]",
+   "block": "bus",
+   "at": [
+    45.72,
+    82.55
+   ]
+  },
+  {
+   "ref": "C3",
+   "sym": "C",
+   "value": "100uF 450V film",
+   "fp": "cd70_ctrl:C_Film_L57.5_W30_P52.5x20.3_4pin",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "KEMET C4AQGBW6100P3MK",
+   "note": "DC link PP film, 27.4 A rms (distributor data, confirm conditions), 57.5x30x45 mm, 125 C [S, verify footprint]",
+   "block": "bus",
+   "at": [
+    45.72,
+    95.25
+   ]
+  },
+  {
+   "ref": "C4",
+   "sym": "C",
+   "value": "100uF 450V film",
+   "fp": "cd70_ctrl:C_Film_L57.5_W30_P52.5x20.3_4pin",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "KEMET C4AQGBW6100P3MK",
+   "note": "DC link PP film, 27.4 A rms (distributor data, confirm conditions), 57.5x30x45 mm, 125 C [S, verify footprint]",
+   "block": "bus",
+   "at": [
+    45.72,
+    107.95
+   ]
+  },
+  {
+   "ref": "C5",
+   "sym": "C",
+   "value": "100uF 450V film",
+   "fp": "cd70_ctrl:C_Film_L57.5_W30_P52.5x20.3_4pin",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "KEMET C4AQGBW6100P3MK",
+   "note": "DC link PP film, 27.4 A rms (distributor data, confirm conditions), 57.5x30x45 mm, 125 C [S, verify footprint]",
+   "block": "bus",
+   "at": [
+    45.72,
+    120.65
+   ]
+  },
+  {
+   "ref": "C6",
+   "sym": "C",
+   "value": "100uF 450V film",
+   "fp": "cd70_ctrl:C_Film_L57.5_W30_P52.5x20.3_4pin",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "KEMET C4AQGBW6100P3MK",
+   "note": "DC link PP film, 27.4 A rms (distributor data, confirm conditions), 57.5x30x45 mm, 125 C [S, verify footprint]",
+   "block": "bus",
+   "at": [
+    45.72,
+    133.35
+   ]
+  },
+  {
+   "ref": "R1",
+   "sym": "R",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_1206_3216Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "BLEED"
+   },
+   "mpn": "",
+   "note": "bleeder",
+   "block": "bus",
+   "at": [
+    45.72,
+    146.05
+   ]
+  },
+  {
+   "ref": "R2",
+   "sym": "R",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_1206_3216Metric",
+   "nets": {
+    "1": "BLEED",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "bleeder, 0.2 W at 88 V across two",
+   "block": "bus",
+   "at": [
+    45.72,
+    158.75
+   ]
+  },
+  {
+   "ref": "R3",
+   "sym": "R",
+   "value": "100k 0.1%",
+   "fp": "Resistor_SMD:R_1206_3216Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "VB_MID"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sense",
+   "at": [
+    91.44,
+    44.45
+   ]
+  },
+  {
+   "ref": "R4",
+   "sym": "R",
+   "value": "100k 0.1%",
+   "fp": "Resistor_SMD:R_1206_3216Metric",
+   "nets": {
+    "1": "VB_MID",
+    "2": "VB_SENSE"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sense",
+   "at": [
+    91.44,
+    57.15
+   ]
+  },
+  {
+   "ref": "R5",
+   "sym": "R",
+   "value": "6.04k 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VB_SENSE",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sense",
+   "at": [
+    91.44,
+    69.85
+   ]
+  },
+  {
+   "ref": "C7",
+   "sym": "C",
+   "value": "10nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "VB_SENSE",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sense",
+   "at": [
+    91.44,
+    82.55
+   ]
+  },
+  {
+   "ref": "#FLG1",
+   "sym": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "fp": "",
+   "nets": {
+    "1": "VBAT"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "bus",
+   "at": [
+    45.72,
+    171.45
+   ]
+  },
+  {
+   "ref": "#FLG2",
+   "sym": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "fp": "",
+   "nets": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "bus",
+   "at": [
+    45.72,
+    184.15
+   ]
+  },
+  {
+   "ref": "U1",
+   "sym": "UCC27712",
+   "value": "UCC27712DR",
+   "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "nets": {
+    "1": "LI_U",
+    "2": "HI_U",
+    "3": "V15",
+    "4": "GND",
+    "5": "LO_U",
+    "6": "PH_U",
+    "7": "HO_U",
+    "8": "HB_U"
+   },
+   "mpn": "TI UCC27712DR",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    140.97,
+    48.26
+   ]
+  },
+  {
+   "ref": "R6",
+   "sym": "R",
+   "value": "22R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PWM_UH",
+    "2": "HI_U"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    64.77
+   ]
+  },
+  {
+   "ref": "R7",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HI_U",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "keeps FET off in MCU reset",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    77.47
+   ]
+  },
+  {
+   "ref": "R8",
+   "sym": "R",
+   "value": "22R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PWM_UL",
+    "2": "LI_U"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    90.17
+   ]
+  },
+  {
+   "ref": "R9",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LI_U",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "keeps FET off in MCU reset",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    102.87
+   ]
+  },
+  {
+   "ref": "C8",
+   "sym": "C",
+   "value": "1uF 25V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    115.57000000000001
+   ]
+  },
+  {
+   "ref": "C9",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    128.27
+   ]
+  },
+  {
+   "ref": "R10",
+   "sym": "R",
+   "value": "2.2R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "V15",
+    "2": "BA_U"
+   },
+   "mpn": "",
+   "note": "bootstrap inrush",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    140.97
+   ]
+  },
+  {
+   "ref": "D1",
+   "sym": "D",
+   "value": "ES1D",
+   "fp": "Diode_SMD:D_SMA",
+   "nets": {
+    "2": "BA_U",
+    "1": "HB_U"
+   },
+   "mpn": "Vishay ES1D-E3/61T",
+   "note": "200 V fast bootstrap diode",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    153.67000000000002
+   ]
+  },
+  {
+   "ref": "C10",
+   "sym": "C",
+   "value": "10uF 25V X7R",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "HB_U",
+    "2": "PH_U"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    166.37
+   ]
+  },
+  {
+   "ref": "C11",
+   "sym": "C",
+   "value": "10uF 25V X7R",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "HB_U",
+    "2": "PH_U"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    179.07
+   ]
+  },
+  {
+   "ref": "Q1",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_U1",
+    "2": "VBAT",
+    "3": "PH_U"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    193.04
+   ]
+  },
+  {
+   "ref": "R11",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_U",
+    "2": "GH_U1"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    207.01
+   ]
+  },
+  {
+   "ref": "R12",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_U",
+    "2": "GOH_U1"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    219.71
+   ]
+  },
+  {
+   "ref": "D2",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_U1",
+    "1": "GOH_U1"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    232.41
+   ]
+  },
+  {
+   "ref": "C12",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_U1",
+    "2": "PH_U"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    245.11
+   ]
+  },
+  {
+   "ref": "Q2",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_U1",
+    "2": "PH_U",
+    "3": "SH_U"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    259.08
+   ]
+  },
+  {
+   "ref": "R13",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_U",
+    "2": "GL_U1"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    273.05
+   ]
+  },
+  {
+   "ref": "R14",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_U",
+    "2": "GOL_U1"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    285.75
+   ]
+  },
+  {
+   "ref": "D3",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_U1",
+    "1": "GOL_U1"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    298.45
+   ]
+  },
+  {
+   "ref": "C13",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_U1",
+    "2": "SH_U"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    311.15
+   ]
+  },
+  {
+   "ref": "Q3",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_U2",
+    "2": "VBAT",
+    "3": "PH_U"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    325.12
+   ]
+  },
+  {
+   "ref": "R15",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_U",
+    "2": "GH_U2"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    339.09000000000003
+   ]
+  },
+  {
+   "ref": "R16",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_U",
+    "2": "GOH_U2"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    351.79
+   ]
+  },
+  {
+   "ref": "D4",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_U2",
+    "1": "GOH_U2"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    364.49
+   ]
+  },
+  {
+   "ref": "C14",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_U2",
+    "2": "PH_U"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    377.19
+   ]
+  },
+  {
+   "ref": "Q4",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_U2",
+    "2": "PH_U",
+    "3": "SH_U"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    391.16
+   ]
+  },
+  {
+   "ref": "R17",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_U",
+    "2": "GL_U2"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    405.13
+   ]
+  },
+  {
+   "ref": "R18",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_U",
+    "2": "GOL_U2"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    417.83
+   ]
+  },
+  {
+   "ref": "D5",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_U2",
+    "1": "GOL_U2"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    430.53000000000003
+   ]
+  },
+  {
+   "ref": "C15",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_U2",
+    "2": "SH_U"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    443.23
+   ]
+  },
+  {
+   "ref": "Q5",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_U3",
+    "2": "VBAT",
+    "3": "PH_U"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    457.2
+   ]
+  },
+  {
+   "ref": "R19",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_U",
+    "2": "GH_U3"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    471.17
+   ]
+  },
+  {
+   "ref": "R20",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_U",
+    "2": "GOH_U3"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    483.87
+   ]
+  },
+  {
+   "ref": "D6",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_U3",
+    "1": "GOH_U3"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    496.57
+   ]
+  },
+  {
+   "ref": "C16",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_U3",
+    "2": "PH_U"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    509.27
+   ]
+  },
+  {
+   "ref": "Q6",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_U3",
+    "2": "PH_U",
+    "3": "SH_U"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    523.24
+   ]
+  },
+  {
+   "ref": "R21",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_U",
+    "2": "GL_U3"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    537.21
+   ]
+  },
+  {
+   "ref": "R22",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_U",
+    "2": "GOL_U3"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    549.91
+   ]
+  },
+  {
+   "ref": "D7",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_U3",
+    "1": "GOL_U3"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    562.61
+   ]
+  },
+  {
+   "ref": "C17",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_U3",
+    "2": "SH_U"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    575.3100000000001
+   ]
+  },
+  {
+   "ref": "Q7",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_U4",
+    "2": "VBAT",
+    "3": "PH_U"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    589.28
+   ]
+  },
+  {
+   "ref": "R23",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_U",
+    "2": "GH_U4"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    603.25
+   ]
+  },
+  {
+   "ref": "R24",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_U",
+    "2": "GOH_U4"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    615.95
+   ]
+  },
+  {
+   "ref": "D8",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_U4",
+    "1": "GOH_U4"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    628.65
+   ]
+  },
+  {
+   "ref": "C18",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_U4",
+    "2": "PH_U"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    641.35
+   ]
+  },
+  {
+   "ref": "Q8",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_U4",
+    "2": "PH_U",
+    "3": "SH_U"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    655.32
+   ]
+  },
+  {
+   "ref": "R25",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_U",
+    "2": "GL_U4"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    669.29
+   ]
+  },
+  {
+   "ref": "R26",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_U",
+    "2": "GOL_U4"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    681.99
+   ]
+  },
+  {
+   "ref": "D9",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_U4",
+    "1": "GOL_U4"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    694.69
+   ]
+  },
+  {
+   "ref": "C19",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_U4",
+    "2": "SH_U"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    707.39
+   ]
+  },
+  {
+   "ref": "R27",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GH_U1",
+    "2": "PH_U"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    720.09
+   ]
+  },
+  {
+   "ref": "R28",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GL_U1",
+    "2": "SH_U"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    732.79
+   ]
+  },
+  {
+   "ref": "C20",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    745.49
+   ]
+  },
+  {
+   "ref": "C21",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    758.19
+   ]
+  },
+  {
+   "ref": "C22",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    770.89
+   ]
+  },
+  {
+   "ref": "R29",
+   "sym": "SHUNT4",
+   "value": "0.5mR 10W",
+   "fp": "Resistor_SMD:R_Shunt_Isabellenhuette_BVR4026",
+   "nets": {
+    "1": "SH_U",
+    "4": "GND",
+    "2": "KS1_U",
+    "3": "KSN1_U"
+   },
+   "mpn": "Bourns CSS4J-4026R-L500F",
+   "note": "4-terminal, Kelvin routed, paralleled",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    784.86
+   ]
+  },
+  {
+   "ref": "R30",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS1_U",
+    "2": "KS_U"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    798.83
+   ]
+  },
+  {
+   "ref": "R31",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN1_U",
+    "2": "KSN_U"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    811.53
+   ]
+  },
+  {
+   "ref": "R32",
+   "sym": "SHUNT4",
+   "value": "0.5mR 10W",
+   "fp": "Resistor_SMD:R_Shunt_Isabellenhuette_BVR4026",
+   "nets": {
+    "1": "SH_U",
+    "4": "GND",
+    "2": "KS2_U",
+    "3": "KSN2_U"
+   },
+   "mpn": "Bourns CSS4J-4026R-L500F",
+   "note": "4-terminal, Kelvin routed, paralleled",
+   "block": "leg_U",
+   "at": [
+    138.43,
+    825.5
+   ]
+  },
+  {
+   "ref": "R33",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS2_U",
+    "2": "KS_U"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    839.47
+   ]
+  },
+  {
+   "ref": "R34",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN2_U",
+    "2": "KSN_U"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    852.17
+   ]
+  },
+  {
+   "ref": "R35",
+   "sym": "R",
+   "value": "0R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN_U",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "Kelvin return joins signal ground at the shunts only",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    864.87
+   ]
+  },
+  {
+   "ref": "R36",
+   "sym": "R",
+   "value": "1k 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS_U",
+    "2": "AIN_U"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    877.57
+   ]
+  },
+  {
+   "ref": "R37",
+   "sym": "R",
+   "value": "31.6k 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "AIN_U",
+    "2": "V3V3A"
+   },
+   "mpn": "",
+   "note": "offset 101 mV -> 1.65 V after PGA x16",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    890.27
+   ]
+  },
+  {
+   "ref": "C23",
+   "sym": "C",
+   "value": "220pF C0G",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "AIN_U",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "review 2: tau 0.21 us so the ADC settles in the short low-side window at high duty",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    902.97
+   ]
+  },
+  {
+   "ref": "J8",
+   "sym": "LUG",
+   "value": "Phase U (M6)",
+   "fp": "MountingHole:MountingHole_6.4mm_M6_Pad_Via",
+   "nets": {
+    "1": "PH_U"
+   },
+   "mpn": "",
+   "note": "Motor phase",
+   "block": "leg_U",
+   "at": [
+    137.16,
+    915.67
+   ]
+  },
+  {
+   "ref": "U2",
+   "sym": "UCC27712",
+   "value": "UCC27712DR",
+   "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "nets": {
+    "1": "LI_V",
+    "2": "HI_V",
+    "3": "V15",
+    "4": "GND",
+    "5": "LO_V",
+    "6": "PH_V",
+    "7": "HO_V",
+    "8": "HB_V"
+   },
+   "mpn": "TI UCC27712DR",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    186.69,
+    48.26
+   ]
+  },
+  {
+   "ref": "R38",
+   "sym": "R",
+   "value": "22R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PWM_VH",
+    "2": "HI_V"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    64.77
+   ]
+  },
+  {
+   "ref": "R39",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HI_V",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "keeps FET off in MCU reset",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    77.47
+   ]
+  },
+  {
+   "ref": "R40",
+   "sym": "R",
+   "value": "22R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PWM_VL",
+    "2": "LI_V"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    90.17
+   ]
+  },
+  {
+   "ref": "R41",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LI_V",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "keeps FET off in MCU reset",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    102.87
+   ]
+  },
+  {
+   "ref": "C24",
+   "sym": "C",
+   "value": "1uF 25V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    115.57000000000001
+   ]
+  },
+  {
+   "ref": "C25",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    128.27
+   ]
+  },
+  {
+   "ref": "R42",
+   "sym": "R",
+   "value": "2.2R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "V15",
+    "2": "BA_V"
+   },
+   "mpn": "",
+   "note": "bootstrap inrush",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    140.97
+   ]
+  },
+  {
+   "ref": "D10",
+   "sym": "D",
+   "value": "ES1D",
+   "fp": "Diode_SMD:D_SMA",
+   "nets": {
+    "2": "BA_V",
+    "1": "HB_V"
+   },
+   "mpn": "Vishay ES1D-E3/61T",
+   "note": "200 V fast bootstrap diode",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    153.67000000000002
+   ]
+  },
+  {
+   "ref": "C26",
+   "sym": "C",
+   "value": "10uF 25V X7R",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "HB_V",
+    "2": "PH_V"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    166.37
+   ]
+  },
+  {
+   "ref": "C27",
+   "sym": "C",
+   "value": "10uF 25V X7R",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "HB_V",
+    "2": "PH_V"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    179.07
+   ]
+  },
+  {
+   "ref": "Q9",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_V1",
+    "2": "VBAT",
+    "3": "PH_V"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    193.04
+   ]
+  },
+  {
+   "ref": "R43",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_V",
+    "2": "GH_V1"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    207.01
+   ]
+  },
+  {
+   "ref": "R44",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_V",
+    "2": "GOH_V1"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    219.71
+   ]
+  },
+  {
+   "ref": "D11",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_V1",
+    "1": "GOH_V1"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    232.41
+   ]
+  },
+  {
+   "ref": "C28",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_V1",
+    "2": "PH_V"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    245.11
+   ]
+  },
+  {
+   "ref": "Q10",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_V1",
+    "2": "PH_V",
+    "3": "SH_V"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    259.08
+   ]
+  },
+  {
+   "ref": "R45",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_V",
+    "2": "GL_V1"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    273.05
+   ]
+  },
+  {
+   "ref": "R46",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_V",
+    "2": "GOL_V1"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    285.75
+   ]
+  },
+  {
+   "ref": "D12",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_V1",
+    "1": "GOL_V1"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    298.45
+   ]
+  },
+  {
+   "ref": "C29",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_V1",
+    "2": "SH_V"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    311.15
+   ]
+  },
+  {
+   "ref": "Q11",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_V2",
+    "2": "VBAT",
+    "3": "PH_V"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    325.12
+   ]
+  },
+  {
+   "ref": "R47",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_V",
+    "2": "GH_V2"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    339.09000000000003
+   ]
+  },
+  {
+   "ref": "R48",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_V",
+    "2": "GOH_V2"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    351.79
+   ]
+  },
+  {
+   "ref": "D13",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_V2",
+    "1": "GOH_V2"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    364.49
+   ]
+  },
+  {
+   "ref": "C30",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_V2",
+    "2": "PH_V"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    377.19
+   ]
+  },
+  {
+   "ref": "Q12",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_V2",
+    "2": "PH_V",
+    "3": "SH_V"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    391.16
+   ]
+  },
+  {
+   "ref": "R49",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_V",
+    "2": "GL_V2"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    405.13
+   ]
+  },
+  {
+   "ref": "R50",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_V",
+    "2": "GOL_V2"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    417.83
+   ]
+  },
+  {
+   "ref": "D14",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_V2",
+    "1": "GOL_V2"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    430.53000000000003
+   ]
+  },
+  {
+   "ref": "C31",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_V2",
+    "2": "SH_V"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    443.23
+   ]
+  },
+  {
+   "ref": "Q13",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_V3",
+    "2": "VBAT",
+    "3": "PH_V"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    457.2
+   ]
+  },
+  {
+   "ref": "R51",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_V",
+    "2": "GH_V3"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    471.17
+   ]
+  },
+  {
+   "ref": "R52",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_V",
+    "2": "GOH_V3"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    483.87
+   ]
+  },
+  {
+   "ref": "D15",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_V3",
+    "1": "GOH_V3"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    496.57
+   ]
+  },
+  {
+   "ref": "C32",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_V3",
+    "2": "PH_V"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    509.27
+   ]
+  },
+  {
+   "ref": "Q14",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_V3",
+    "2": "PH_V",
+    "3": "SH_V"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    523.24
+   ]
+  },
+  {
+   "ref": "R53",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_V",
+    "2": "GL_V3"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    537.21
+   ]
+  },
+  {
+   "ref": "R54",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_V",
+    "2": "GOL_V3"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    549.91
+   ]
+  },
+  {
+   "ref": "D16",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_V3",
+    "1": "GOL_V3"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    562.61
+   ]
+  },
+  {
+   "ref": "C33",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_V3",
+    "2": "SH_V"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    575.3100000000001
+   ]
+  },
+  {
+   "ref": "Q15",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_V4",
+    "2": "VBAT",
+    "3": "PH_V"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    589.28
+   ]
+  },
+  {
+   "ref": "R55",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_V",
+    "2": "GH_V4"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    603.25
+   ]
+  },
+  {
+   "ref": "R56",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_V",
+    "2": "GOH_V4"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    615.95
+   ]
+  },
+  {
+   "ref": "D17",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_V4",
+    "1": "GOH_V4"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    628.65
+   ]
+  },
+  {
+   "ref": "C34",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_V4",
+    "2": "PH_V"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    641.35
+   ]
+  },
+  {
+   "ref": "Q16",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_V4",
+    "2": "PH_V",
+    "3": "SH_V"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    655.32
+   ]
+  },
+  {
+   "ref": "R57",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_V",
+    "2": "GL_V4"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    669.29
+   ]
+  },
+  {
+   "ref": "R58",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_V",
+    "2": "GOL_V4"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    681.99
+   ]
+  },
+  {
+   "ref": "D18",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_V4",
+    "1": "GOL_V4"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    694.69
+   ]
+  },
+  {
+   "ref": "C35",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_V4",
+    "2": "SH_V"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    707.39
+   ]
+  },
+  {
+   "ref": "R59",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GH_V1",
+    "2": "PH_V"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    720.09
+   ]
+  },
+  {
+   "ref": "R60",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GL_V1",
+    "2": "SH_V"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    732.79
+   ]
+  },
+  {
+   "ref": "C36",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    745.49
+   ]
+  },
+  {
+   "ref": "C37",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    758.19
+   ]
+  },
+  {
+   "ref": "C38",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    770.89
+   ]
+  },
+  {
+   "ref": "R61",
+   "sym": "SHUNT4",
+   "value": "0.5mR 10W",
+   "fp": "Resistor_SMD:R_Shunt_Isabellenhuette_BVR4026",
+   "nets": {
+    "1": "SH_V",
+    "4": "GND",
+    "2": "KS1_V",
+    "3": "KSN1_V"
+   },
+   "mpn": "Bourns CSS4J-4026R-L500F",
+   "note": "4-terminal, Kelvin routed, paralleled",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    784.86
+   ]
+  },
+  {
+   "ref": "R62",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS1_V",
+    "2": "KS_V"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    798.83
+   ]
+  },
+  {
+   "ref": "R63",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN1_V",
+    "2": "KSN_V"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    811.53
+   ]
+  },
+  {
+   "ref": "R64",
+   "sym": "SHUNT4",
+   "value": "0.5mR 10W",
+   "fp": "Resistor_SMD:R_Shunt_Isabellenhuette_BVR4026",
+   "nets": {
+    "1": "SH_V",
+    "4": "GND",
+    "2": "KS2_V",
+    "3": "KSN2_V"
+   },
+   "mpn": "Bourns CSS4J-4026R-L500F",
+   "note": "4-terminal, Kelvin routed, paralleled",
+   "block": "leg_V",
+   "at": [
+    184.15,
+    825.5
+   ]
+  },
+  {
+   "ref": "R65",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS2_V",
+    "2": "KS_V"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    839.47
+   ]
+  },
+  {
+   "ref": "R66",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN2_V",
+    "2": "KSN_V"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    852.17
+   ]
+  },
+  {
+   "ref": "R67",
+   "sym": "R",
+   "value": "0R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN_V",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "Kelvin return joins signal ground at the shunts only",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    864.87
+   ]
+  },
+  {
+   "ref": "R68",
+   "sym": "R",
+   "value": "1k 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS_V",
+    "2": "AIN_V"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    877.57
+   ]
+  },
+  {
+   "ref": "R69",
+   "sym": "R",
+   "value": "31.6k 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "AIN_V",
+    "2": "V3V3A"
+   },
+   "mpn": "",
+   "note": "offset 101 mV -> 1.65 V after PGA x16",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    890.27
+   ]
+  },
+  {
+   "ref": "C39",
+   "sym": "C",
+   "value": "220pF C0G",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "AIN_V",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "review 2: tau 0.21 us so the ADC settles in the short low-side window at high duty",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    902.97
+   ]
+  },
+  {
+   "ref": "J9",
+   "sym": "LUG",
+   "value": "Phase V (M6)",
+   "fp": "MountingHole:MountingHole_6.4mm_M6_Pad_Via",
+   "nets": {
+    "1": "PH_V"
+   },
+   "mpn": "",
+   "note": "Motor phase",
+   "block": "leg_V",
+   "at": [
+    182.88,
+    915.67
+   ]
+  },
+  {
+   "ref": "U3",
+   "sym": "UCC27712",
+   "value": "UCC27712DR",
+   "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "nets": {
+    "1": "LI_W",
+    "2": "HI_W",
+    "3": "V15",
+    "4": "GND",
+    "5": "LO_W",
+    "6": "PH_W",
+    "7": "HO_W",
+    "8": "HB_W"
+   },
+   "mpn": "TI UCC27712DR",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    232.41,
+    48.26
+   ]
+  },
+  {
+   "ref": "R70",
+   "sym": "R",
+   "value": "22R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PWM_WH",
+    "2": "HI_W"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    64.77
+   ]
+  },
+  {
+   "ref": "R71",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HI_W",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "keeps FET off in MCU reset",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    77.47
+   ]
+  },
+  {
+   "ref": "R72",
+   "sym": "R",
+   "value": "22R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PWM_WL",
+    "2": "LI_W"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    90.17
+   ]
+  },
+  {
+   "ref": "R73",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LI_W",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "keeps FET off in MCU reset",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    102.87
+   ]
+  },
+  {
+   "ref": "C40",
+   "sym": "C",
+   "value": "1uF 25V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    115.57000000000001
+   ]
+  },
+  {
+   "ref": "C41",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    128.27
+   ]
+  },
+  {
+   "ref": "R74",
+   "sym": "R",
+   "value": "2.2R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "V15",
+    "2": "BA_W"
+   },
+   "mpn": "",
+   "note": "bootstrap inrush",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    140.97
+   ]
+  },
+  {
+   "ref": "D19",
+   "sym": "D",
+   "value": "ES1D",
+   "fp": "Diode_SMD:D_SMA",
+   "nets": {
+    "2": "BA_W",
+    "1": "HB_W"
+   },
+   "mpn": "Vishay ES1D-E3/61T",
+   "note": "200 V fast bootstrap diode",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    153.67000000000002
+   ]
+  },
+  {
+   "ref": "C42",
+   "sym": "C",
+   "value": "10uF 25V X7R",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "HB_W",
+    "2": "PH_W"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    166.37
+   ]
+  },
+  {
+   "ref": "C43",
+   "sym": "C",
+   "value": "10uF 25V X7R",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "HB_W",
+    "2": "PH_W"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    179.07
+   ]
+  },
+  {
+   "ref": "Q17",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_W1",
+    "2": "VBAT",
+    "3": "PH_W"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    193.04
+   ]
+  },
+  {
+   "ref": "R75",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_W",
+    "2": "GH_W1"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    207.01
+   ]
+  },
+  {
+   "ref": "R76",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_W",
+    "2": "GOH_W1"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    219.71
+   ]
+  },
+  {
+   "ref": "D20",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_W1",
+    "1": "GOH_W1"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    232.41
+   ]
+  },
+  {
+   "ref": "C44",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_W1",
+    "2": "PH_W"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    245.11
+   ]
+  },
+  {
+   "ref": "Q18",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_W1",
+    "2": "PH_W",
+    "3": "SH_W"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    259.08
+   ]
+  },
+  {
+   "ref": "R77",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_W",
+    "2": "GL_W1"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    273.05
+   ]
+  },
+  {
+   "ref": "R78",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_W",
+    "2": "GOL_W1"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    285.75
+   ]
+  },
+  {
+   "ref": "D21",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_W1",
+    "1": "GOL_W1"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    298.45
+   ]
+  },
+  {
+   "ref": "C45",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_W1",
+    "2": "SH_W"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    311.15
+   ]
+  },
+  {
+   "ref": "Q19",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_W2",
+    "2": "VBAT",
+    "3": "PH_W"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    325.12
+   ]
+  },
+  {
+   "ref": "R79",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_W",
+    "2": "GH_W2"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    339.09000000000003
+   ]
+  },
+  {
+   "ref": "R80",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_W",
+    "2": "GOH_W2"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    351.79
+   ]
+  },
+  {
+   "ref": "D22",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_W2",
+    "1": "GOH_W2"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    364.49
+   ]
+  },
+  {
+   "ref": "C46",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_W2",
+    "2": "PH_W"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    377.19
+   ]
+  },
+  {
+   "ref": "Q20",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_W2",
+    "2": "PH_W",
+    "3": "SH_W"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    391.16
+   ]
+  },
+  {
+   "ref": "R81",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_W",
+    "2": "GL_W2"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    405.13
+   ]
+  },
+  {
+   "ref": "R82",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_W",
+    "2": "GOL_W2"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    417.83
+   ]
+  },
+  {
+   "ref": "D23",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_W2",
+    "1": "GOL_W2"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    430.53000000000003
+   ]
+  },
+  {
+   "ref": "C47",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_W2",
+    "2": "SH_W"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    443.23
+   ]
+  },
+  {
+   "ref": "Q21",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_W3",
+    "2": "VBAT",
+    "3": "PH_W"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    457.2
+   ]
+  },
+  {
+   "ref": "R83",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_W",
+    "2": "GH_W3"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    471.17
+   ]
+  },
+  {
+   "ref": "R84",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_W",
+    "2": "GOH_W3"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    483.87
+   ]
+  },
+  {
+   "ref": "D24",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_W3",
+    "1": "GOH_W3"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    496.57
+   ]
+  },
+  {
+   "ref": "C48",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_W3",
+    "2": "PH_W"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    509.27
+   ]
+  },
+  {
+   "ref": "Q22",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_W3",
+    "2": "PH_W",
+    "3": "SH_W"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    523.24
+   ]
+  },
+  {
+   "ref": "R85",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_W",
+    "2": "GL_W3"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    537.21
+   ]
+  },
+  {
+   "ref": "R86",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_W",
+    "2": "GOL_W3"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    549.91
+   ]
+  },
+  {
+   "ref": "D25",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_W3",
+    "1": "GOL_W3"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    562.61
+   ]
+  },
+  {
+   "ref": "C49",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_W3",
+    "2": "SH_W"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    575.3100000000001
+   ]
+  },
+  {
+   "ref": "Q23",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GH_W4",
+    "2": "VBAT",
+    "3": "PH_W"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, high side",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    589.28
+   ]
+  },
+  {
+   "ref": "R87",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "HO_W",
+    "2": "GH_W4"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    603.25
+   ]
+  },
+  {
+   "ref": "R88",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HO_W",
+    "2": "GOH_W4"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    615.95
+   ]
+  },
+  {
+   "ref": "D26",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GH_W4",
+    "1": "GOH_W4"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    628.65
+   ]
+  },
+  {
+   "ref": "C50",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GH_W4",
+    "2": "PH_W"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    641.35
+   ]
+  },
+  {
+   "ref": "Q24",
+   "sym": "NMOS",
+   "value": "IPB048N15N5",
+   "fp": "Package_TO_SOT_SMD:TO-263-2",
+   "nets": {
+    "1": "GL_W4",
+    "2": "PH_W",
+    "3": "SH_W"
+   },
+   "mpn": "Infineon IPB048N15N5ATMA1",
+   "note": "150 V 4.8 mOhm, low side",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    655.32
+   ]
+  },
+  {
+   "ref": "R89",
+   "sym": "R",
+   "value": "4.7R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "nets": {
+    "1": "LO_W",
+    "2": "GL_W4"
+   },
+   "mpn": "",
+   "note": "turn-on",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    669.29
+   ]
+  },
+  {
+   "ref": "R90",
+   "sym": "R",
+   "value": "1R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LO_W",
+    "2": "GOL_W4"
+   },
+   "mpn": "",
+   "note": "turn-off path",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    681.99
+   ]
+  },
+  {
+   "ref": "D27",
+   "sym": "D",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "nets": {
+    "2": "GL_W4",
+    "1": "GOL_W4"
+   },
+   "mpn": "onsemi MBR0540T1G",
+   "note": "turn-off Schottky (anode at gate)",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    694.69
+   ]
+  },
+  {
+   "ref": "C51",
+   "sym": "C",
+   "value": "10nF 50V X7R",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "GL_W4",
+    "2": "SH_W"
+   },
+   "mpn": "",
+   "note": "Miller divider",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    707.39
+   ]
+  },
+  {
+   "ref": "R91",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GH_W1",
+    "2": "PH_W"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    720.09
+   ]
+  },
+  {
+   "ref": "R92",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GL_W1",
+    "2": "SH_W"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    732.79
+   ]
+  },
+  {
+   "ref": "C52",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    745.49
+   ]
+  },
+  {
+   "ref": "C53",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    758.19
+   ]
+  },
+  {
+   "ref": "C54",
+   "sym": "C",
+   "value": "1uF 250V X7R",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG (LCSC C381468); alt Murata GRM55DR72E105KW01L (2220)",
+   "note": "HF loop cap at leg",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    770.89
+   ]
+  },
+  {
+   "ref": "R93",
+   "sym": "SHUNT4",
+   "value": "0.5mR 10W",
+   "fp": "Resistor_SMD:R_Shunt_Isabellenhuette_BVR4026",
+   "nets": {
+    "1": "SH_W",
+    "4": "GND",
+    "2": "KS1_W",
+    "3": "KSN1_W"
+   },
+   "mpn": "Bourns CSS4J-4026R-L500F",
+   "note": "4-terminal, Kelvin routed, paralleled",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    784.86
+   ]
+  },
+  {
+   "ref": "R94",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS1_W",
+    "2": "KS_W"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    798.83
+   ]
+  },
+  {
+   "ref": "R95",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN1_W",
+    "2": "KSN_W"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    811.53
+   ]
+  },
+  {
+   "ref": "R96",
+   "sym": "SHUNT4",
+   "value": "0.5mR 10W",
+   "fp": "Resistor_SMD:R_Shunt_Isabellenhuette_BVR4026",
+   "nets": {
+    "1": "SH_W",
+    "4": "GND",
+    "2": "KS2_W",
+    "3": "KSN2_W"
+   },
+   "mpn": "Bourns CSS4J-4026R-L500F",
+   "note": "4-terminal, Kelvin routed, paralleled",
+   "block": "leg_W",
+   "at": [
+    229.87,
+    825.5
+   ]
+  },
+  {
+   "ref": "R97",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS2_W",
+    "2": "KS_W"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    839.47
+   ]
+  },
+  {
+   "ref": "R98",
+   "sym": "R",
+   "value": "10R 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN2_W",
+    "2": "KSN_W"
+   },
+   "mpn": "",
+   "note": "Kelvin averaging",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    852.17
+   ]
+  },
+  {
+   "ref": "R99",
+   "sym": "R",
+   "value": "0R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KSN_W",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "Kelvin return joins signal ground at the shunts only",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    864.87
+   ]
+  },
+  {
+   "ref": "R100",
+   "sym": "R",
+   "value": "1k 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "KS_W",
+    "2": "AIN_W"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    877.57
+   ]
+  },
+  {
+   "ref": "R101",
+   "sym": "R",
+   "value": "31.6k 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "AIN_W",
+    "2": "V3V3A"
+   },
+   "mpn": "",
+   "note": "offset 101 mV -> 1.65 V after PGA x16",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    890.27
+   ]
+  },
+  {
+   "ref": "C55",
+   "sym": "C",
+   "value": "220pF C0G",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "AIN_W",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "review 2: tau 0.21 us so the ADC settles in the short low-side window at high duty",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    902.97
+   ]
+  },
+  {
+   "ref": "J10",
+   "sym": "LUG",
+   "value": "Phase W (M6)",
+   "fp": "MountingHole:MountingHole_6.4mm_M6_Pad_Via",
+   "nets": {
+    "1": "PH_W"
+   },
+   "mpn": "",
+   "note": "Motor phase",
+   "block": "leg_W",
+   "at": [
+    228.6,
+    915.67
+   ]
+  },
+  {
+   "ref": "J3",
+   "sym": "CONN_16",
+   "value": "Main harness",
+   "fp": "Connector_Molex:Molex_Mini-Fit_Jr_5566-16A_2x08_P4.20mm_Vertical",
+   "nets": {
+    "1": "KSI",
+    "2": "GND",
+    "3": "V5S",
+    "4": "THR_IN",
+    "5": "BRK_L",
+    "6": "BRK_H",
+    "7": "SPD_L",
+    "8": "SPD_H",
+    "9": "REV_IN",
+    "10": "PARK_IN",
+    "11": "CRUISE_IN",
+    "12": "STAND_IN",
+    "13": "THEFT_IN",
+    "14": "SPD_OUT",
+    "15": "DISP_LINE",
+    "16": "GND"
+   },
+   "mpn": "Molex 5566-16A (prototype); sealed equivalent for production",
+   "note": "",
+   "block": "conn",
+   "at": [
+    548.64,
+    63.5
+   ]
+  },
+  {
+   "ref": "D28",
+   "sym": "D",
+   "value": "S1M",
+   "fp": "Diode_SMD:D_SMA",
+   "nets": {
+    "2": "KSI",
+    "1": "KSI_D"
+   },
+   "mpn": "Diodes Inc S1M-13-F",
+   "note": "reverse protection",
+   "block": "supply",
+   "at": [
+    274.32,
+    44.45
+   ]
+  },
+  {
+   "ref": "R102",
+   "sym": "R",
+   "value": "10R",
+   "fp": "Resistor_SMD:R_1206_3216Metric",
+   "nets": {
+    "1": "KSI_D",
+    "2": "VIN_REG"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    57.15
+   ]
+  },
+  {
+   "ref": "D29",
+   "sym": "TVS",
+   "value": "SMBJ90A",
+   "fp": "Diode_SMD:D_SMB",
+   "nets": {
+    "2": "GND",
+    "1": "VIN_REG"
+   },
+   "mpn": "Littelfuse SMBJ90A",
+   "note": "breakdown 100-110.5 V; with the 10 ohm series resistor surge current stays low so VIN < 115 V",
+   "block": "supply",
+   "at": [
+    274.32,
+    69.85
+   ]
+  },
+  {
+   "ref": "C56",
+   "sym": "C",
+   "value": "1uF 250V",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VIN_REG",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    82.55
+   ]
+  },
+  {
+   "ref": "C57",
+   "sym": "C",
+   "value": "1uF 250V",
+   "fp": "Capacitor_SMD:C_1812_4532Metric",
+   "nets": {
+    "1": "VIN_REG",
+    "2": "GND"
+   },
+   "mpn": "PSA FS43X105K251EGG",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    95.25
+   ]
+  },
+  {
+   "ref": "#FLG3",
+   "sym": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "fp": "",
+   "nets": {
+    "1": "VIN_REG"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    107.95
+   ]
+  },
+  {
+   "ref": "U4",
+   "sym": "LM5169",
+   "value": "LM5169FDDAR",
+   "fp": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm",
+   "nets": {
+    "2": "VIN_REG",
+    "3": "EN15",
+    "4": "RT15",
+    "1": "GND",
+    "9": "GND",
+    "7": "BST15",
+    "8": "SW15",
+    "5": "FB15",
+    "6": "PG15"
+   },
+   "mpn": "TI LM5169FDDAR",
+   "note": "15 V gate-drive rail",
+   "block": "supply",
+   "at": [
+    279.4,
+    125.73
+   ]
+  },
+  {
+   "ref": "R103",
+   "sym": "R",
+   "value": "1M",
+   "fp": "Resistor_SMD:R_1206_3216Metric",
+   "nets": {
+    "1": "VIN_REG",
+    "2": "EN15"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    143.51
+   ]
+  },
+  {
+   "ref": "R104",
+   "sym": "R",
+   "value": "36k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "EN15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "UVLO about 43 V",
+   "block": "supply",
+   "at": [
+    274.32,
+    156.21
+   ]
+  },
+  {
+   "ref": "R105",
+   "sym": "R",
+   "value": "124k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "RT15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "about 300 kHz per LM5169 RT equation (review: 125k)",
+   "block": "supply",
+   "at": [
+    274.32,
+    168.91
+   ]
+  },
+  {
+   "ref": "C58",
+   "sym": "C",
+   "value": "2.2nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "BST15",
+    "2": "SW15"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    181.61
+   ]
+  },
+  {
+   "ref": "L1",
+   "sym": "L",
+   "value": "100uH",
+   "fp": "Inductor_SMD:L_Bourns-SRN6028",
+   "nets": {
+    "1": "SW15",
+    "2": "V15"
+   },
+   "mpn": "Bourns SRN6028-101M (TO VERIFY Isat >= 0.5 A)",
+   "note": "ripple 0.41 A pk-pk at 87.6 V, peak 0.41 A < 0.71 A limit",
+   "block": "supply",
+   "at": [
+    274.32,
+    194.31
+   ]
+  },
+  {
+   "ref": "R106",
+   "sym": "R",
+   "value": "475k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SW15",
+    "2": "RINJ15"
+   },
+   "mpn": "",
+   "note": "ripple injection Rr",
+   "block": "supply",
+   "at": [
+    274.32,
+    207.01
+   ]
+  },
+  {
+   "ref": "C59",
+   "sym": "C",
+   "value": "3.3nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "RINJ15",
+    "2": "V15"
+   },
+   "mpn": "",
+   "note": "ripple injection Cr",
+   "block": "supply",
+   "at": [
+    274.32,
+    219.71
+   ]
+  },
+  {
+   "ref": "C60",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "RINJ15",
+    "2": "FB15"
+   },
+   "mpn": "",
+   "note": "ripple injection Cac: about 25 mV at FB",
+   "block": "supply",
+   "at": [
+    274.32,
+    232.41
+   ]
+  },
+  {
+   "ref": "C61",
+   "sym": "CP",
+   "value": "100uF 25V",
+   "fp": "Capacitor_SMD:CP_Elec_8x10",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "Panasonic EEE-FK1E101P (verify)",
+   "note": "bulk for bootstrap charging at first PWM enable",
+   "block": "supply",
+   "at": [
+    274.32,
+    245.11
+   ]
+  },
+  {
+   "ref": "R107",
+   "sym": "R",
+   "value": "113k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V15",
+    "2": "FB15"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    257.81
+   ]
+  },
+  {
+   "ref": "R108",
+   "sym": "R",
+   "value": "10k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "FB15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "14.76 V with VFB 1.2 V [S datasheet]",
+   "block": "supply",
+   "at": [
+    274.32,
+    270.51
+   ]
+  },
+  {
+   "ref": "R109",
+   "sym": "R",
+   "value": "0R DNP",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PG15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "PGOOD not used",
+   "block": "supply",
+   "at": [
+    274.32,
+    283.21
+   ]
+  },
+  {
+   "ref": "C62",
+   "sym": "C",
+   "value": "10uF 25V",
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    295.91
+   ]
+  },
+  {
+   "ref": "C63",
+   "sym": "C",
+   "value": "10uF 25V",
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    308.61
+   ]
+  },
+  {
+   "ref": "#FLG4",
+   "sym": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "fp": "",
+   "nets": {
+    "1": "V15"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    321.31
+   ]
+  },
+  {
+   "ref": "U5",
+   "sym": "TPS560430",
+   "value": "TPS560430XDBVR",
+   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+   "nets": {
+    "5": "V15",
+    "4": "EN5",
+    "2": "GND",
+    "1": "CB5",
+    "6": "SW5",
+    "3": "FB5"
+   },
+   "mpn": "TI TPS560430XDBVR",
+   "note": "5 V logic and sensor rail",
+   "block": "supply",
+   "at": [
+    278.13,
+    336.55
+   ]
+  },
+  {
+   "ref": "R110",
+   "sym": "R",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V15",
+    "2": "EN5"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    351.79
+   ]
+  },
+  {
+   "ref": "C64",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "CB5",
+    "2": "SW5"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    364.49
+   ]
+  },
+  {
+   "ref": "L2",
+   "sym": "L",
+   "value": "10uH",
+   "fp": "Inductor_SMD:L_Bourns-SRN4018",
+   "nets": {
+    "1": "SW5",
+    "2": "V5"
+   },
+   "mpn": "Bourns SRN4018-100M",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    377.19
+   ]
+  },
+  {
+   "ref": "R111",
+   "sym": "R",
+   "value": "100k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "FB5"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    389.89
+   ]
+  },
+  {
+   "ref": "R112",
+   "sym": "R",
+   "value": "24.9k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "FB5",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "5.02 V with VREF 1.000 V [S datasheet]",
+   "block": "supply",
+   "at": [
+    274.32,
+    402.59000000000003
+   ]
+  },
+  {
+   "ref": "C65",
+   "sym": "C",
+   "value": "4.7uF 25V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V15",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    415.29
+   ]
+  },
+  {
+   "ref": "C66",
+   "sym": "C",
+   "value": "22uF 10V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V5",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    427.99
+   ]
+  },
+  {
+   "ref": "C67",
+   "sym": "C",
+   "value": "22uF 10V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V5",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    440.69
+   ]
+  },
+  {
+   "ref": "#FLG5",
+   "sym": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "fp": "",
+   "nets": {
+    "1": "V5"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    453.39
+   ]
+  },
+  {
+   "ref": "U6",
+   "sym": "TLV75533",
+   "value": "TLV75533PDBVR",
+   "fp": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "1": "V5",
+    "3": "V5",
+    "2": "GND",
+    "5": "V3V3",
+    "4": "NC_LDO"
+   },
+   "mpn": "TI TLV75533PDBVR",
+   "note": "",
+   "block": "supply",
+   "at": [
+    278.13,
+    468.63
+   ]
+  },
+  {
+   "ref": "C68",
+   "sym": "C",
+   "value": "1uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    483.87
+   ]
+  },
+  {
+   "ref": "C69",
+   "sym": "C",
+   "value": "1uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    496.57
+   ]
+  },
+  {
+   "ref": "FB1",
+   "sym": "FB",
+   "value": "600R@100MHz",
+   "fp": "Inductor_SMD:L_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "V3V3A"
+   },
+   "mpn": "Murata BLM18KG601SN1D",
+   "note": "analog supply",
+   "block": "supply",
+   "at": [
+    274.32,
+    509.27
+   ]
+  },
+  {
+   "ref": "C70",
+   "sym": "C",
+   "value": "1uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V3V3A",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    521.97
+   ]
+  },
+  {
+   "ref": "C71",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V3V3A",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    534.67
+   ]
+  },
+  {
+   "ref": "#FLG6",
+   "sym": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "fp": "",
+   "nets": {
+    "1": "V3V3A"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    547.37
+   ]
+  },
+  {
+   "ref": "F1",
+   "sym": "PTC",
+   "value": "0.1A PTC",
+   "fp": "Fuse:Fuse_1206_3216Metric",
+   "nets": {
+    "1": "V5",
+    "2": "V5S"
+   },
+   "mpn": "Bourns MF-NSMF010/30X-2 (alt TECHFUSE nSMD010, LCSC C70065)",
+   "note": "sensor supply protection",
+   "block": "supply",
+   "at": [
+    274.32,
+    560.07
+   ]
+  },
+  {
+   "ref": "C72",
+   "sym": "C",
+   "value": "10uF 10V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V5S",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    572.77
+   ]
+  },
+  {
+   "ref": "#FLG7",
+   "sym": "PWR_FLAG",
+   "value": "PWR_FLAG",
+   "fp": "",
+   "nets": {
+    "1": "V5S"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "supply",
+   "at": [
+    274.32,
+    585.47
+   ]
+  },
+  {
+   "ref": "U10",
+   "sym": "STM32G431CBT6",
+   "value": "STM32G431CBT6",
+   "fp": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+   "nets": {
+    "1": "V3V3",
+    "2": "IN_BRAKE",
+    "3": "IN_CRUISE",
+    "4": "IN_STAND",
+    "5": "OSC_IN",
+    "6": "OSC_OUT",
+    "7": "NRST",
+    "8": "VB_SENSE",
+    "9": "AIN_U",
+    "10": "IU_OUT",
+    "11": "THR_ADC",
+    "12": "NTC_FET",
+    "13": "NTC_MOT_ADC",
+    "14": "IV_OUT",
+    "15": "AIN_V",
+    "16": "AIN_W",
+    "17": "IW_OUT",
+    "18": "SPDSEL_ADC",
+    "19": "GND",
+    "20": "V3V3A",
+    "21": "V3V3A",
+    "22": "DISP_TX",
+    "23": "GND",
+    "24": "V3V3",
+    "25": "IN_THEFT",
+    "26": "BKIN_N",
+    "27": "PWM_UL",
+    "28": "PWM_VL",
+    "29": "PWM_WL",
+    "30": "PWM_UH",
+    "31": "PWM_VH",
+    "32": "PWM_WH",
+    "33": "CAN_RX",
+    "34": "CAN_TX",
+    "35": "GND",
+    "36": "V3V3",
+    "37": "SWDIO",
+    "38": "SWCLK",
+    "39": "IN_PARK",
+    "40": "CFG_TX",
+    "41": "CFG_RX",
+    "42": "HALL_A_IN",
+    "43": "HALL_B_IN",
+    "44": "HALL_C_IN",
+    "45": "SPD_DRV",
+    "46": "IN_REV",
+    "47": "GND",
+    "48": "V3V3"
+   },
+   "mpn": "ST STM32G431CBT6",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    330.2,
+    73.66
+   ]
+  },
+  {
+   "ref": "C73",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    320.04,
+    115.57000000000001
+   ]
+  },
+  {
+   "ref": "C74",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    320.04,
+    128.27
+   ]
+  },
+  {
+   "ref": "C75",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    320.04,
+    140.97
+   ]
+  },
+  {
+   "ref": "C76",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    320.04,
+    153.67000000000002
+   ]
+  },
+  {
+   "ref": "C77",
+   "sym": "C",
+   "value": "4.7uF",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    320.04,
+    166.37
+   ]
+  },
+  {
+   "ref": "C78",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "NRST",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    320.04,
+    179.07
+   ]
+  },
+  {
+   "ref": "Y1",
+   "sym": "XTAL4",
+   "value": "8MHz",
+   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "nets": {
+    "1": "OSC_IN",
+    "3": "OSC_OUT",
+    "2": "GND",
+    "4": "GND"
+   },
+   "mpn": "Abracon ABM8-8.000MHZ-12-D2Y-T (alt TKD SX32Y008000BC1T001, LCSC C20617233)",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    321.31,
+    193.04
+   ]
+  },
+  {
+   "ref": "C79",
+   "sym": "C",
+   "value": "12pF C0G",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "OSC_IN",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    320.04,
+    207.01
+   ]
+  },
+  {
+   "ref": "C80",
+   "sym": "C",
+   "value": "12pF C0G",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "OSC_OUT",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "mcu",
+   "at": [
+    320.04,
+    219.71
+   ]
+  },
+  {
+   "ref": "J4",
+   "sym": "CONN_05",
+   "value": "SWD",
+   "fp": "Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical",
+   "nets": {
+    "1": "V3V3",
+    "2": "SWDIO",
+    "3": "SWCLK",
+    "4": "NRST",
+    "5": "GND"
+   },
+   "mpn": "",
+   "note": "programming",
+   "block": "mcu",
+   "at": [
+    320.04,
+    237.49
+   ]
+  },
+  {
+   "ref": "R113",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SPD_DRV",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "PB8-BOOT0 low at reset",
+   "block": "mcu",
+   "at": [
+    320.04,
+    255.27
+   ]
+  },
+  {
+   "ref": "R114",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "IU_OUT",
+    "2": "IU_CMP"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    44.45
+   ]
+  },
+  {
+   "ref": "C81",
+   "sym": "C",
+   "value": "1nF C0G",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IU_CMP",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "comparator filter 1 us",
+   "block": "ocp",
+   "at": [
+    365.76,
+    57.15
+   ]
+  },
+  {
+   "ref": "R115",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "IV_OUT",
+    "2": "IV_CMP"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    69.85
+   ]
+  },
+  {
+   "ref": "C82",
+   "sym": "C",
+   "value": "1nF C0G",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IV_CMP",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "comparator filter 1 us",
+   "block": "ocp",
+   "at": [
+    365.76,
+    82.55
+   ]
+  },
+  {
+   "ref": "R116",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "IW_OUT",
+    "2": "IW_CMP"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    95.25
+   ]
+  },
+  {
+   "ref": "C83",
+   "sym": "C",
+   "value": "1nF C0G",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IW_CMP",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "comparator filter 1 us",
+   "block": "ocp",
+   "at": [
+    365.76,
+    107.95
+   ]
+  },
+  {
+   "ref": "R117",
+   "sym": "R",
+   "value": "2.05k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3A",
+    "2": "VREF_HI"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    120.65
+   ]
+  },
+  {
+   "ref": "R118",
+   "sym": "R",
+   "value": "10k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VREF_HI",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "2.74 V = +280 A",
+   "block": "ocp",
+   "at": [
+    365.76,
+    133.35
+   ]
+  },
+  {
+   "ref": "R119",
+   "sym": "R",
+   "value": "10k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3A",
+    "2": "VREF_LO"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    146.05
+   ]
+  },
+  {
+   "ref": "R120",
+   "sym": "R",
+   "value": "2.05k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VREF_LO",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "0.56 V = -281 A",
+   "block": "ocp",
+   "at": [
+    365.76,
+    158.75
+   ]
+  },
+  {
+   "ref": "R121",
+   "sym": "R",
+   "value": "5.1k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3A",
+    "2": "VREF_OV"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    171.45
+   ]
+  },
+  {
+   "ref": "R122",
+   "sym": "R",
+   "value": "30.1k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VREF_OV",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "2.82 V = 96 V bus",
+   "block": "ocp",
+   "at": [
+    365.76,
+    184.15
+   ]
+  },
+  {
+   "ref": "C84",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "VREF_HI",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    196.85
+   ]
+  },
+  {
+   "ref": "C85",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "VREF_LO",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    209.55
+   ]
+  },
+  {
+   "ref": "C86",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "VREF_OV",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    222.25
+   ]
+  },
+  {
+   "ref": "U7",
+   "sym": "LM339",
+   "value": "LM339DR",
+   "fp": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+   "nets": {
+    "4": "IU_CMP",
+    "5": "VREF_HI",
+    "6": "VREF_LO",
+    "7": "IU_CMP",
+    "8": "IV_CMP",
+    "9": "VREF_HI",
+    "10": "VREF_LO",
+    "11": "IV_CMP",
+    "3": "V5",
+    "12": "GND",
+    "2": "BKIN_N",
+    "1": "BKIN_N",
+    "14": "BKIN_N",
+    "13": "BKIN_N"
+   },
+   "mpn": "TI LM339DR",
+   "note": "U+ / U- / V+ / V- window",
+   "block": "ocp",
+   "at": [
+    369.57,
+    243.84
+   ]
+  },
+  {
+   "ref": "U8",
+   "sym": "LM339",
+   "value": "LM339DR",
+   "fp": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+   "nets": {
+    "4": "IW_CMP",
+    "5": "VREF_HI",
+    "6": "VREF_LO",
+    "7": "IW_CMP",
+    "8": "VB_SENSE",
+    "9": "VREF_OV",
+    "10": "GND",
+    "11": "VREF_HI",
+    "3": "V5",
+    "12": "GND",
+    "2": "BKIN_N",
+    "1": "BKIN_N",
+    "14": "BKIN_N",
+    "13": "BKIN_N"
+   },
+   "mpn": "TI LM339DR",
+   "note": "W+ / W- / bus OV / spare (held off)",
+   "block": "ocp",
+   "at": [
+    369.57,
+    274.32
+   ]
+  },
+  {
+   "ref": "C87",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    295.91
+   ]
+  },
+  {
+   "ref": "C88",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    308.61
+   ]
+  },
+  {
+   "ref": "R123",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "BKIN_N"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    321.31
+   ]
+  },
+  {
+   "ref": "C89",
+   "sym": "C",
+   "value": "100pF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "BKIN_N",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "ocp",
+   "at": [
+    365.76,
+    334.01
+   ]
+  },
+  {
+   "ref": "R124",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "BRK_L"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    44.45
+   ]
+  },
+  {
+   "ref": "R125",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BRK_L",
+    "2": "IN_BRAKE"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    57.15
+   ]
+  },
+  {
+   "ref": "C90",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IN_BRAKE",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    69.85
+   ]
+  },
+  {
+   "ref": "D30",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "V3V3",
+    "3": "IN_BRAKE"
+   },
+   "mpn": "Nexperia BAT54S,215",
+   "note": "clamp",
+   "block": "inputs",
+   "at": [
+    412.75,
+    83.82000000000001
+   ]
+  },
+  {
+   "ref": "R126",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "CRUISE_IN"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    97.79
+   ]
+  },
+  {
+   "ref": "R127",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CRUISE_IN",
+    "2": "IN_CRUISE"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    110.49
+   ]
+  },
+  {
+   "ref": "C91",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IN_CRUISE",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    123.19
+   ]
+  },
+  {
+   "ref": "D31",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "V3V3",
+    "3": "IN_CRUISE"
+   },
+   "mpn": "Nexperia BAT54S,215",
+   "note": "clamp",
+   "block": "inputs",
+   "at": [
+    412.75,
+    137.16
+   ]
+  },
+  {
+   "ref": "R128",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "STAND_IN"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    151.13
+   ]
+  },
+  {
+   "ref": "R129",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "STAND_IN",
+    "2": "IN_STAND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    163.83
+   ]
+  },
+  {
+   "ref": "C92",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IN_STAND",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    176.53
+   ]
+  },
+  {
+   "ref": "D32",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "V3V3",
+    "3": "IN_STAND"
+   },
+   "mpn": "Nexperia BAT54S,215",
+   "note": "clamp",
+   "block": "inputs",
+   "at": [
+    412.75,
+    190.5
+   ]
+  },
+  {
+   "ref": "R130",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "REV_IN"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    204.47
+   ]
+  },
+  {
+   "ref": "R131",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "REV_IN",
+    "2": "IN_REV"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    217.17000000000002
+   ]
+  },
+  {
+   "ref": "C93",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IN_REV",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    229.87
+   ]
+  },
+  {
+   "ref": "D33",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "V3V3",
+    "3": "IN_REV"
+   },
+   "mpn": "Nexperia BAT54S,215",
+   "note": "clamp",
+   "block": "inputs",
+   "at": [
+    412.75,
+    243.84
+   ]
+  },
+  {
+   "ref": "R132",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "PARK_IN"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    257.81
+   ]
+  },
+  {
+   "ref": "R133",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PARK_IN",
+    "2": "IN_PARK"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    270.51
+   ]
+  },
+  {
+   "ref": "C94",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IN_PARK",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    283.21
+   ]
+  },
+  {
+   "ref": "D34",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "V3V3",
+    "3": "IN_PARK"
+   },
+   "mpn": "Nexperia BAT54S,215",
+   "note": "clamp",
+   "block": "inputs",
+   "at": [
+    412.75,
+    297.18
+   ]
+  },
+  {
+   "ref": "R134",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "THEFT_IN"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    311.15
+   ]
+  },
+  {
+   "ref": "R135",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "THEFT_IN",
+    "2": "IN_THEFT"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    323.85
+   ]
+  },
+  {
+   "ref": "C95",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "IN_THEFT",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    336.55
+   ]
+  },
+  {
+   "ref": "D35",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "V3V3",
+    "3": "IN_THEFT"
+   },
+   "mpn": "Nexperia BAT54S,215",
+   "note": "clamp",
+   "block": "inputs",
+   "at": [
+    412.75,
+    350.52
+   ]
+  },
+  {
+   "ref": "R136",
+   "sym": "R",
+   "value": "22k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BRK_H",
+    "2": "BRKH_B"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    364.49
+   ]
+  },
+  {
+   "ref": "R137",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BRKH_B",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    377.19
+   ]
+  },
+  {
+   "ref": "Q25",
+   "sym": "NPN",
+   "value": "MMBT3904",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "BRKH_B",
+    "3": "IN_BRAKE",
+    "2": "GND"
+   },
+   "mpn": "Nexperia MMBT3904,215",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    412.75,
+    391.16
+   ]
+  },
+  {
+   "ref": "R138",
+   "sym": "R",
+   "value": "10k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "THR_IN",
+    "2": "THR_ADC"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    405.13
+   ]
+  },
+  {
+   "ref": "R139",
+   "sym": "R",
+   "value": "20k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "THR_ADC",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    417.83
+   ]
+  },
+  {
+   "ref": "C96",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "THR_ADC",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    430.53000000000003
+   ]
+  },
+  {
+   "ref": "D36",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "V3V3A",
+    "3": "THR_ADC"
+   },
+   "mpn": "Nexperia BAT54S,215",
+   "note": "clamp",
+   "block": "inputs",
+   "at": [
+    412.75,
+    444.5
+   ]
+  },
+  {
+   "ref": "R140",
+   "sym": "R",
+   "value": "10k 1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3A",
+    "2": "SPDSEL_ADC"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    458.47
+   ]
+  },
+  {
+   "ref": "R141",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SPD_L",
+    "2": "SPDSEL_ADC"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    471.17
+   ]
+  },
+  {
+   "ref": "R142",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SPD_H",
+    "2": "SPDSEL_ADC"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    483.87
+   ]
+  },
+  {
+   "ref": "C97",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "SPDSEL_ADC",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "inputs",
+   "at": [
+    411.48,
+    496.57
+   ]
+  },
+  {
+   "ref": "D37",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "V3V3A",
+    "3": "SPDSEL_ADC"
+   },
+   "mpn": "Nexperia BAT54S,215",
+   "note": "clamp",
+   "block": "inputs",
+   "at": [
+    412.75,
+    510.54
+   ]
+  },
+  {
+   "ref": "J5",
+   "sym": "CONN_06",
+   "value": "Motor sensors",
+   "fp": "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
+   "nets": {
+    "1": "V5S",
+    "2": "GND",
+    "3": "HALL_A",
+    "4": "HALL_B",
+    "5": "HALL_C",
+    "6": "NTC_MOT"
+   },
+   "mpn": "JST B6B-XH-A (prototype); sealed 6-pin for production",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    50.8
+   ]
+  },
+  {
+   "ref": "R143",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "HALL_A"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    69.85
+   ]
+  },
+  {
+   "ref": "R144",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HALL_A",
+    "2": "HALL_A_IN"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    82.55
+   ]
+  },
+  {
+   "ref": "C98",
+   "sym": "C",
+   "value": "1nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "HALL_A_IN",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    95.25
+   ]
+  },
+  {
+   "ref": "R145",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "HALL_B"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    107.95
+   ]
+  },
+  {
+   "ref": "R146",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HALL_B",
+    "2": "HALL_B_IN"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    120.65
+   ]
+  },
+  {
+   "ref": "C99",
+   "sym": "C",
+   "value": "1nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "HALL_B_IN",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    133.35
+   ]
+  },
+  {
+   "ref": "R147",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "HALL_C"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    146.05
+   ]
+  },
+  {
+   "ref": "R148",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "HALL_C",
+    "2": "HALL_C_IN"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    158.75
+   ]
+  },
+  {
+   "ref": "C100",
+   "sym": "C",
+   "value": "1nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "HALL_C_IN",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    171.45
+   ]
+  },
+  {
+   "ref": "R149",
+   "sym": "R",
+   "value": "10k 0.5%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3A",
+    "2": "NTC_MOT"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    184.15
+   ]
+  },
+  {
+   "ref": "R150",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "NTC_MOT",
+    "2": "NTC_MOT_ADC"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    196.85
+   ]
+  },
+  {
+   "ref": "C101",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "NTC_MOT_ADC",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    209.55
+   ]
+  },
+  {
+   "ref": "R151",
+   "sym": "R",
+   "value": "10k 0.5%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V3V3A",
+    "2": "NTC_FET"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    222.25
+   ]
+  },
+  {
+   "ref": "R152",
+   "sym": "R",
+   "value": "NTC 10k B3380",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "NTC_FET",
+    "2": "GND"
+   },
+   "mpn": "Murata NCP18XH103F03RB",
+   "note": "place between low-side FETs",
+   "block": "sensors",
+   "at": [
+    457.2,
+    234.95000000000002
+   ]
+  },
+  {
+   "ref": "C102",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "NTC_FET",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "sensors",
+   "at": [
+    457.2,
+    247.65
+   ]
+  },
+  {
+   "ref": "R153",
+   "sym": "R",
+   "value": "220R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "DISP_TX",
+    "2": "DISP_LINE"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    44.45
+   ]
+  },
+  {
+   "ref": "R154",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "DISP_LINE"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    57.15
+   ]
+  },
+  {
+   "ref": "R155",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SPD_DRV",
+    "2": "SPDQ_B"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    69.85
+   ]
+  },
+  {
+   "ref": "Q26",
+   "sym": "NPN",
+   "value": "MMBT3904",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "SPDQ_B",
+    "3": "SPD_OUT",
+    "2": "GND"
+   },
+   "mpn": "Nexperia MMBT3904,215",
+   "note": "",
+   "block": "comms",
+   "at": [
+    504.19,
+    83.82000000000001
+   ]
+  },
+  {
+   "ref": "R156",
+   "sym": "R",
+   "value": "4.7k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "SPD_OUT"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    97.79
+   ]
+  },
+  {
+   "ref": "J6",
+   "sym": "CONN_04",
+   "value": "Config",
+   "fp": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+   "nets": {
+    "1": "V3V3",
+    "2": "CFG_TX_C",
+    "3": "CFG_RX_C",
+    "4": "GND"
+   },
+   "mpn": "JST SM04B-GHS-TB",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    114.3
+   ]
+  },
+  {
+   "ref": "R157",
+   "sym": "R",
+   "value": "100R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CFG_TX",
+    "2": "CFG_TX_C"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    130.81
+   ]
+  },
+  {
+   "ref": "R158",
+   "sym": "R",
+   "value": "100R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CFG_RX_C",
+    "2": "CFG_RX"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    143.51
+   ]
+  },
+  {
+   "ref": "U9",
+   "sym": "TCAN1042V",
+   "value": "TCAN1042VDRQ1",
+   "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "nets": {
+    "1": "CAN_TX",
+    "4": "CAN_RX",
+    "8": "GND",
+    "2": "GND",
+    "3": "V5",
+    "5": "V3V3",
+    "7": "CANH",
+    "6": "CANL"
+   },
+   "mpn": "TI TCAN1042VDRQ1 (2 Mbps, enough for classic CAN; TCAN1042GVDRQ1 for CAN FD 5 Mbps)",
+   "note": "",
+   "block": "comms",
+   "at": [
+    506.73,
+    160.02
+   ]
+  },
+  {
+   "ref": "C103",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V5",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    176.53
+   ]
+  },
+  {
+   "ref": "C104",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "V3V3",
+    "2": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    189.23
+   ]
+  },
+  {
+   "ref": "R159",
+   "sym": "R",
+   "value": "120R DNP",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CANH",
+    "2": "CANL"
+   },
+   "mpn": "",
+   "note": "fit at end of bus only",
+   "block": "comms",
+   "at": [
+    502.92,
+    201.93
+   ]
+  },
+  {
+   "ref": "J7",
+   "sym": "CONN_03",
+   "value": "CAN",
+   "fp": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+   "nets": {
+    "1": "CANH",
+    "2": "CANL",
+    "3": "GND"
+   },
+   "mpn": "",
+   "note": "",
+   "block": "comms",
+   "at": [
+    502.92,
+    217.17000000000002
+   ]
+  }
+ ],
+ "nets": [
+  "AIN_U",
+  "AIN_V",
+  "AIN_W",
+  "BA_U",
+  "BA_V",
+  "BA_W",
+  "BKIN_N",
+  "BLEED",
+  "BRKH_B",
+  "BRK_H",
+  "BRK_L",
+  "BST15",
+  "CANH",
+  "CANL",
+  "CAN_RX",
+  "CAN_TX",
+  "CB5",
+  "CFG_RX",
+  "CFG_RX_C",
+  "CFG_TX",
+  "CFG_TX_C",
+  "CRUISE_IN",
+  "DISP_LINE",
+  "DISP_TX",
+  "EN15",
+  "EN5",
+  "FB15",
+  "FB5",
+  "GH_U1",
+  "GH_U2",
+  "GH_U3",
+  "GH_U4",
+  "GH_V1",
+  "GH_V2",
+  "GH_V3",
+  "GH_V4",
+  "GH_W1",
+  "GH_W2",
+  "GH_W3",
+  "GH_W4",
+  "GL_U1",
+  "GL_U2",
+  "GL_U3",
+  "GL_U4",
+  "GL_V1",
+  "GL_V2",
+  "GL_V3",
+  "GL_V4",
+  "GL_W1",
+  "GL_W2",
+  "GL_W3",
+  "GL_W4",
+  "GND",
+  "GOH_U1",
+  "GOH_U2",
+  "GOH_U3",
+  "GOH_U4",
+  "GOH_V1",
+  "GOH_V2",
+  "GOH_V3",
+  "GOH_V4",
+  "GOH_W1",
+  "GOH_W2",
+  "GOH_W3",
+  "GOH_W4",
+  "GOL_U1",
+  "GOL_U2",
+  "GOL_U3",
+  "GOL_U4",
+  "GOL_V1",
+  "GOL_V2",
+  "GOL_V3",
+  "GOL_V4",
+  "GOL_W1",
+  "GOL_W2",
+  "GOL_W3",
+  "GOL_W4",
+  "HALL_A",
+  "HALL_A_IN",
+  "HALL_B",
+  "HALL_B_IN",
+  "HALL_C",
+  "HALL_C_IN",
+  "HB_U",
+  "HB_V",
+  "HB_W",
+  "HI_U",
+  "HI_V",
+  "HI_W",
+  "HO_U",
+  "HO_V",
+  "HO_W",
+  "IN_BRAKE",
+  "IN_CRUISE",
+  "IN_PARK",
+  "IN_REV",
+  "IN_STAND",
+  "IN_THEFT",
+  "IU_CMP",
+  "IU_OUT",
+  "IV_CMP",
+  "IV_OUT",
+  "IW_CMP",
+  "IW_OUT",
+  "KS1_U",
+  "KS1_V",
+  "KS1_W",
+  "KS2_U",
+  "KS2_V",
+  "KS2_W",
+  "KSI",
+  "KSI_D",
+  "KSN1_U",
+  "KSN1_V",
+  "KSN1_W",
+  "KSN2_U",
+  "KSN2_V",
+  "KSN2_W",
+  "KSN_U",
+  "KSN_V",
+  "KSN_W",
+  "KS_U",
+  "KS_V",
+  "KS_W",
+  "LI_U",
+  "LI_V",
+  "LI_W",
+  "LO_U",
+  "LO_V",
+  "LO_W",
+  "NRST",
+  "NTC_FET",
+  "NTC_MOT",
+  "NTC_MOT_ADC",
+  "OSC_IN",
+  "OSC_OUT",
+  "PARK_IN",
+  "PG15",
+  "PH_U",
+  "PH_V",
+  "PH_W",
+  "PWM_UH",
+  "PWM_UL",
+  "PWM_VH",
+  "PWM_VL",
+  "PWM_WH",
+  "PWM_WL",
+  "REV_IN",
+  "RINJ15",
+  "RT15",
+  "SH_U",
+  "SH_V",
+  "SH_W",
+  "SPDQ_B",
+  "SPDSEL_ADC",
+  "SPD_DRV",
+  "SPD_H",
+  "SPD_L",
+  "SPD_OUT",
+  "STAND_IN",
+  "SW15",
+  "SW5",
+  "SWCLK",
+  "SWDIO",
+  "THEFT_IN",
+  "THR_ADC",
+  "THR_IN",
+  "V15",
+  "V3V3",
+  "V3V3A",
+  "V5",
+  "V5S",
+  "VBAT",
+  "VB_MID",
+  "VB_SENSE",
+  "VIN_REG",
+  "VREF_HI",
+  "VREF_LO",
+  "VREF_OV"
+ ]
+}

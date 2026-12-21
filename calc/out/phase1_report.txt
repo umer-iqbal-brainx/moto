@@ -1,0 +1,92 @@
+PHASE 1 VEHICLE DYNAMICS  (labels: [C] calculated by this script)
+======================================================================
+1. Mass budget
+   cd70_dry                                 +82.0 kg  [S] Atlas Honda official page
+   remove_engine_with_carb                  -24.0 kg  [A] typical 70 cc engine assembly, replace with F2
+   remove_exhaust                            -3.5 kg  [A] replace with F3
+   remove_chain_sprockets_cover              -2.0 kg  [A] replace with F3
+   remove_stock_rear_wheel_with_tire         -7.0 kg  [A] replace with F4
+   remove_lead_acid_battery                  -1.0 kg  [A]
+   add_motor_wheel_with_tire                +20.6 kg  [C] Phase 4 CAD: motor wheel + 3.00-17 tire and tube (updated after 244 mm stator)
+   add_battery_with_enclosure               +25.0 kg  [A] 24S LFP 30 Ah about 22 kg plus 3 kg box
+   add_controller                            +2.5 kg  [A]
+   add_dcdc_harness_display                  +1.5 kg  [A]
+   add_brackets_torque_arms                  +3.0 kg  [A]
+   EV curb mass                              97.1 kg  [C]
+   Gross, solo                              172.1 kg  [C]
+   Gross, two up                            277.1 kg  [C]
+
+2. Static axle loads, two up
+   Rear   189.8 kg   Front   87.3 kg   [C]
+   Tire candidates (rear):
+   2.50-17 4PR (stock)            r_roll 271.0 mm  LI 38 = 132 kg  OVERLOADED ( 144 % of rating)  [A] typical LI, verify on sidewall (C3)
+   2.75-17 6PR                    r_roll 277.2 mm  LI 47 = 175 kg  OVERLOADED ( 108 % of rating)  [A] typical LI, verify with tire maker
+   3.00-17 6PR                    r_roll 283.3 mm  LI 50 = 190 kg  NO MARGIN ( 100 % of rating)  [A] typical LI, verify with tire maker
+   3.00-17 8PR                    r_roll 283.3 mm  LI 52 = 200 kg  OK (  95 % of rating)  [A] typical LI for 8PR, verify local availability
+   90/90-17 tubeless reinforced   r_roll 288.0 mm  LI 49 = 185 kg  OVERLOADED ( 103 % of rating)  [A] typical LI, verify with tire maker
+   -> Selected rear tire: 3.00-17 8PR, rolling radius 283.3 mm [C]
+
+3. Steady-speed road load on flat ground
+   speed   | solo: F N  T Nm  P kW | two up: F N  T Nm  P kW | two up rough road P kW
+    10 km/h |     28   7.9  0.08       |     44  12.4  0.12        |  0.16
+    15 km/h |     31   8.8  0.13       |     48  13.5  0.20        |  0.25
+    20 km/h |     36  10.1  0.20       |     53  15.0  0.29        |  0.37
+    25 km/h |     41  11.7  0.29       |     60  16.9  0.41        |  0.51
+    30 km/h |     48  13.7  0.40       |     68  19.2  0.57        |  0.68
+    35 km/h |     57  16.0  0.55       |     78  22.0  0.75        |  0.89
+    40 km/h |     66  18.7  0.73       |     89  25.2  0.99        |  1.14
+    45 km/h |     77  21.8  0.96       |    102  28.8  1.27        |  1.44
+    50 km/h |     89  25.2  1.24       |    116  32.9  1.61        |  1.80
+    55 km/h |    102  29.0  1.56       |    132  37.3  2.01        |  2.22
+    60 km/h |    117  33.1  1.95       |    149  42.2  2.49        |  2.71
+    65 km/h |    133  37.7  2.40       |    168  47.6  3.03        |  3.28
+    70 km/h |    150  42.5  2.92       |    188  53.3  3.66        |  3.92
+
+4. Key operating points
+   Wheel speed at 60 km/h: 562 rpm [C]
+   Cruise 60 km/h two up: force 149 N, torque 42.2 Nm, wheel power 2.49 kW [C]
+   Cruise 60 km/h solo:   wheel power 1.95 kW [C]
+   Sustained speed at 1500 W nameplate: two up 48 km/h, solo 54 km/h [C]
+   Hold 15 % grade two up: 126 Nm [C]
+   Start 15 % grade two up at 0.4 m/s2: 159 Nm [C]
+   -> Peak torque target (max of above + 10 %): 175 Nm [C]
+   Constant-torque region up to 17 km/h (164 rpm) at 3.0 kW [C]
+   0-40 km/h: solo 5.0 s, two up 8.5 s [C]
+   0-60 km/h: solo 13.5 s, two up 28.1 s [C]
+   Two-up climbing speed at continuous 2.5 kW / peak 3.0 kW:
+        4 % grade:   44 km/h /   49 km/h
+        6 % grade:   37 km/h /   42 km/h
+        8 % grade:   31 km/h /   36 km/h
+       10 % grade:   27 km/h /   32 km/h
+       15 % grade:   20 km/h /   23 km/h
+
+5. Battery and DC currents
+   Pack: 24S LFP, 76.8 V nominal, 87.6 V full, 72.0 V loaded low, 67.2 V cutoff [C]
+   Energy 2304 Wh rated, 2074 Wh usable [C]
+   Cruise 60 km/h two up: 2.91 kW electrical, 40 A at low SoC [C]
+   Peak 3 kW output: 3.87 kW electrical, 54 A at low SoC [C]
+   -> Controller battery current limit: 55 A [C]
+   -> BMS: continuous rating >= 60 A, peak >= 90 A for 10 s [C]
+   Pack C-rate at cruise 1.35 C, at peak 1.83 C [C]
+   Voltage sag at peak current: 4.1 V [C]
+
+6. Energy use and range (usable energy, new pack)
+   solo   steady 40 km/h:  22.4 Wh/km ->    93 km [C]
+   solo   steady 50 km/h:  29.7 Wh/km ->    70 km [C]
+   solo   steady 60 km/h:  38.7 Wh/km ->    54 km [C]
+   solo   city cycle (avg 24 km/h, regen 0 %):  29.1 Wh/km ->    71 km [C]
+   solo   city cycle (avg 24 km/h, regen 30 %):  27.8 Wh/km ->    75 km [C]
+   two up steady 40 km/h:  29.8 Wh/km ->    70 km [C]
+   two up steady 50 km/h:  38.5 Wh/km ->    54 km [C]
+   two up steady 60 km/h:  49.1 Wh/km ->    42 km [C]
+   two up city cycle (avg 24 km/h, regen 0 %):  41.4 Wh/km ->    50 km [C]
+   two up city cycle (avg 24 km/h, regen 30 %):  39.1 Wh/km ->    53 km [C]
+
+7. Motor constant targets (refined in Phase 2)
+   Available phase voltage (peak) at loaded low pack: 39.5 V [C]
+   Ke target: 0.564 V/(rad/s) phase peak, i.e. 102.3 V line-line peak per 1000 rpm [C]
+   Kt target: 0.846 Nm/A (phase peak current) [C]
+   No-load speed: 751 rpm at nominal (80 km/h), 856 rpm at full charge [C]
+   Back-EMF exceeds full pack voltage above 91 km/h (uncontrolled regen limit) [C]
+   Phase current: cruise 50 A peak (35 A rms), peak torque 207 A peak (146 A rms), before saturation [C]
+   Top speed is a firmware limit (60 km/h in mode 3), not the motor's natural no-load speed.

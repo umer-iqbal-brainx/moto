@@ -1,0 +1,121 @@
+PHASE 4 CAD REPORT ([C] generated from calc/out/phase2_design.json and phase3_results.json)
+==============================================================================
+1. Parts (STEP), validity and mass
+   stator_stack                 valid=True  vol     818.8 cm3  mass   6.01 kg  bbox  244.0 x  244.0 x   46.0 mm
+   magnet                       valid=True  vol       2.8 cm3  mass   0.00 kg  bbox    3.4 x   20.5 x   46.0 mm
+   magnets_32                   valid=True  vol      89.4 cm3  mass   0.67 kg  bbox  251.4 x  251.4 x   46.0 mm
+   rotor_ring                   valid=True  vol     252.3 cm3  mass   1.98 kg  bbox  263.4 x  263.4 x   52.0 mm
+   cast_wheel                   valid=True  vol    1206.0 cm3  mass   3.23 kg  bbox  453.8 x  453.8 x   86.7 mm
+   circlip_DIN472_47            valid=True  vol       0.7 cm3  mass   0.00 kg  bbox   49.3 x   49.3 x    1.8 mm
+   brake_cover                  valid=True  vol     435.5 cm3  mass   1.17 kg  bbox  273.4 x  273.4 x   37.0 mm
+   drum_liner_HT250             valid=True  vol      69.5 cm3  mass   0.50 kg  bbox  124.0 x  124.0 x   27.0 mm
+   stator_spider                valid=True  vol     339.6 cm3  mass   0.91 kg  bbox  173.2 x  173.2 x   46.0 mm
+   spider_insert_C45            valid=True  vol      27.5 cm3  mass   0.22 kg  bbox   40.0 x   40.0 x   46.0 mm
+   set_screw_M6x10              valid=True  vol       0.2 cm3  mass   0.00 kg  bbox    9.4 x    4.8 x    4.8 mm
+   axle_42CrMo4                 valid=True  vol      74.9 cm3  mass   0.59 kg  bbox   28.0 x   28.0 x  227.2 mm
+   axle_key_8x7                 valid=True  vol       1.8 cm3  mass   0.01 kg  bbox    7.0 x    8.0 x   32.0 mm
+   torque_plate                 valid=True  vol      26.3 cm3  mass   0.21 kg  bbox  103.3 x   74.0 x    8.0 mm
+   torque_plate_cable_side      valid=True  vol      26.3 cm3  mass   0.21 kg  bbox  103.3 x   74.0 x    8.0 mm
+   m8_nut_washer_brake          valid=True  vol       1.7 cm3  mass   0.00 kg  bbox   16.0 x   16.0 x    9.6 mm
+   m8_bolt_brake                valid=True  vol       2.2 cm3  mass   0.00 kg  bbox   14.6 x   14.6 x   30.9 mm
+   m8_nut_washer_cable          valid=True  vol       1.7 cm3  mass   0.00 kg  bbox   16.0 x   16.0 x    9.6 mm
+   m8_bolt_cable                valid=True  vol       2.2 cm3  mass   0.00 kg  bbox   14.6 x   14.6 x   30.9 mm
+   bearing_6204_cable           valid=True  vol      19.9 cm3  mass   0.00 kg  bbox   47.0 x   47.0 x   14.0 mm
+   seal_28x40x7_cable           valid=True  vol       4.5 cm3  mass   0.00 kg  bbox   40.0 x   40.0 x    7.0 mm
+   distance_collar_cable        valid=True  vol       8.2 cm3  mass   0.00 kg  bbox   28.0 x   28.0 x   28.5 mm
+   bearing_6204_brake           valid=True  vol      19.9 cm3  mass   0.00 kg  bbox   47.0 x   47.0 x   14.0 mm
+   seal_28x40x7_brake           valid=True  vol       4.5 cm3  mass   0.00 kg  bbox   40.0 x   40.0 x    7.0 mm
+   distance_collar_brake        valid=True  vol       5.9 cm3  mass   0.00 kg  bbox   32.0 x   32.0 x   19.0 mm
+   coil_envelopes               valid=True  vol     443.4 cm3  mass   0.00 kg  bbox  238.5 x  238.5 x   56.2 mm
+   cd70_brake_panel_envelope    valid=True  vol     107.6 cm3  mass   0.00 kg  bbox  132.0 x  132.0 x    9.5 mm
+   + copper 1.58 kg, bearings/seals 0.25 kg, misc 0.35 kg
+   Motor wheel without tire: 17.9 kg; with 3.00-17 tire and tube: 21.1 kg [C]
+
+2. Interference checks (common volume must be 0)
+   stator_stack           x magnets_32           common      0.00 mm3  OK
+   magnets_32             x rotor_ring           common      0.00 mm3  OK
+   stator_stack           x stator_spider        common      0.00 mm3  OK
+   coil_envelopes         x cast_wheel           common      0.00 mm3  OK
+   coil_envelopes         x brake_cover          common      0.00 mm3  OK
+   coil_envelopes         x stator_spider        common      0.00 mm3  OK
+   coil_envelopes         x magnets_32           common      0.00 mm3  OK
+   rotor_ring             x cast_wheel           common      0.00 mm3  OK
+   cast_wheel             x brake_cover          common      0.00 mm3  OK
+   axle_42CrMo4           x stator_spider        common      0.00 mm3  OK
+   axle_42CrMo4           x cast_wheel           common      0.00 mm3  OK
+   axle_42CrMo4           x brake_cover          common      0.00 mm3  OK
+   drum_liner_HT250       x brake_cover          common      0.00 mm3  OK
+   stator_stack           x coil_envelopes       common      0.00 mm3  OK
+   axle_42CrMo4           x bearing_6204_cable   common      0.00 mm3  OK
+   axle_42CrMo4           x bearing_6204_brake   common      0.00 mm3  OK
+   bearing_6204_cable     x cast_wheel           common      0.00 mm3  OK
+   bearing_6204_brake     x brake_cover          common      0.00 mm3  OK
+   seal_28x40x7_cable     x cast_wheel           common      0.00 mm3  OK
+   seal_28x40x7_brake     x brake_cover          common      0.00 mm3  OK
+   bearing_6204_cable     x stator_spider        common      0.00 mm3  OK
+   bearing_6204_brake     x stator_spider        common      0.00 mm3  OK
+   cd70_brake_panel_envelope x brake_cover          common      0.00 mm3  OK
+   cd70_brake_panel_envelope x drum_liner_HT250     common      0.00 mm3  OK
+   torque_plate           x cd70_brake_panel_envelope common      0.00 mm3  OK
+   distance_collar_cable  x seal_28x40x7_cable   common      0.00 mm3  OK
+   distance_collar_brake  x seal_28x40x7_brake   common      0.00 mm3  OK
+   distance_collar_cable  x cast_wheel           common      0.00 mm3  OK
+   distance_collar_brake  x brake_cover          common      0.00 mm3  OK
+   distance_collar_brake  x drum_liner_HT250     common      0.00 mm3  OK
+   distance_collar_brake  x cd70_brake_panel_envelope common      0.00 mm3  OK
+   distance_collar_cable  x torque_plate_cable_side common      0.00 mm3  OK
+   distance_collar_cable  x bearing_6204_cable   common      0.00 mm3  OK
+   distance_collar_brake  x bearing_6204_brake   common      0.00 mm3  OK
+   distance_collar_cable  x axle_42CrMo4         common      0.00 mm3  OK
+   distance_collar_brake  x axle_42CrMo4         common      0.00 mm3  OK
+   axle_key_8x7           x stator_spider        common      0.00 mm3  OK
+   spider_insert_C45      x axle_42CrMo4         common      0.00 mm3  OK
+   spider_insert_C45      x stator_spider        common      0.00 mm3  OK
+   axle_key_8x7           x spider_insert_C45    common      0.00 mm3  OK
+   set_screw_M6x10        x axle_key_8x7         common      0.00 mm3  OK
+   set_screw_M6x10        x coil_envelopes       common      0.00 mm3  OK
+   spider_insert_C45      x bearing_6204_cable   common      0.00 mm3  OK
+   circlip_DIN472_47      x brake_cover          common      0.00 mm3  OK
+   circlip_DIN472_47      x bearing_6204_brake   common      0.00 mm3  OK
+   circlip_DIN472_47      x stator_spider        common      0.00 mm3  OK
+   circlip_DIN472_47      x axle_42CrMo4         common      0.00 mm3  OK
+   brake_cover            x stator_spider        common      0.00 mm3  OK
+   brake_cover            x coil_envelopes       common      0.00 mm3  OK
+   m8_nut_washer_brake    x cd70_brake_panel_envelope common      0.00 mm3  OK
+   m8_nut_washer_brake    x brake_cover          common      0.00 mm3  OK
+   m8_nut_washer_brake    x drum_liner_HT250     common      0.00 mm3  OK
+   m8_bolt_brake          x cd70_brake_panel_envelope common      0.00 mm3  OK
+   m8_nut_washer_cable    x cast_wheel           common      0.00 mm3  OK
+   m8_bolt_cable          x cast_wheel           common      0.00 mm3  OK
+   torque_plate           x brake_cover          common      0.00 mm3  OK
+   torque_plate_cable_side x cast_wheel           common      0.00 mm3  OK
+   distance_collar_brake  x torque_plate         common      0.00 mm3  OK
+   distance_collar_cable  x spider_insert_C45    common      0.00 mm3  OK
+
+3. Clearances and stack-up [C]
+   Air gap stator OD to magnet face: 0.70 mm (design 0.70)
+   End turn to cover inner face: 3.0 mm each side
+   Shell OD 273.4 mm; motor body width over covers 74.2 mm; over brake drum 101.2 mm
+   cable seal           z   -55.6 ..   -48.6
+   cable collar         z   -73.6 ..   -45.1
+   brake collar         z    45.1 ..    64.1
+   cable torque plate   z   -81.6 ..   -73.6
+   cable dropout        z   -87.6 ..   -81.6
+   brake bearing        z    31.1 ..    45.1
+   brake seal           z    48.6 ..    55.6
+   drum                 z    37.1 ..    64.1
+   CD 70 brake panel    z    64.1 ..    73.6
+   brake torque plate   z    73.6 ..    81.6
+   brake dropout        z    81.6 ..    87.6
+   Axle stress spans: dropouts 169.2 mm, bearings 76.2 mm vs calc/phase3 169.2 / 76.2: MATCH
+   Cable exit cross hole z -27.5 .. -14.5 (bearing shoulder at -31.1, key starts -12.0); spider notched for the cable
+   Torque plate: arm 30 deg below horizontal toward the front, bolt 80 mm from the axle at forward 69.3 / down 40.0 mm (horizontal lever 69.3 mm); DD flats horizontal
+   Drum lip to panel lip: 1.5 mm running clearance; drum depth 27 mm for 25 mm shoes
+   Torque-bolt nut inner edge r 72.7 mm vs panel envelope r 66 mm
+   Axle thread beyond the dropout: 26 mm = washer 3 + DIN 985 nut 20 + 3 protruding; DD flats stop 1 mm past the dropout (full-round thread)
+   -> REQUIRED DROPOUT INNER SPACING: 163 mm (compare with measurement A1)
+   Axle length 227 mm, M20x1.5 thread both ends, DD 18 mm, cable bore 13 mm (cable side)
+   Shoulder relief d26 x 1, fillet R0.8; cross hole edge 3.6 mm from the shoulder; key -12..20 (32 mm)
+   Phase leads: out of the cross hole into the spider notch, radially out between hub and web (z >= -23), across the outer ring in a 7 mm deep notch at 20 deg, then into the end turns at r > 84. Rotating ribs end at r 80 (face z -29.1): the lead path never passes over them; tie to the web with PTFE-sleeved steel ties
+   Interference result: ALL CLEAR
+   Assembly saved: assembly_hub_motor.step
