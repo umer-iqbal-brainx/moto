@@ -57,7 +57,7 @@ typedef struct {
     uint8_t state;
     uint16_t faults;
     bool  cruise_active, regen_active, reverse_active;
-    float t_motor_est;        /* C, max of sensor and thermal model */
+    float t_motor_est;        /* C, sensor (or backup model if it failed), raised by the guard model if the sensor reads far too low */
     float speed_limit_kmh;
     uint8_t mode;
 } veh_out_t;
@@ -67,7 +67,10 @@ typedef struct {
     uint16_t faults;
     float iq_ramped;
     float batt_lim_scale;     /* 0..1, from battery-current regulator */
-    float t_model_rise;       /* motor thermal model, K above ambient */
+    float t_air;              /* C, air temperature taken from the motor sensor at key-on, 50 C at most */
+    float t_model;            /* C, backup thermal model; follows a working sensor */
+    float t_guard;            /* C, same model, never follows the sensor after start-up: catches a loose sensor */
+    float guard_margin;       /* K, how far the guard may read above the sensor before it acts */
     float stall_timer;
     bool  stall_limit;
     float fault_clear_timer;

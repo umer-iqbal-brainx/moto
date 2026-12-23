@@ -46,10 +46,11 @@ float vehicle_throttle_demand(float vt, bool *fault)
 void vehicle_init(vehicle_t *v)
 {
     v->state = ST_INIT; v->faults = 0; v->iq_ramped = 0; v->batt_lim_scale = 1.0f;
-    v->t_model_rise = 0; v->stall_timer = 0; v->stall_limit = false; v->fault_clear_timer = 0;
+    v->t_air = MTH_AMBIENT_C; v->t_model = MTH_AMBIENT_C; v->t_guard = MTH_AMBIENT_C; v->guard_margin = MTH_GUARD_MARGIN_K;
+    v->stall_timer = 0; v->stall_limit = false; v->fault_clear_timer = 0;
     v->init_timer = 0; v->prev_park = false; v->prev_cruise = false; v->cruise_hold_timer = 0;
     v->cruise = false; v->cruise_speed = 0; v->cruise_integ = 0; v->reverse = false;
-    v->thr_bad_ms = 0; v->regen_scale = 1.0f;
+    v->thr_bad_ms = 0; v->regen_scale = 1.0f; v->fet_ot = false; v->motor_ot = false;
     vehicle_set_pack(v, pack_default());
 }
 
@@ -67,8 +68,19 @@ static void update_thermal_model(vehicle_t *v, const veh_in_t *in)
     float x = absf(in->speed_kmh) / 60.0f;
     float p_fe = 40.0f * x + 41.0f * x * x;                     /* iron + rotor loss: ~81 W at 60 km/h (phase 2) */
     float p = p_cu + p_fe;
-    v->t_model_rise += in->dt * (p - v->t_model_rise / MTH_RTH_K_PER_W) / MTH_CAP_J_PER_K;
-    if (v->t_model_rise < 0) v->t_model_rise = 0;
+    /* key-on: the motor sensor gives the air temperature (a warm motor reads high, which is the safe side) and
+       both models start from it. A loose sensor also reads right here, because a rested motor is evenly warm */
+    if (v->state == ST_INIT && in->motor_ntc_ok) {
+        v->t_air = clampf(in->t_motor_ntc, -20.0f, MTH_AMBIENT_C);
+        v->t_model = in->t_motor_ntc; v->t_guard = in->t_motor_ntc;
+    }
+    /* less airflow at low speed: a slow climb heats far more than the same current at speed */
+    float rth = MTH_RTH_INT_K_PER_W + 1.0f / (MTH_G_SHELL_W_PER_K + MTH_G_SHELL_PER_KMH * absf(in->speed_kmh));
+    v->t_model += in->dt * (p - (v->t_model - v->t_air) / rth) / MTH_CAP_J_PER_K;
+    v->t_guard += in->dt * (p - (v->t_guard - v->t_air) / rth) / MTH_CAP_J_PER_K;
+    /* follow a working sensor, so the model carries on from the real temperature if the sensor fails.
+       Slow on purpose: the false readings in the milliseconds before an open or short is detected must not pull it away */
+    if (in->motor_ntc_ok) v->t_model += in->dt * (in->t_motor_ntc - v->t_model) / MTH_SYNC_TAU_S;
 }
 
 void vehicle_step(vehicle_t *v, const veh_in_t *in, veh_out_t *out)
@@ -109,10 +121,19 @@ void vehicle_step(vehicle_t *v, const veh_in_t *in, veh_out_t *out)
         if (v->fet_ot) f |= F_FET_OT;
     }
     update_thermal_model(v, in);
-    float t_model = MTH_AMBIENT_C + v->t_model_rise;
-    float t_motor = t_model;
-    if (in->motor_ntc_ok) { if (in->t_motor_ntc > t_motor) t_motor = in->t_motor_ntc; }
-    else f |= F_NTC_MOTOR;
+    /* a working sensor decides; the backup model takes over when it is open or shorted. The guard model only acts
+       when the reading is implausibly low, such as a sensor loose from the winding (OI-40) */
+    float t_motor = in->motor_ntc_ok ? in->t_motor_ntc : v->t_model;
+    if (v->t_guard <= t_motor) v->guard_margin = MTH_GUARD_MARGIN_K;            /* they agree again */
+    if (v->t_guard - v->guard_margin > t_motor) {
+        t_motor = v->t_guard - v->guard_margin;
+        /* cutting power on the guard alone: trust the sensor less and less, but without a sudden loss of torque */
+        if (t_motor > MOTOR_T_DERATE_C) {
+            v->guard_margin -= MTH_GUARD_SHRINK_K_PER_S * dt;
+            if (v->guard_margin < 0) v->guard_margin = 0;
+        }
+    }
+    if (!in->motor_ntc_ok) f |= F_NTC_MOTOR;
     if (t_motor > MOTOR_T_CUT_C + 10.0f) v->motor_ot = true;  /* hard stop 10 K above full derate */
     else if (t_motor < MOTOR_T_CUT_C) v->motor_ot = false;    /* 10 K hysteresis */
     if (v->motor_ot) f |= F_MOTOR_OT;

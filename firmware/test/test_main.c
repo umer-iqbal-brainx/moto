@@ -257,6 +257,64 @@ static void test_vehicle(void)
     in.t_motor_ntc = 175.0f; run(&v, &in, &o, 0.1f);
     CHECK(!o.pwm_enable && (o.faults & F_MOTOR_OT), "motor 175 C stops");
 
+    /* long climb (118 A at 30 km/h) with a working sensor: the backup model must not cut power on its own */
+    vehicle_init(&v); in = base_in(); in.t_motor_ntc = 20.0f; run(&v, &in, &o, 0.5f); press_park(&v, &in, &o);
+    in.throttle_v = THR_FULL_V; in.speed_kmh = 30; in.iq_meas = 118.0f; in.t_motor_ntc = 110.0f; run(&v, &in, &o, 900.0f);
+    CHECK(o.iq_ref > 0.99f * PHASE_I_MAX_A && fabsf(o.t_motor_est - 110.0f) < 0.1f,
+          "sensor at 110 C keeps full torque after 15 min: %f A, %f C", o.iq_ref, o.t_motor_est);
+    in.t_motor_ntc = 131.0f; run(&v, &in, &o, 60.0f);
+    CHECK(fabsf(o.iq_ref - 0.6f * PHASE_I_MAX_A) < 2.0f, "sensor at 131 C derates to 60 %%: %f", o.iq_ref);
+    /* sensor wire breaks: 5 ms of false cold readings, then detected as open. No stop, no jump, model carries on */
+    in.t_motor_ntc = -20.0f; run(&v, &in, &o, 0.005f);
+    in.motor_ntc_ok = false; run(&v, &in, &o, 0.1f);
+    CHECK((o.faults & F_NTC_MOTOR) && o.pwm_enable && fabsf(o.t_motor_est - 131.0f) < 3.0f,
+          "model takes over at the last real temperature: %f C", o.t_motor_est);
+    run(&v, &in, &o, 60.0f);
+    CHECK(o.t_motor_est > 134.0f && o.iq_ref < 0.4f * PHASE_I_MAX_A, "model keeps heating and derates: %f C, %f A", o.t_motor_est, o.iq_ref);
+
+    /* cool weather, sensor fails after a long climb: starts from the real temperature, not from a hot guess */
+    vehicle_init(&v); in = base_in(); in.t_motor_ntc = 20.0f; run(&v, &in, &o, 0.5f); press_park(&v, &in, &o);
+    in.throttle_v = THR_FULL_V; in.speed_kmh = 30; in.iq_meas = 118.0f; in.t_motor_ntc = 80.0f; run(&v, &in, &o, 480.0f);
+    in.motor_ntc_ok = false; run(&v, &in, &o, 0.5f);
+    CHECK(o.pwm_enable && fabsf(o.t_motor_est - 80.0f) < 3.0f && fabsf(o.iq_ref - 0.8f * PHASE_I_MAX_A) < 2.0f,
+          "cool motor, failed sensor: only the 20 %% margin applies: %f C, %f A", o.t_motor_est, o.iq_ref);
+
+    /* sensor loose from the winding: still a believable 70 C while a 15 % climb (170 A) heats the motor (OI-40) */
+    vehicle_init(&v); in = base_in(); in.t_motor_ntc = 70.0f; run(&v, &in, &o, 0.5f); press_park(&v, &in, &o);
+    in.throttle_v = THR_FULL_V; in.speed_kmh = 24; in.iq_meas = 170.0f; run(&v, &in, &o, 180.0f);
+    CHECK(o.iq_ref > 0.99f * PHASE_I_MAX_A, "loose sensor: guard leaves the first 3 min alone: %f", o.iq_ref);
+    float iq_prev = o.iq_ref, max_step = 0;
+    for (int s = 0; s < 420; s++) {
+        in.iq_meas = o.iq_ref < 170.0f ? o.iq_ref : 170.0f; run(&v, &in, &o, 1.0f);
+        if (iq_prev - o.iq_ref > max_step) max_step = iq_prev - o.iq_ref;
+        iq_prev = o.iq_ref;
+    }
+    CHECK(!(o.faults & F_NTC_MOTOR) && o.pwm_enable && o.t_motor_est > 130.0f && o.iq_ref < 0.4f * PHASE_I_MAX_A,
+          "loose sensor: guard derates within 10 min: %f C, %f A", o.t_motor_est, o.iq_ref);
+    CHECK(max_step < 10.0f, "loose sensor: torque fades, no sudden drop: %f A in 1 s", max_step);
+    CHECK(v.guard_margin < 5.0f, "loose sensor: margin has shrunk: %f K", v.guard_margin);
+    in.motor_ntc_ok = false; run(&v, &in, &o, 0.5f);
+    CHECK(o.t_motor_est > 130.0f, "guard still holds if the loose sensor then breaks: %f C", o.t_motor_est);
+    in.motor_ntc_ok = true; in.throttle_v = 0.85f; in.speed_kmh = 0; in.iq_meas = 0; run(&v, &in, &o, 7200.0f);
+    CHECK(fabsf(v.guard_margin - MTH_GUARD_MARGIN_K) < 0.01f, "margin restored after a rest: %f K", v.guard_margin);
+
+    /* main.c keeps vehicle_t on the stack: init must clear whatever was in memory */
+    memset(&v, 0x7E, sizeof v); vehicle_init(&v); in = base_in(); in.motor_ntc_ok = false; run(&v, &in, &o, 0.5f);
+    CHECK(fabsf(o.t_motor_est - 50.0f) < 1.0f && !(o.faults & (F_MOTOR_OT | F_FET_OT | F_OV | F_THROTTLE)),
+          "init from garbage memory is clean: %f C, faults %d", o.t_motor_est, (int)o.faults);
+
+    /* key cycled on a hot motor: the guard starts from the sensor, not from cold */
+    vehicle_init(&v); in = base_in(); in.t_motor_ntc = 120.0f; run(&v, &in, &o, 0.2f);
+    CHECK(fabsf(v.t_guard - 120.0f) < 1.0f && fabsf(v.t_air - 50.0f) < 0.1f, "hot key-on: guard %f C, air %f C", v.t_guard, v.t_air);
+    vehicle_init(&v); in = base_in(); in.t_motor_ntc = 15.0f; run(&v, &in, &o, 0.2f);
+    CHECK(fabsf(v.t_air - 15.0f) < 0.1f, "cool key-on: air temperature learned: %f C", v.t_air);
+
+    /* sensor missing from key-on: the model alone must still protect the motor on the same climb */
+    vehicle_init(&v); in = base_in(); in.motor_ntc_ok = false; run(&v, &in, &o, 0.5f); press_park(&v, &in, &o);
+    in.throttle_v = THR_FULL_V; in.speed_kmh = 30; in.iq_meas = 118.0f; run(&v, &in, &o, 600.0f);
+    CHECK((o.faults & F_NTC_MOTOR) && o.t_motor_est > 125.0f && o.iq_ref < 0.8f * PHASE_I_MAX_A,
+          "no sensor: model derates within 10 min: %f C, %f A", o.t_motor_est, o.iq_ref);
+
     /* single throttle glitch must not stop the bike; 20 ms of fault must */
     vehicle_init(&v); in = base_in(); run(&v, &in, &o, 0.5f); press_park(&v, &in, &o);
     in.throttle_v = THR_FULL_V; in.speed_kmh = 30; run(&v, &in, &o, 0.5f);

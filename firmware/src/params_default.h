@@ -50,9 +50,15 @@
 #define TOP_SPEED_KMH           60.0f
 
 /* ---- motor thermal backup model (phase 3 fit, conservative) ---- */
-#define MTH_RTH_K_PER_W         0.33f
+/* motor thermal models, single mass, fitted to calc/phase3_thermal_mech.py (section 3b); refit to the first motor (OI-40) */
+#define MTH_RTH_INT_K_PER_W     0.17f     /* winding to shell */
+#define MTH_G_SHELL_W_PER_K     2.2f      /* shell to air at standstill */
+#define MTH_G_SHELL_PER_KMH     0.138f    /* added per km/h */
 #define MTH_CAP_J_PER_K         2000.0f
-#define MTH_AMBIENT_C           50.0f
+#define MTH_AMBIENT_C           50.0f     /* hottest air assumed; a cooler sensor at key-on lowers it */
+#define MTH_SYNC_TAU_S          10.0f     /* backup model follows a working sensor with this time constant */
+#define MTH_GUARD_MARGIN_K      25.0f     /* guard model never follows the sensor; acts only this far above it */
+#define MTH_GUARD_SHRINK_K_PER_S 0.1f     /* margin shrinks at this rate while the guard, not the sensor, is cutting power */
 
 /* NTC: beta equation in src/ntc.c (review 3: the 33-point table read 15-25 K high above 130 C) */
 #define NTC_MOT_BETA            3950.0f   /* 10 k glass NTC, B25/85 3950, rated 200 C or more (NOT a KTY84) */

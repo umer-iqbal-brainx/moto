@@ -6,16 +6,21 @@ Thermal network nodes:
 Values marked [A] are engineering estimates; the sealed-hub internal convection coefficient
 is the most uncertain input, so a sensitivity table is printed.
 
-Inputs : calc/out/phase1_targets.json, calc/out/phase2_design.json
+Inputs : calc/out/phase1_targets.json, calc/out/phase2_design.json, calc/params.py,
+         firmware/src/params_default.h (derate limits and thermal model constants)
 Outputs: calc/out/phase3_results.json, calc/out/phase3_report.txt, calc/out/phase3_transient.png
 """
 import json
 import math
 import os
+import re
+import sys
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from params import CDA_SOLO, CDA_TWO_UP, CRR, RHO_AIR, ROT_INERTIA_FACTOR
 OUT = os.path.join(HERE, "out")
 T1 = json.load(open(os.path.join(OUT, "phase1_targets.json")))
 D2 = json.load(open(os.path.join(OUT, "phase2_design.json")))
@@ -207,7 +212,101 @@ _, t_ph = transient(OPS["Peak torque at corner speed"], 22, T0h, 600, dt=0.1)
 say(f"   Peak torque starting from hot cruise: {t_ph:.0f} s [C]")
 say("   -> Controller must derate on the winding NTC and model I2t (Phase 6). Review 3: limits set so the hall ICs")
 say("      (A1220, 150 C max) are never exceeded: linear derate 125 to 140 C winding, hard stop 150 C.")
-say("      No design case exceeds 108 C, so these limits cost no rated performance.")
+say(f"      Steady cruise stays at or below {max(x['winding'] for x in res.values() if isinstance(x, dict)):.0f} C, so the limits cost nothing on the flat. Long climbs do reach the derate (3b).")
+
+# ------------------------------------------------------------------ long climbs with the firmware derate
+FW = dict(re.findall(r"#define (MOTOR_T_\w+|MTH_\w+|MOTOR_RS_OHM|PHASE_I_MAX_A)\s+([-\d.]+)f",
+                     open(os.path.join(HERE, "..", "firmware", "src", "params_default.h")).read()))
+FW = {k: float(x) for k, x in FW.items()}
+KT = OPS["10 % grade 30 km/h two up"]["torque_Nm"] / OPS["10 % grade 30 km/h two up"]["iq_A"]
+I_NAMEPLATE = 31.4            # firmware/src/vehicle.c nameplate_iq
+P_PACK_LOW = T1["i_batt_limit_A"] * 74.0 * 0.97   # [A] 72 V pack under load, controller 97 %
+P_CU_120 = OPS["10 % grade 30 km/h two up"]["p_cu_W"] / OPS["10 % grade 30 km/h two up"]["iq_A"] ** 2
+_c, _g = OPS["Cruise 60 km/h two up (2.5 kW)"], OPS["10 % grade 30 km/h two up"]
+FE_B = (_g["p_fe_W"] / 0.5 - _c["p_fe_W"]) / (0.5 - 1.0)      # iron loss = a k + b k^2, k = speed / 60 km/h
+FE_A = _c["p_fe_W"] - FE_B
+
+
+def climb_op(torque, vel):
+    """Loss dict like a phase-2 operating point, for any torque (Nm) and speed (m/s)."""
+    k, i = vel * 3.6 / 60.0, torque / KT
+    return dict(p_cu_W=P_CU_120 * i * i, p_fe_W=FE_A * k + FE_B * k * k,
+                p_rotor_W=15 * k * k * (i / 50) ** 2 + 3 * k * k, p_mech_W=8 * k + 4 * k * k)   # [A] fitted to phase 2
+
+
+def fw_loss(i, vel):
+    """Loss estimate used by the firmware thermal models (update_thermal_model in vehicle.c)."""
+    x = vel * 3.6 / 60.0
+    return 1.5 * FW["MOTOR_RS_OHM"] * 1.4 * i * i + 40 * x + 41 * x * x
+
+
+def fw_rth(vel):
+    """Speed-dependent thermal resistance in the firmware models."""
+    return FW["MTH_RTH_INT_K_PER_W"] + 1.0 / (FW["MTH_G_SHELL_W_PER_K"] + FW["MTH_G_SHELL_PER_KMH"] * vel * 3.6)
+
+
+def climb(grade, T_amb, sensor=0, solo=False, open_at=None, use_guard=True, seconds=5400, dt=0.5):
+    """Hold up to 30 km/h on a grade from a 50 km/h cruise, with the thermal logic of firmware/src/vehicle.c.
+    sensor = node the NTC reads (0 winding, 3 inside air = loose). open_at = seconds until the NTC wire breaks."""
+    m = T1["gross_solo_kg"] if solo else T1["gross_two_up_kg"]
+    cda = CDA_SOLO[0] if solo else CDA_TWO_UP[0]
+    r_w, th = T1["rolling_radius_m"], math.atan(grade)
+
+    def tq(vel, a=th):
+        return (m * 9.81 * (CRR[0] * math.cos(a) + math.sin(a)) + 0.5 * RHO_AIR[0] * cda * vel * vel) * r_w
+    v_set = 30 / 3.6
+    while tq(v_set) * v_set / r_w + sum(climb_op(tq(v_set), v_set).values()) > P_PACK_LOW:
+        v_set -= 0.02                                       # battery limit
+    v50 = 50 / 3.6
+    T, _ = solve_steady(climb_op(tq(v50, 0), v50), 50, T_amb=T_amb)
+    t_air = min(T_amb, FW["MTH_AMBIENT_C"])                 # taken from the sensor at key-on
+    guard = t_air + fw_rth(v50) * fw_loss(tq(v50, 0) / KT, v50)
+    model, margin = T[sensor], FW["MTH_GUARD_MARGIN_K"]
+    vel, t, t_max = v_set, 0.0, T[0]
+    t_cut = t_slow = t_stop = None
+    cap = np.array([C[i] for i in range(6)])
+    while t < seconds:
+        is_open = open_at is not None and t >= open_at
+        est = model if is_open else T[sensor]
+        if guard <= est: margin = FW["MTH_GUARD_MARGIN_K"]
+        if use_guard and guard - margin > est:
+            est = guard - margin
+            if est > FW["MOTOR_T_DERATE_C"]: margin = max(0.0, margin - FW["MTH_GUARD_SHRINK_K_PER_S"] * dt)
+        if t_cut is None and est >= FW["MOTOR_T_DERATE_C"]: t_cut = t / 60
+        d = min(1.0, (FW["MOTOR_T_CUT_C"] - est) / (FW["MOTOR_T_CUT_C"] - FW["MOTOR_T_DERATE_C"]))
+        d = 0.0 if est > FW["MOTOR_T_CUT_C"] + 10 else max(d, I_NAMEPLATE / FW["PHASE_I_MAX_A"]) * (0.8 if is_open else 1.0)
+        i = max(0.0, min(FW["PHASE_I_MAX_A"] * d, tq(vel) / KT + (v_set - vel) * m * 0.5 * r_w / KT))
+        vel = max(0.0, vel + dt * (i * KT - tq(vel)) / (r_w * m * ROT_INERTIA_FACTOR[0]))
+        if t_slow is None and vel < 0.9 * v_set: t_slow = t / 60
+        if vel < 0.5: t_stop = t / 60; break
+        q = np.zeros(6)
+        links, g_amb, _ = conductances(vel * 3.6)
+        for a, b, g in links:
+            f = g * (T[a] - T[b]); q[a] -= f; q[b] += f
+        for a, g in g_amb.items(): q[a] -= g * (T[a] - T_amb)
+        for a, p_ in losses(climb_op(i * KT, vel), T[0], T[4]).items(): q[a] += p_
+        q[5] += 40.0
+        T = T + dt * q / cap
+        guard += dt * (fw_loss(i, vel) - (guard - t_air) / fw_rth(vel)) / FW["MTH_CAP_J_PER_K"]
+        model = model + dt * (fw_loss(i, vel) - (model - t_air) / fw_rth(vel)) / FW["MTH_CAP_J_PER_K"] if is_open else T[sensor]
+        t += dt; t_max = max(t_max, T[0])
+    return dict(v_kmh=v_set * 3.6, torque_Nm=tq(v_set), derate_min=t_cut, slow_min=t_slow, stop_min=t_stop, winding_max_C=float(t_max))
+
+
+say()
+say("3b. Long climbs with the firmware derate and guard model (from 50 km/h cruise, full throttle available, 90 min) [C]")
+say("   load    grade  air   speed torque | derate (without guard)  <90 %  almost stopped (min) | winding max C: sensor OK / loose, reading inside air / wire open after 5 min")
+climbs = {}
+for solo, grade, amb in [(False, .05, 50), (False, .08, 50), (False, .10, 50), (False, .12, 50), (False, .15, 50),
+                         (False, .08, 40), (False, .10, 40), (False, .08, 25), (False, .10, 25), (False, .12, 25), (False, .15, 25),
+                         (False, .10, 5), (False, .12, 5), (False, .15, 5), (True, .12, 50)]:
+    ok_, bad_, open_ = climb(grade, amb, solo=solo), climb(grade, amb, sensor=3, solo=solo), climb(grade, amb, solo=solo, open_at=300)
+    alone = climb(grade, amb, solo=solo, use_guard=False)['derate_min']
+    f_ = lambda x: "   -  " if x is None else f"{x:6.1f}"
+    say(f"   {'solo  ' if solo else 'two up'} {grade*100:4.0f} %  {amb:2d} C  {ok_['v_kmh']:4.0f}  {ok_['torque_Nm']:4.0f}   | {f_(ok_['derate_min'])} ({f_(alone)})       {f_(ok_['slow_min'])} {f_(ok_['stop_min'])}"
+        f"                | {ok_['winding_max_C']:4.0f} / {bad_['winding_max_C']:4.0f} / {open_['winding_max_C']:4.0f}")
+    climbs[f"{'solo' if solo else 'two_up'}_{grade*100:.0f}pct_{amb}C"] = dict(ok=ok_, derate_min_without_guard=alone, sensor_loose=bad_, sensor_open=open_)
+say("   Estimates only: fit both firmware models to the first motor's thermal run (OI-40). Class H winding limit is 180 C.")
 
 # ------------------------------------------------------------------ mechanical
 say()
@@ -379,7 +478,7 @@ say(f"     Shell (5.5 kg Al) temperature rise per stop: {E_rear/(5.5*900):.1f} K
 T_brake = 0.6 * 9.81 * rear_kg * r
 say(f"     Max rear brake torque about {T_brake:.0f} Nm (mu 0.6 x rear load): liner-to-casting key and cover bolts sized for 2x this")
 
-out = {"steady": res, "t_grade10_min": (t_g / 60 if t_g else None), "t_grade10_to_derate_min": t_g125 / 60, "t_peak_s": t_p, "t_peak_hot_s": t_ph,
+out = {"steady": res, "t_grade10_min": (t_g / 60 if t_g else None), "t_grade10_to_derate_min": t_g125 / 60, "climbs": climbs, "t_peak_s": t_p, "t_peak_hot_s": t_ph,
        "shell_od_mm": D_shell * 1e3, "shell_width_mm": W_shell * 1e3, "ring_t_mm": RING_T * 1e3,
        "axle": {"bearing_seat_d_mm": 20, "outboard_d_mm": 20, "dd_flats_mm": 18, "thread": "M20x1.5", "cable_bore_mm": 13, "span_dropout_mm": SPAN_DROP * 1e3, "span_bearing_mm": SPAN_BRG * 1e3,
                 "cross_hole_z_mm": CROSS_Z_MM, "centre_section_safety": AXLE_YIELD / sig_c, "fillet_goodman_safety": n_good, "nut_torque_Nm": NUT_TORQUE, "lead": "3 x M22759/12-10 PTFE 10 AWG", "bore_fill_pct": fill * 100, "nut_clamp_kN": F_clamp / 1e3,

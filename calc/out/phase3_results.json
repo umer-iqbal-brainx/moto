@@ -28,6 +28,413 @@
   },
   "t_grade10_min": 18.275,
   "t_grade10_to_derate_min": 6.341666666666667,
+  "climbs": {
+    "two_up_5pct_50C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 57.667328557103964,
+        "derate_min": null,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 123.97891779366083
+      },
+      "derate_min_without_guard": null,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 57.667328557103964,
+        "derate_min": null,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 123.97891779366083
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 57.667328557103964,
+        "derate_min": null,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 123.97891779366083
+      }
+    },
+    "two_up_8pct_50C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": 12.641666666666667,
+        "slow_min": 18.433333333333334,
+        "stop_min": 22.008333333333333,
+        "winding_max_C": 134.24980967640528
+      },
+      "derate_min_without_guard": 12.641666666666667,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": 28.958333333333332,
+        "slow_min": 30.45,
+        "stop_min": 30.966666666666665,
+        "winding_max_C": 150.51503313053834
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": 9.258333333333333,
+        "slow_min": 12.408333333333333,
+        "stop_min": 13.95,
+        "winding_max_C": 124.02808708813514
+      }
+    },
+    "two_up_10pct_50C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 6.333333333333333,
+        "slow_min": 8.95,
+        "stop_min": 10.708333333333334,
+        "winding_max_C": 133.32659075477997
+      },
+      "derate_min_without_guard": 6.333333333333333,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 10.233333333333333,
+        "slow_min": 11.1,
+        "stop_min": 11.508333333333333,
+        "winding_max_C": 139.50586938419315
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 5.683333333333334,
+        "slow_min": 6.75,
+        "stop_min": 7.45,
+        "winding_max_C": 125.76683525270236
+      }
+    },
+    "two_up_12pct_50C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 3.5416666666666665,
+        "slow_min": 4.95,
+        "stop_min": 6.166666666666667,
+        "winding_max_C": 132.3611593726908
+      },
+      "derate_min_without_guard": 3.5416666666666665,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 6.208333333333333,
+        "slow_min": 6.75,
+        "stop_min": 7.091666666666667,
+        "winding_max_C": 140.93236992427595
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 3.5416666666666665,
+        "slow_min": 4.95,
+        "stop_min": 5.341666666666667,
+        "winding_max_C": 131.50615094086066
+      }
+    },
+    "two_up_15pct_50C": {
+      "ok": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 1.725,
+        "slow_min": 2.408333333333333,
+        "stop_min": 3.125,
+        "winding_max_C": 130.8294786532579
+      },
+      "derate_min_without_guard": 1.725,
+      "sensor_loose": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 3.875,
+        "slow_min": 4.166666666666667,
+        "stop_min": 4.391666666666667,
+        "winding_max_C": 144.72449632504032
+      },
+      "sensor_open": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 1.725,
+        "slow_min": 2.408333333333333,
+        "stop_min": 3.125,
+        "winding_max_C": 130.8294786532579
+      }
+    },
+    "two_up_8pct_40C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": 21.108333333333334,
+        "slow_min": 28.516666666666666,
+        "stop_min": 34.016666666666666,
+        "winding_max_C": 134.16162949836155
+      },
+      "derate_min_without_guard": 21.108333333333334,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": 84.08333333333333,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 179.06647517982233
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": 13.958333333333334,
+        "slow_min": 18.95,
+        "stop_min": 21.491666666666667,
+        "winding_max_C": 121.51499681760397
+      }
+    },
+    "two_up_10pct_40C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 10.5,
+        "slow_min": 13.55,
+        "stop_min": 15.608333333333333,
+        "winding_max_C": 133.23256800025484
+      },
+      "derate_min_without_guard": 10.5,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 13.008333333333333,
+        "slow_min": 13.95,
+        "stop_min": 14.391666666666667,
+        "winding_max_C": 133.99891126465593
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 7.658333333333333,
+        "slow_min": 8.891666666666667,
+        "stop_min": 9.683333333333334,
+        "winding_max_C": 119.84590260586351
+      }
+    },
+    "two_up_8pct_25C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": 40.725,
+        "slow_min": 53.041666666666664,
+        "stop_min": 67.0,
+        "winding_max_C": 134.1121661197486
+      },
+      "derate_min_without_guard": 40.725,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": null,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 152.4072718691968
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 80.60005266788222,
+        "derate_min": 29.116666666666667,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 152.4072718691968
+      }
+    },
+    "two_up_10pct_25C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 18.783333333333335,
+        "slow_min": 22.683333333333334,
+        "stop_min": 25.416666666666668,
+        "winding_max_C": 133.09986226804847
+      },
+      "derate_min_without_guard": 18.783333333333335,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 19.216666666666665,
+        "slow_min": 20.316666666666666,
+        "stop_min": 20.8,
+        "winding_max_C": 127.95422979055782
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 11.191666666666666,
+        "slow_min": 12.833333333333334,
+        "stop_min": 13.841666666666667,
+        "winding_max_C": 110.86720000708816
+      }
+    },
+    "two_up_12pct_25C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 9.741666666666667,
+        "slow_min": 10.375,
+        "stop_min": 10.758333333333333,
+        "winding_max_C": 122.8728405131931
+      },
+      "derate_min_without_guard": 10.808333333333334,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 9.741666666666667,
+        "slow_min": 10.375,
+        "stop_min": 10.758333333333333,
+        "winding_max_C": 122.8728405131931
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 7.541666666666667,
+        "slow_min": 8.175,
+        "stop_min": 8.75,
+        "winding_max_C": 113.97896455453683
+      }
+    },
+    "two_up_15pct_25C": {
+      "ok": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 5.666666666666667,
+        "slow_min": 5.983333333333333,
+        "stop_min": 6.233333333333333,
+        "winding_max_C": 123.81799335618362
+      },
+      "derate_min_without_guard": 6.091666666666667,
+      "sensor_loose": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 5.666666666666667,
+        "slow_min": 5.983333333333333,
+        "stop_min": 6.233333333333333,
+        "winding_max_C": 123.81799335618362
+      },
+      "sensor_open": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 5.475,
+        "slow_min": 5.7,
+        "stop_min": 6.008333333333334,
+        "winding_max_C": 121.79639160834833
+      }
+    },
+    "two_up_10pct_5C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 35.825,
+        "slow_min": 41.675,
+        "stop_min": 46.708333333333336,
+        "winding_max_C": 132.93827072640062
+      },
+      "derate_min_without_guard": 35.825,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": null,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 181.37032124069432
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 95.7957058143931,
+        "derate_min": 18.116666666666667,
+        "slow_min": 21.158333333333335,
+        "stop_min": 22.891666666666666,
+        "winding_max_C": 100.84028277980511
+      }
+    },
+    "two_up_12pct_5C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 13.733333333333333,
+        "slow_min": 14.466666666666667,
+        "stop_min": 14.891666666666667,
+        "winding_max_C": 108.92582811060916
+      },
+      "derate_min_without_guard": 19.591666666666665,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 13.733333333333333,
+        "slow_min": 14.466666666666667,
+        "stop_min": 14.891666666666667,
+        "winding_max_C": 108.92582811060916
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 110.89684420272228,
+        "derate_min": 10.675,
+        "slow_min": 11.475,
+        "stop_min": 12.158333333333333,
+        "winding_max_C": 99.08421950314558
+      }
+    },
+    "two_up_15pct_5C": {
+      "ok": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 7.325,
+        "slow_min": 7.675,
+        "stop_min": 7.933333333333334,
+        "winding_max_C": 106.09672384091613
+      },
+      "derate_min_without_guard": 11.025,
+      "sensor_loose": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 7.325,
+        "slow_min": 7.675,
+        "stop_min": 7.933333333333334,
+        "winding_max_C": 106.09672384091613
+      },
+      "sensor_open": {
+        "v_kmh": 24.312000000000126,
+        "torque_Nm": 130.70116034704057,
+        "derate_min": 7.283333333333333,
+        "slow_min": 7.525,
+        "stop_min": 7.866666666666666,
+        "winding_max_C": 105.18682089084935
+      }
+    },
+    "solo_12pct_50C": {
+      "ok": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 70.60226562235715,
+        "derate_min": 26.45,
+        "slow_min": 38.708333333333336,
+        "stop_min": 47.958333333333336,
+        "winding_max_C": 134.80721917122122
+      },
+      "derate_min_without_guard": 26.45,
+      "sensor_loose": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 70.60226562235715,
+        "derate_min": null,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 157.505476273725
+      },
+      "sensor_open": {
+        "v_kmh": 30.000000000000004,
+        "torque_Nm": 70.60226562235715,
+        "derate_min": 20.375,
+        "slow_min": null,
+        "stop_min": null,
+        "winding_max_C": 157.01374452081498
+      }
+    }
+  },
   "t_peak_s": 115.5999999999977,
   "t_peak_hot_s": 66.10000000000052,
   "shell_od_mm": 273.40000000000003,

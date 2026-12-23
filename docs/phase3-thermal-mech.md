@@ -33,12 +33,24 @@ The cruise case keeps at least 39 K of margin across every sensitivity case.
 
 ### Time limits (starting from steady cruise at 50 km/h)
 
-| Duty | Time to 160 C winding |
-|---|---|
-| 10 % grade, 30 km/h, two up | **13.5 minutes** |
-| Peak torque 145 Nm | 183 s (107 s if already hot from 60 km/h cruise) |
+Rev B motor, from `calc/out/phase3_report.txt` section 3. The controller starts cutting power at 125 C and stops at 150 C, so the 160 C column only shows the margin without it.
 
-**Controller requirement (Phase 6):** derate on the winding NTC. Allow full current up to 140 C, ramp down linearly to nameplate current at 160 C, and use an I2t model as a backup if the NTC fails. On a long mountain climb, such as a road up to Murree, the bike will slow to nameplate power after about 13 minutes. **This goes in the owner's manual.**
+| Duty | Time to 125 C (derate starts) | Time to 160 C without the controller |
+|---|---|---|
+| 10 % grade, 30 km/h, two up | **6.3 minutes** | 18.3 minutes |
+| Peak torque 175 Nm | Not calculated | 116 s (66 s if already hot from 60 km/h cruise) |
+
+**Controller requirement (Phase 6):** derate on the winding NTC: full current up to 125 C, linear ramp to nameplate current at 140 C, stop at 150 C (hall IC rating). A backup thermal model takes over if the NTC is open or shorted. A second, independent model (the guard) cuts power if the NTC reads more than 25 K below it, which catches a loose sensor. Both models take the air temperature from the NTC at key-on and allow for the weaker cooling at low speed. Their constants are fitted to this calculation, not to a real motor (OI-40).
+
+**Long climbs (calculated, two up, 30 km/h, 50 C air, starting from 50 km/h cruise; `calc/phase3_thermal_mech.py`, report section 3b):**
+
+| Slope | Derate starts | Below 90 % of the climb speed | Almost stopped |
+|---|---|---|---|
+| 8 % | 13 min | 18 min | 22 min |
+| 10 % | 6.3 min | 9 min | 11 min |
+| 12 % | 3.5 min | 5 min | 6 min |
+
+Nameplate torque (25.5 Nm) cannot hold a steep slope: a 10 % grade needs about 95 Nm two up at any speed. So on a long steep climb, such as a road up to Murree, the bike does not just slow down. It can come almost to a stop and must rest. Cooler air helps: at 25 C the 10 % climb lasts about 19 min before the derate. **This goes in the owner's manual.**
 
 **Design features that help, and are included in Phase 4:**
 - Stirring ribs cast inside both side covers (adds about 6 K of margin).

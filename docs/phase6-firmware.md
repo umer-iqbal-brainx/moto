@@ -73,7 +73,7 @@ make -C firmware
 | Bus OV 76.7 V / UV 56.0 V (60 V pack) | Firmware | Stop. Derate from 58.3 V down to 56.0 V |
 | Pack setting unknown, or bus above 74.6 V at rest on the 60 V setting | Firmware | F_PACK (16384) and F_PARAM: drive blocked, stays in PARK so the pack can be set |
 | FET temperature | Firmware | Derate from 85 C, stop at 105 C |
-| Motor temperature | Firmware (NTC plus thermal model, whichever is higher) | Derate from 125 C, down to nameplate torque at 140 C, stop at 150 C (hall IC rating), release 10 K lower. Model only (NTC open/short): extra 20 % derate |
+| Motor temperature | Firmware (NTC; a backup model takes over if the NTC is open or shorted; an independent guard model acts if the NTC reads more than 25 K below it) | Derate from 125 C, down to nameplate torque at 140 C, stop at 150 C (hall IC rating), release 10 K lower. The backup model follows a working NTC, so it carries on from the last real temperature. The guard model never follows the NTC after key-on, so it can catch a loose sensor. While it is cutting power its 25 K margin shrinks by 0.1 K/s, and the margin returns once the two agree again. Both models take the air temperature from the NTC at key-on (limits: OI-40). Backup model only: extra 20 % derate |
 | Stall | Firmware | Above 100 A under 1 km/h for 2 s: limit to 80 A |
 | Throttle | Firmware | Outside 0.8 to 4.2 V: immediate zero torque, re-arm via park. Open at key-on or arming: blocked until released |
 | Hall | Firmware | Invalid state for more than 5 ms, or 4 rejected transitions in 100 ms: fault. Shown in PARK too; clears when the halls read valid again |
@@ -104,7 +104,7 @@ All firmware is original, plus ST CMSIS headers under Apache-2.0 (`vendor/*/LICE
 
 ## 7. Build status
 
-Updated 2026-12-23 with the 60 V pack: 494 unit checks, 42 host-test checks in 15 scenarios and 12 simulation scenarios pass. The 72 V simulation results are the same as before the change. The arm-gcc build has 0 warnings and uses 20.7 KB of flash. The table below is the first build.
+Updated 2026-12-23 with the 60 V pack: 494 unit checks, 42 host-test checks in 15 scenarios and 12 simulation scenarios pass. The 72 V simulation results are the same as before the change. The arm-gcc build has 0 warnings and uses 20.7 KB of flash. Later the same day the motor temperature logic was changed (the NTC decides while it reads plausibly; see OI-40): 509 unit checks pass, all simulation and host-test scenarios still pass, and the arm-gcc build still has 0 warnings. The table below is the first build.
 
 | Check | Result |
 |---|---|
