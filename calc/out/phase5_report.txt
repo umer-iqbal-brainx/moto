@@ -68,3 +68,18 @@ Gate driver UCC27712 1.8 A / 2.8 A [S]; PWM 16 kHz, dead time 1000 ns, gate 15 V
    throttle_valid_V                 [0.8, 4.2]
    throttle_off_V                   1.0
    Bus capacitors and MOSFETs see at most 96 V before the hardware trip (MOSFET 150 V, caps 160/250 V).
+
+6. 60 V pack (20S) on the same board
+   Firmware limits: series 20, nominal_V 64.0, full_V 73.0, low_loaded_V 60.0, bus_undervoltage_fw_V 56.0, undervoltage_derate_start_V 58.3, regen_taper_start_V 71.7, regen_zero_V 74.6, bus_overvoltage_fw_V 76.7
+   Cruise 60 km/h two up              loss   27 W (72 V:   23)  Tj  68.1 C (72 V:  65.6)  capacitor ripple  21.3 A rms (72 V:  20.5)
+   10 % grade 30 km/h two up          loss   65 W (72 V:   68)  Tj  93.4 C (72 V:  95.0)  capacitor ripple  52.6 A rms (72 V:  51.9)
+   Peak torque                        loss  175 W (72 V:  178)  Tj 112.3 C (72 V: 111.6)  capacitor ripple  97.4 A rms (72 V:  93.4)
+   Peak torque at standstill (stall)  loss  484 W (72 V:  505)  Tj 112.3 C (72 V: 112.8)
+   Capacitor bank at peak torque: 0.84x derated rating, 1.69x listed rating (60 s)
+   15 V regulator: starts by 45.6 V and runs down to 42.4 V (worst case, at the KSI pin); margin 10 V below the 56.0 V cutoff
+   Regulator feedback ripple at that voltage 23.4 mV (datasheet example needs 12 mV or more at minimum input)
+   Gate drive stays at 15 V: the driver runs from the regulated rail (UCC27712 turn-off 9.3 V max [S]), not from the pack
+   Voltage reading: 27 mV per count, 1 % tolerance = 0.7 V at full charge; derate band 2.3 V = 84 counts
+   Connect inrush energy 1.6 J (72 V: 2.3 J): easier for the anti-spark connector
+   Main fuse and 10 mm2 cable: same 55 A limit; cruise 47 A (72 V: 39 A)
+   Hardware overvoltage trip stays 96 V. It protects the board, NOT a 60 V pack (4.8 V per cell): the pack relies on the firmware limits and its BMS

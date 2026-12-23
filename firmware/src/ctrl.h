@@ -12,6 +12,7 @@ typedef struct {
     float id_f, iq_f, vd_f, vq_f; /* filtered for the 1 kHz supervisor */
     bool  oc_latched;             /* software overcurrent: PWM stays off until cc_clear_fault() */
     bool  ov_regen_block;         /* bus above regen-zero voltage this cycle */
+    float regen_zero_v;           /* from the battery pack in use; cc_init() sets the 72 V value */
 } cc_t;
 
 typedef struct {

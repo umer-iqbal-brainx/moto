@@ -15,12 +15,12 @@ DEFS    = -DSTM32G431xx
 CFLAGS  = $(CPU) $(INC) $(DEFS) -std=c11 -O2 -g -Wall -Wextra -Wshadow -Wdouble-promotion \
           -fno-math-errno -ffunction-sections -fdata-sections -fno-common -ffreestanding
 LDFLAGS = $(CPU) -T linker/stm32g431cb.ld -nostdlib -Wl,--gc-sections -Wl,-Map=build/fw.map -lgcc
-SRC     = src/startup.c src/main.c src/hw.c src/foc.c src/hall.c src/vehicle.c src/store.c src/ctrl.c src/learn.c src/ntc.c
+SRC     = src/startup.c src/main.c src/hw.c src/foc.c src/hall.c src/vehicle.c src/store.c src/ctrl.c src/learn.c src/ntc.c src/pack.c
 OBJ     = $(SRC:src/%.c=build/%.o)
 
 all: build/fw.elf
 
-build/%.o: src/%.c src/params_default.h | build
+build/%.o: src/%.c $(wildcard src/*.h) | build
 	$(CC) $(CFLAGS) -c $< -o $@
 
 build/fw.elf: $(OBJ) linker/stm32g431cb.ld
@@ -38,11 +38,11 @@ check: | build
 
 test: | build
 	clang -std=c11 -Wall -Wextra -O1 -g -fsanitize=address,undefined test/test_main.c \
-	  src/foc.c src/hall.c src/vehicle.c src/ctrl.c src/learn.c src/ntc.c -lm -o build/host_tests
+	  src/foc.c src/hall.c src/vehicle.c src/ctrl.c src/learn.c src/ntc.c src/pack.c -lm -o build/host_tests
 	./build/host_tests
 
 sim: | build
-	clang -std=c11 -O2 -Wall -Wextra -Wno-unused-parameter test/sim_plant.c src/foc.c src/hall.c src/vehicle.c src/ctrl.c src/learn.c -lm -o build/sim_plant
+	clang -std=c11 -O2 -Wall -Wextra -Wno-unused-parameter test/sim_plant.c src/foc.c src/hall.c src/vehicle.c src/ctrl.c src/learn.c src/pack.c -lm -o build/sim_plant
 	./build/sim_plant
 
 # the REAL main.c (supervisor, CLI, fault latches, flash use) against a fake hardware layer
@@ -50,8 +50,8 @@ hosttest: | build
 	clang -std=c11 -Wall -Wextra -Wno-unused-parameter -O1 -g -fsanitize=address,undefined -Itest/host_main -Isrc \
 	  -Dmain=fw_main '-DFW_FOREVER=while (host_keep_running())' -include test/host_main/host.h \
 	  src/main.c test/host_main/fake_hw.c src/foc.c src/hall.c src/vehicle.c \
-	  src/store.c src/ctrl.c src/learn.c src/ntc.c -lm -o build/host_main
-	@for s in 1 2 3 4 5 6 7; do ./build/host_main $$s || exit 1; done
+	  src/store.c src/ctrl.c src/learn.c src/ntc.c src/pack.c -lm -o build/host_main
+	@for s in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do ./build/host_main $$s || exit 1; done
 
 params:
 	../.venv/bin/python tools/gen_params.py

@@ -23,6 +23,7 @@ static const mode_lim_t MODES[4] = {
 #define REGEN_MIN_KMH      5.0f
 #define REGEN_FULL_KMH     15.0f
 #define PARK_MAX_KMH       3.0f
+#define PACK_MISMATCH_S    0.5f
 
 static float clampf(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
 static float absf(float x) { return x < 0 ? -x : x; }
@@ -49,6 +50,14 @@ void vehicle_init(vehicle_t *v)
     v->init_timer = 0; v->prev_park = false; v->prev_cruise = false; v->cruise_hold_timer = 0;
     v->cruise = false; v->cruise_speed = 0; v->cruise_integ = 0; v->reverse = false;
     v->thr_bad_ms = 0; v->regen_scale = 1.0f;
+    vehicle_set_pack(v, pack_default());
+}
+
+void vehicle_set_pack(vehicle_t *v, const pack_t *pack)
+{
+    v->pack_unknown = (pack == 0);
+    v->pack = pack ? pack : pack_default();
+    v->pack_mismatch = false; v->pack_timer = 0;
 }
 
 static void update_thermal_model(vehicle_t *v, const veh_in_t *in)
@@ -69,15 +78,22 @@ void vehicle_step(vehicle_t *v, const veh_in_t *in, veh_out_t *out)
     const float aspd = absf(spd);
     uint8_t mode = (in->speed_mode >= 1 && in->speed_mode <= 3) ? in->speed_mode : 2;
     const mode_lim_t *ml = &MODES[mode];
+    const pack_t *pk = v->pack;
     uint16_t f = v->faults & (F_LATCHING | F_THR_NOT_ZERO);   /* latched bits survive; others re-evaluated */
 
     /* ---------------- fault detection ---------------- */
     if (in->hw_break) f |= F_OC_HW;
-    if (in->vbus > VBUS_OV_FW_V) f |= F_OV;
-    if (in->vbus < VBUS_UV_V && v->state != ST_INIT) f |= F_UV;
+    if (in->vbus > pk->ov_v) f |= F_OV;
+    if (in->vbus < pk->uv_v && v->state != ST_INIT) f |= F_UV;
     if (in->hall_fault) f |= F_HALL;
     if (!in->offsets_ok && v->state != ST_INIT) f |= F_OFFSET;
     if (!in->params_ok) f |= F_PARAM;
+    /* a higher-voltage pack on this setting, seen at rest (at speed a high bus is regen, not a wrong pack) */
+    if (pk->mismatch_v > 0.0f && in->vbus > pk->mismatch_v && aspd < 1.0f && v->state != ST_READY) {
+        v->pack_timer += dt;
+        if (v->pack_timer > PACK_MISMATCH_S) v->pack_mismatch = true;
+    } else v->pack_timer = 0;
+    if (v->pack_unknown || v->pack_mismatch) f |= F_PACK | F_PARAM;   /* F_PARAM too: the display frame has no F_PACK bit */
     bool thr_bad;
     float demand = vehicle_throttle_demand(in->throttle_v, &thr_bad);
     /* a single noisy sample must not drop the bike into PARK: fault after 20 ms continuous */
@@ -105,7 +121,7 @@ void vehicle_step(vehicle_t *v, const veh_in_t *in, veh_out_t *out)
     /* clearing of latched faults: throttle closed, stopped, conditions gone, for 2 s */
     if (f & (F_LATCHING | F_THR_NOT_ZERO)) {
         /* judged on the RAW conditions, not on the latches (which main releases only after this clears) */
-        bool cond_gone = !in->hw_break_active && in->vbus < VBUS_OV_FW_V - 2.0f && in->hall_ok_now && in->offsets_ok;
+        bool cond_gone = !in->hw_break_active && in->vbus < pk->ov_v - 2.0f && in->hall_ok_now && in->offsets_ok;
         if (demand == 0.0f && !thr_fault && aspd < 1.0f && cond_gone) {
             v->fault_clear_timer += dt;
             if (v->fault_clear_timer > 2.0f) { f &= (uint16_t)~(F_LATCHING | F_THR_NOT_ZERO); v->fault_clear_timer = 0; }
@@ -124,7 +140,8 @@ void vehicle_step(vehicle_t *v, const veh_in_t *in, veh_out_t *out)
         }
         break;
     case ST_PARK:
-        if (park_edge && !(f & F_BLOCKING) && !in->sidestand_down && !in->antitheft) {
+        /* pack_timer running: the bus is above the pack limit and the mismatch check has not decided yet */
+        if (park_edge && !(f & F_BLOCKING) && v->pack_timer == 0.0f && !in->sidestand_down && !in->antitheft) {
             if (demand > 0.0f) f |= F_THR_NOT_ZERO;
             else v->state = ST_READY;
         }
@@ -187,7 +204,7 @@ void vehicle_step(vehicle_t *v, const veh_in_t *in, veh_out_t *out)
         /* EBS regenerative braking */
         regen = true;
         float k = clampf((spd - REGEN_MIN_KMH) / (REGEN_FULL_KMH - REGEN_MIN_KMH), 0.0f, 1.0f);
-        float rv = REGEN_IQ_MAX_A * k * fade(in->vbus, VBUS_REGEN_TAPER_V, VBUS_REGEN_ZERO_V);
+        float rv = REGEN_IQ_MAX_A * k * fade(in->vbus, pk->regen_taper_v, pk->regen_zero_v);
         iq_target = -rv;
     }
 
@@ -198,7 +215,7 @@ void vehicle_step(vehicle_t *v, const veh_in_t *in, veh_out_t *out)
     float nameplate_iq = 31.4f / iq_max;                          /* never derate below nameplate torque */
     if (d2 < nameplate_iq && t_motor <= MOTOR_T_CUT_C + 10.0f) d2 = nameplate_iq;
     /* undervoltage: 0 at cutoff, 1 at and above the derate start voltage */
-    float d3 = clampf((in->vbus - VBUS_UV_V) / (VBUS_UV_DERATE_V - VBUS_UV_V), 0.0f, 1.0f);
+    float d3 = clampf((in->vbus - pk->uv_v) / (pk->uv_derate_v - pk->uv_v), 0.0f, 1.0f);
     if (in->motor_ntc_ok == false) d2 *= 0.8f;                     /* extra margin on model only */
     derate = d1 < d2 ? d1 : d2;
     if (d3 < derate) derate = d3;

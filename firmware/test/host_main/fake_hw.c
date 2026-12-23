@@ -11,6 +11,8 @@
 #include "../../src/vehicle.h"
 #include "../../src/params_default.h"
 #include "../../src/store.h"
+#include "../../src/board.h"
+#include "../../src/pack.h"
 
 GPIO_TypeDef fakeA, fakeB, fakeC;
 int fw_main(void);
@@ -22,6 +24,8 @@ static uint8_t hall = 1;
 static bool thr_open_now; static uint16_t fet_adc_override;
 static uint8_t flash_pages[2][2048];
 static int flash_writes, wd_kicks;
+static float bus_v = 78.0f;
+static bool flash_fail;
 static char cli_in[256]; static int cli_pos;
 static char cli_out[8192]; static int out_len;
 static bool input_active[3][16];   /* [port][pin] switch closed */
@@ -50,7 +54,7 @@ bool hw_pwm_enabled(void) { return pwm_on; }
 bool hw_break_latched(void) { return brk_latched; }
 bool hw_break_input_active(void) { return bkin_low; }
 void hw_break_clear(void) { if (!bkin_low) brk_latched = false; }
-void hw_fast_read(hw_fast_samples_t *s) { s->iu = s->iv = s->iw = 2048; s->vbus = (uint16_t)(78.0f / VBUS_PER_COUNT); }
+void hw_fast_read(hw_fast_samples_t *s) { s->iu = s->iv = s->iw = 2048; s->vbus = (uint16_t)(bus_v / VBUS_PER_COUNT); }
 uint16_t hw_adc_regular(uint8_t adc, uint8_t ch)
 {
     (void)adc;
@@ -75,7 +79,7 @@ void hw_uart_poll(void) {}
 uint32_t hw_irq_lock(void) { return 0; }
 void hw_irq_unlock(uint32_t k) { (void)k; }
 const void *hw_flash_page(int page) { return flash_pages[page]; }
-bool hw_flash_write_page(int page, const void *d, uint32_t n) { memcpy(flash_pages[page], d, n); flash_writes++; return true; }
+bool hw_flash_write_page(int page, const void *d, uint32_t n) { if (flash_fail) return false; memcpy(flash_pages[page], d, n); flash_writes++; return true; }
 void hw_flash_ecc_clear(void) {}
 bool hw_flash_ecc_error(void) { return false; }
 
@@ -97,6 +101,35 @@ static int status_faults(void)
     while ((p = strstr(p, "faults=")) != NULL) { q = p; p += 7; }
     return q ? atoi(q + 7) : -1;
 }
+
+static int last_kv(const char *key)   /* last "key=N" in the output */
+{
+    const char *p = cli_out, *q = NULL; size_t n = strlen(key);
+    while ((p = strstr(p, key)) != NULL) { q = p; p += n; }
+    return q ? atoi(q + n) : -1;
+}
+static void set_input(void *port, int pin, bool on) { input_active[(port == (void *)GPIOA) ? 0 : (port == (void *)GPIOB) ? 1 : 2][pin] = on; }
+
+/* store_t exactly as firmware before the pack setting wrote it (two padding bytes, both 0) */
+typedef struct {
+    uint32_t magic, version; hall_cal_t hall; uint8_t phase_swap, dir_confirmed, pad[2]; float wheel_radius_m;
+    uint32_t fault_head; fault_rec_t log[FAULT_LOG_N]; uint32_t seq, crc;
+} old_store_t;
+static void preload(uint8_t pack_byte)   /* a commissioned controller */
+{
+    old_store_t s; memset(&s, 0, sizeof s);
+    s.magic = STORE_MAGIC; s.version = 1u; hall_cal_default(&s.hall); s.hall.valid = 1; s.hall.fwd[1] = 0.123f;
+    s.dir_confirmed = 1; s.pad[0] = pack_byte; s.wheel_radius_m = WHEEL_RADIUS_M; s.seq = 7;
+    s.crc = store_crc32(&s, (uint32_t)((uint8_t *)&s.crc - (uint8_t *)&s));
+    memcpy(flash_pages[0], &s, sizeof s);
+}
+static const store_t *newest(void)
+{
+    const store_t *a = (const store_t *)flash_pages[0], *b = (const store_t *)flash_pages[1];
+    if (a->magic != STORE_MAGIC) return b;
+    return (b->magic == STORE_MAGIC && b->seq > a->seq) ? b : a;
+}
+static int f_mark, p_mark;   /* faults / pack seen by the first status */
 
 /* events, called once per simulated ms from hw_millis */
 static void events(void)
@@ -120,6 +153,29 @@ static void events(void)
     if ((scen == 6 || scen == 7) && t_ms % 60000u == 30001u) cli("status");
     if (scen == 6 && t_ms == 1000) fet_adc_override = 337;      /* about 105 C: FET at the cut, ADC noise */
     if (scen == 7 && t_ms > 4000) thr_open_now = (t_ms % 200u) < 50u;   /* loose throttle connector */
+    if (scen >= 8) {
+        if (t_ms == 1500) cli("status");
+        if (t_ms == 1600) { f_mark = status_faults(); p_mark = last_kv("pack="); }
+        if (t_ms == 6000) cli("status");
+    }
+    if (scen == 8 && t_ms == 2000) cli("pack 60");
+    if (scen == 11 && t_ms == 2000) cli("pack 72");
+    if (scen == 12 || scen == 15) {
+        if (t_ms == 2000) cli("pack 60");
+        if (t_ms == 2500) cli("pack 72");
+    }
+    if (scen == 13) {
+        if (t_ms == 2000) { cli("pack"); cli("pack 6"); cli("pack 601"); cli("pack x"); cli("pack 48"); }
+        if (t_ms == 2100) cli("pack 60");                                   /* 78 V: impossible */
+        if (t_ms == 2200) bus_v = 71.0f;                                    /* fits both */
+        if (t_ms == 3000) flash_fail = true;
+        if (t_ms == 3001) cli("pack 60");
+        if (t_ms == 3100) flash_fail = false;
+        if (t_ms == 3200) set_input(IN_PARK, true);
+        if (t_ms == 3300) set_input(IN_PARK, false);
+        if (t_ms == 3400) { cli("status"); cli("pack 60"); }                /* READY: refused */
+    }
+    if (scen == 14 && t_ms == 2000) cli("pack 60");
     if (scen == 5 && (t_ms == 4000 || t_ms == 5000 || t_ms == 6000)) cli("save");
 }
 static void reset_hw(void)
@@ -186,6 +242,59 @@ int main(int argc, char **argv)
         printf("7. Loose throttle connector (50 ms dropouts every 200 ms): flash writes stay bounded\n");
         t_end = 600000; fw_main();
         CHECK(flash_writes <= 2, "flash writes in 10 min: %d (limit 2)", flash_writes);
+    }
+    else if (scen == 8) {
+        printf("8. New controller on a 60 V pack: reports undervoltage, 'pack 60' is accepted there, saved and reloaded\n");
+        bus_v = 65.0f; t_end = 7000; fw_main();
+        CHECK(p_mark == 72 && (f_mark & F_UV), "default is 72 V and shows undervoltage at 65 V (pack %d, faults %d)", p_mark, f_mark);
+        CHECK(strstr(cli_out, "pack saved") && last_kv("pack=") == 60 && last_kv("pack_check=") == 0, "pack 60 accepted and shown");
+        CHECK(status_state() == 1 && status_faults() == F_PARAM, "back in PARK, only 'not commissioned' left (faults %d)", status_faults());
+        CHECK(flash_writes == 1 && newest()->pack_setting == PACK60_SERIES, "saved to flash as %d cells", newest()->pack_setting);
+        g_store.pack_setting = 0;
+        CHECK(store_load() && g_store.pack_setting == PACK60_SERIES, "still 60 V after a reload");
+    } else if (scen == 9) {
+        printf("9. Commissioned 60 V controller boots on a 60 V pack\n");
+        preload(PACK60_SERIES); bus_v = 65.0f; t_end = 7000; fw_main();
+        CHECK(status_state() == 1 && status_faults() == 0 && last_kv("pack=") == 60, "PARK, no faults, 60 V (faults %d)", status_faults());
+    } else if (scen == 10) {
+        printf("10. Data saved by the firmware before this setting: loads as 72 V, hall calibration kept\n");
+        preload(0); t_end = 7000; fw_main();
+        CHECK(sizeof(old_store_t) == sizeof(store_t), "same size");
+        CHECK(status_state() == 1 && status_faults() == 0 && last_kv("pack=") == 72, "PARK, no faults, 72 V (faults %d)", status_faults());
+        CHECK(g_store.hall.valid && g_store.hall.fwd[1] == 0.123f && g_store.dir_confirmed && flash_writes == 0, "calibration kept, nothing rewritten");
+    } else if (scen == 11) {
+        printf("11. Unknown saved pack value: drive blocked until a pack is chosen\n");
+        preload(19); t_end = 7000; fw_main();
+        CHECK(f_mark == (int)(F_PACK | F_PARAM) && p_mark == 0, "blocked and reported (faults %d, pack %d)", f_mark, p_mark);
+        CHECK(status_faults() == 0 && last_kv("pack=") == 72 && newest()->pack_setting == 0, "pack 72 fixes it (faults %d)", status_faults());
+    } else if (scen == 12) {
+        printf("12. 72 V pack on a controller set to 60 V: blocked, 'pack 60' refused, 'pack 72' accepted\n");
+        preload(PACK60_SERIES); t_end = 7000; fw_main();
+        CHECK(f_mark & F_PACK, "mismatch reported at 78 V (faults %d)", f_mark);
+        CHECK(strstr(cli_out, "REFUSED") != NULL, "pack 60 refused at 78 V");
+        CHECK(status_state() == 1 && status_faults() == 0 && last_kv("pack=") == 72, "runs as 72 V after pack 72 (state %d faults %d)", status_state(), status_faults());
+        CHECK(newest()->hall.valid && newest()->hall.fwd[1] == 0.123f, "hall calibration survives the pack change");
+    } else if (scen == 13) {
+        printf("13. Pack command refusals\n");
+        preload(0); t_end = 3500; fw_main();
+        int bad = 0; for (const char *p = cli_out; (p = strstr(p, "use pack 60 or pack 72")) != NULL; p++) bad++;
+        CHECK(bad == 4, "bad arguments rejected (%d of 4)", bad);
+        CHECK(strstr(cli_out, "REFUSED") != NULL, "pack 60 refused at 78 V");
+        CHECK(strstr(cli_out, "save failed, not changed") != NULL, "a failed flash write is reported");
+        CHECK(status_state() == 2 && strstr(cli_out, "only in PARK") != NULL, "refused in READY (state %d)", status_state());
+        CHECK(last_kv("pack=") == 72 && g_store.pack_setting == 0 && flash_writes == 0, "setting unchanged after all of these");
+    } else if (scen == 14) {
+        printf("14. Voltage that fits both packs: accepted with a warning\n");
+        preload(0); bus_v = 71.0f; t_end = 7000; fw_main();
+        CHECK(strstr(cli_out, "CHECK THE PACK LABEL") && last_kv("pack=") == 60 && last_kv("pack_check=") == 1, "warned, and pack_check=1");
+        CHECK(status_faults() == 0, "no faults (%d)", status_faults());
+    }
+    else if (scen == 15) {
+        printf("15. End-of-line pack test at 75.5 V on the 60 V setting: mismatch seen, fault log stays empty\n");
+        preload(PACK60_SERIES); bus_v = 75.5f; t_end = 7000; fw_main();
+        CHECK(f_mark == (int)(F_PACK | F_PARAM), "mismatch only, no overvoltage (faults %d)", f_mark);
+        CHECK(strstr(cli_out, "REFUSED") && status_faults() == 0 && last_kv("pack=") == 72, "pack 60 refused, pack 72 accepted");
+        CHECK(newest()->pack_setting == 0 && newest()->fault_head == 0, "no fault log entry saved (%u)", (unsigned)newest()->fault_head);
     }
     printf("%d checks, %d failures\n", checks, fails);
     return fails ? 1 : 0;

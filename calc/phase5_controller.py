@@ -2,12 +2,15 @@
 
 MOSFET conduction / switching / diode losses, junction temperatures, DC-link capacitor ripple,
 shunt sizing, gate drive and bootstrap, auxiliary supply load, protection thresholds.
-Inputs : calc/out/phase1_targets.json, calc/out/phase2_design.json
+Inputs : calc/out/phase1_targets.json, calc/out/phase2_design.json, calc/out/pack_performance.json
 Outputs: calc/out/phase5_controller.json, calc/out/phase5_report.txt
 """
 import json
 import math
 import os
+
+import params
+from params import CELLS_SERIES, CELLS_SERIES_60V, pack_limits, v
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
@@ -48,7 +51,7 @@ Kt = D2["constants"]["Kt_Nm_per_A_peak"]
 ops = {o["name"]: o for o in D2["operating_points"]}
 # Peak current: FEA shows saturation (164 Nm at 216 A vs 175 Nm linear). The firmware limit is set to
 # PHASE_LIMIT_A so that the FEA torque still meets the 15 % two-up hill-start need (158 Nm) with margin.
-PHASE_LIMIT_A = 225.0
+PHASE_LIMIT_A = v(params.PHASE_LIMIT_A)
 FEA = json.load(open(os.path.join(OUT, "fea_results.json"))) if os.path.exists(os.path.join(OUT, "fea_results.json")) else {}
 
 
@@ -219,9 +222,11 @@ say(f"   15 V rail load about {I_aux_15*1e3:.0f} mA -> 100 V+ input buck rated >
 
 say()
 say("5. Protection thresholds (hardware H / firmware F)")
+PACK72, PACK60 = pack_limits(v(CELLS_SERIES)), pack_limits(v(CELLS_SERIES_60V))
+assert PACK72["bus_undervoltage_fw_V"] == round(T1["v_pack_cutoff"], 1), "rerun phase 1: pack changed"
 prot = {
-    "bus_overvoltage_hw_V": 96.0, "bus_overvoltage_fw_V": 92.0, "regen_taper_start_V": 86.0, "regen_zero_V": 89.5,
-    "bus_undervoltage_fw_V": round(T1["v_pack_cutoff"], 1), "undervoltage_derate_start_V": 70.0,
+    "bus_overvoltage_hw_V": 96.0, **{k: PACK72[k] for k in (
+        "bus_overvoltage_fw_V", "regen_taper_start_V", "regen_zero_V", "bus_undervoltage_fw_V", "undervoltage_derate_start_V")},
     "phase_oc_hw_A": OC_HW, "phase_limit_fw_A": PHASE_LIMIT_A, "batt_limit_fw_A": T1["i_batt_limit_A"],
     "fet_temp_derate_start_C": 85.0, "fet_temp_cut_C": 105.0,
     "motor_temp_derate_start_C": 125.0, "motor_temp_cut_C": 140.0,   # review 3: hard stop 150 C = hall IC limit
@@ -231,9 +236,56 @@ for k, v_ in prot.items():
     say(f"   {k:32s} {v_}")
 say("   Bus capacitors and MOSFETs see at most 96 V before the hardware trip (MOSFET 150 V, caps 160/250 V).")
 
+say()
+say(f"6. 60 V pack ({PACK60['series']}S) on the same board")
+PERF = json.load(open(os.path.join(OUT, "pack_performance.json")))
+P60 = PERF["60V"]
+assert P60["limits"] == PACK60, "rerun pack_performance.py: 60 V pack changed"
+say("   Firmware limits: " + ", ".join(f"{k} {x}" for k, x in PACK60.items()))
+V60 = PACK60["low_loaded_V"]
+cr60 = P60["low"]["cruise60"]                      # includes the field-weakening current
+CASES60 = [(nm, dict(op, i_A_peak=cr60["i_A_peak"], v_req_V=cr60["v_req_V"]) if dur == "continuous" else op, dur) for nm, op, dur in CASES]
+T0_60 = T_AMB + losses(n, CASES60[0][1], V60)["p_total"] * RTH_CASE_AMB
+hw60 = {"cases": {}}
+for nm, op, dur in CASES60:
+    L = losses(n, op, V60, stall=("stall" in nm))
+    L72 = results[(n, nm)]
+    secs = {"continuous": math.inf, "18.3 min": 1098, "60 s": 60, "1 s": 1}[dur]
+    rise = 1 - math.exp(-secs / (RTH_CASE_AMB * C_CASE))
+    T_case = T0_60 + (T_AMB + L["p_total"] * RTH_CASE_AMB - T0_60) * rise
+    zf = 1.0 if dur != "1 s" else (1 - math.exp(-1.0 / TAU_FET))
+    T_j = T_case + L["p_fet"] * (RTH_FET_TO_CASE * zf + FET["Rth_jc"])
+    hw60["cases"][nm] = {"p_total_W": round(L["p_total"], 1), "Tj": round(T_j, 1), "ripple_A": round(cap_ripple(op, V60), 1)}
+    say(f"   {nm:34s} loss {L['p_total']:4.0f} W (72 V: {L72['p_total']:4.0f})  Tj {T_j:5.1f} C (72 V: {L72['T_j']:5.1f})"
+        + (f"  capacitor ripple {cap_ripple(op, V60):5.1f} A rms (72 V: {rip[nm]:5.1f})" if nm in rip else ""))
+    assert T_j <= 135.0, "60 V pack: FET too hot"
+rip60 = hw60["cases"]["Peak torque"]["ripple_A"]
+say(f"   Capacitor bank at peak torque: {cap_cap/rip60:.2f}x derated rating, {FILM_N*FILM_A/rip60:.2f}x listed rating (60 s)")
+# LM5169 EN/UVLO divider 1 M / 36 k; thresholds rising 1.45/1.5/1.55 V, falling 1.35/1.4/1.44 V [S datasheet SNVSBS7B]
+UV_DIV = (1e6 + 36e3) / 36e3
+hw60["reg_start_V"], hw60["reg_stop_V"] = round(1.55 * UV_DIV + 1.0, 1), round(1.44 * UV_DIV + 1.0, 1)   # worst case + 1 V diode and 10 ohm
+say(f"   15 V regulator: starts by {hw60['reg_start_V']} V and runs down to {hw60['reg_stop_V']} V (worst case, at the KSI pin); "
+    f"margin {PACK60['bus_undervoltage_fw_V'] - hw60['reg_start_V']:.0f} V below the {PACK60['bus_undervoltage_fw_V']} V cutoff")
+assert PACK60["bus_undervoltage_fw_V"] > hw60["reg_start_V"] + 5
+t_on = 15.0 / PACK60["bus_undervoltage_fw_V"] / 300e3
+hw60["fb_ripple_mV"] = round((PACK60["bus_undervoltage_fw_V"] - 15.0) * t_on / (475e3 * 3.3e-9) * 1e3, 1)
+say(f"   Regulator feedback ripple at that voltage {hw60['fb_ripple_mV']} mV (datasheet example needs 12 mV or more at minimum input)")
+say("   Gate drive stays at 15 V: the driver runs from the regulated rail (UCC27712 turn-off 9.3 V max [S]), not from the pack")
+LSB = 3.3 / 4096 * (200e3 + 6.04e3) / 6.04e3
+hw60["vbus_lsb_V"] = round(LSB, 4)
+say(f"   Voltage reading: {LSB*1e3:.0f} mV per count, 1 % tolerance = {0.01*PACK60['full_V']:.1f} V at full charge; "
+    f"derate band {PACK60['undervoltage_derate_start_V'] - PACK60['bus_undervoltage_fw_V']:.1f} V = "
+    f"{(PACK60['undervoltage_derate_start_V'] - PACK60['bus_undervoltage_fw_V'])/LSB:.0f} counts")
+say(f"   Connect inrush energy {0.5*C_bus*PACK60['full_V']**2:.1f} J (72 V: {0.5*C_bus*PACK72['full_V']**2:.1f} J): easier for the anti-spark connector")
+say(f"   Main fuse and 10 mm2 cable: same {T1['i_batt_limit_A']} A limit; cruise {cr60['i_batt_A']:.0f} A (72 V: "
+    f"{PERF['72V']['low']['cruise60']['i_batt_A']:.0f} A)")
+say(f"   Hardware overvoltage trip stays {prot['bus_overvoltage_hw_V']:.0f} V. It protects the board, NOT a 60 V pack "
+    f"({prot['bus_overvoltage_hw_V']/PACK60['series']:.1f} V per cell): the pack relies on the firmware limits and its BMS")
+
 out = {"fets_per_switch": n, "fet": FET, "driver": DRV, "f_sw_Hz": F_SW, "dead_time_s": DEAD_T,
        "R_shunt_ohm": R_SHUNT, "opamp_gain": OPAMP_GAIN, "I_full_scale_A": I_full, "cap_ripple_A": rip,
        "cap_bank": {"film": [FILM_N, "100uF 450V PP C4AQGBW6100P3MK"], "elco": [0, "none"]}, "protection": prot,
+       "packs": {"72V": PACK72, "60V": PACK60}, "check_60V": hw60,
        "eta_ctrl_cruise": eta_ctrl_cruise,
        "temps": {f"{k[0]}_{k[1]}": {"Tj": round(v["T_j"], 1), "Tcase": round(v["T_case"], 1)} for k, v in results.items()}}
 json.dump(out, open(os.path.join(OUT, "phase5_controller.json"), "w"), indent=2)

@@ -3,6 +3,7 @@
    locked-rotor fixture before any road use (see docs/phase6-firmware.md). */
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include "board.h"
 #include "stm32g431xx.h"     /* GPIO port pointers used in board.h pin macros */
 #include "hw.h"
@@ -14,6 +15,7 @@
 #include "ctrl.h"
 #include "learn.h"
 #include "ntc.h"
+#include "pack.h"
 static inline float fabsf_(float x) { return x < 0 ? -x : x; }
 #ifndef FW_FOREVER
 #define FW_FOREVER for (;;)   /* the host test harness replaces this to run a bounded time */
@@ -174,7 +176,52 @@ static uint32_t gate_ms;          /* >0 while the gate-drive test runs */
 static float spin_max_kmh;
 static bool spin_done_ok;
 static int cli_n;
-static void cli_poll(const veh_out_t *o, float speed)
+
+/* use the saved pack setting in both the supervisor and the 16 kHz loop (called with the PWM off) */
+static void pack_apply(vehicle_t *v)
+{
+    vehicle_set_pack(v, pack_from_setting(g_store.pack_setting));
+    CC.regen_zero_v = v->pack->regen_zero_v;
+}
+
+static void put_pack(const vehicle_t *v)
+{
+    put_kv("pack=", v->pack_unknown ? 0 : v->pack->name_v);      /* 0: stored setting not recognized */
+    put_kv("pack_check=", v->pack_unknown ? (int32_t)PACK_IMPOSSIBLE : (int32_t)pack_check(v->pack, C.vbus));
+}
+
+/* "pack" shows the setting; "pack 60" / "pack 72" changes AND saves it, so a forgotten save cannot bring back wrong limits.
+   Allowed in PARK, and in FAULT when bus voltage is the only fault: that is what the wrong setting looks like. */
+static void cli_pack(const char *arg, const veh_out_t *o, float speed, vehicle_t *v)
+{
+    while (*arg && *arg != ' ') arg++;
+    while (*arg == ' ') arg++;
+    if (*arg) {
+        const pack_t *p = NULL;
+        if (arg[0] >= '0' && arg[0] <= '9' && arg[1] >= '0' && arg[1] <= '9' && !arg[2])
+            p = pack_from_name((arg[0] - '0') * 10 + (arg[1] - '0'));
+        bool parked = o->state == ST_PARK || (o->state == ST_FAULT && !(o->faults & F_TO_FAULT & ~(F_UV | F_OV)));
+        if (!p) { hw_uart_config_write("pack: use pack 60 or pack 72\r\n"); return; }
+        if (!parked || speed != 0.0f || C.learn || spin_ms || gate_ms || hw_pwm_enabled()) {
+            hw_uart_config_write("pack: only in PARK at standstill\r\n"); return;
+        }
+        enum pack_fit fit = pack_check(p, C.vbus);
+        if (fit == PACK_IMPOSSIBLE) {
+            put_kv("pack: REFUSED, the bus voltage does not fit that pack. vbus_x10=", (int32_t)(C.vbus * 10));
+            hw_uart_config_write("\r\n"); return;
+        }
+        uint8_t old = g_store.pack_setting;
+        g_store.pack_setting = p->setting;
+        if (!store_save()) { g_store.pack_setting = old; hw_uart_config_write("pack: save failed, not changed\r\n"); return; }
+        pack_apply(v);
+        hw_uart_config_write("pack saved. ");
+        if (fit == PACK_FITS_BOTH) hw_uart_config_write("CHECK THE PACK LABEL: this voltage also fits the other pack. ");
+    }
+    put_pack(v);
+    hw_uart_config_write("\r\n");
+}
+
+static void cli_poll(const veh_out_t *o, float speed, vehicle_t *v)
 {
     int c;
     while ((c = hw_uart_config_getc()) >= 0) {
@@ -183,7 +230,7 @@ static void cli_poll(const veh_out_t *o, float speed)
         if (cli_buf[0] == 's' && cli_buf[1] == 't') {            /* status */
             put_kv("state=", o->state); put_kv("faults=", o->faults); put_kv("vbus_x10=", (int32_t)(C.vbus * 10));
             put_kv("kmh_x10=", (int32_t)(speed * 10)); put_kv("iq_x10=", (int32_t)(C.iq * 10));
-            put_kv("tmot=", (int32_t)o->t_motor_est); put_kv("hall=", hall_raw_last);
+            put_kv("tmot=", (int32_t)o->t_motor_est); put_kv("hall=", hall_raw_last); put_pack(v);
             hw_uart_config_write("\r\n");
         } else if (cli_buf[0] == 'l' && cli_buf[1] == 'e') {     /* learn */
             if (o->state == ST_PARK && speed == 0.0f) {
@@ -220,12 +267,14 @@ static void cli_poll(const veh_out_t *o, float speed)
             put_kv("adc_mot=", adc_mot); put_kv("vbus_x10=", (int32_t)(C.vbus * 10));
             put_kv("bkin=", hw_break_input_active()); put_kv("brk=", hw_break_latched());
             put_kv("iu_x10=", (int32_t)(C.i_ph_f[0] * 10)); put_kv("iv_x10=", (int32_t)(C.i_ph_f[1] * 10));
-            put_kv("iw_x10=", (int32_t)(C.i_ph_f[2] * 10)); hw_uart_config_write("\r\n");
+            put_kv("iw_x10=", (int32_t)(C.i_ph_f[2] * 10)); put_pack(v); hw_uart_config_write("\r\n");
         } else if (cli_buf[0] == 'g') {                           /* gate: 3 s of 50 % duty, all phases */
             if (speed == 0.0f && (o->state == ST_PARK || o->state == ST_FAULT) && !hw_break_latched() && !C.learn && !spin_ms) {
                 gate_ms = 1; C.gate_test = true; hw_uart_config_write("gate test: 50 % duty on U V W for 3 s\r\n");
             } else hw_uart_config_write("gate: needs standstill, PARK or FAULT, no break\r\n");
-        } else hw_uart_config_write("cmds: status diag gate learn spin confirm swap save faults\r\n");
+        } else if (cli_buf[0] == 'p' && cli_buf[1] == 'a') {     /* pack: show or choose the battery pack */
+            cli_pack(cli_buf, o, speed, v);
+        } else hw_uart_config_write("cmds: status diag pack gate learn spin confirm swap save faults\r\n");
     }
 }
 
@@ -241,6 +290,7 @@ int main(void)
 
     vehicle_t V; veh_in_t in = {0}; veh_out_t out = {0};
     vehicle_init(&V);
+    pack_apply(&V);                                         /* before the 1 kHz loop starts */
     deb_t d_brake = {0}, d_cruise = {0}, d_stand = {0}, d_rev = {0}, d_park = {0}, d_theft = {0};
     uint32_t last_ms = 0, up_s = 0, learn_ms = 0;
     uint16_t last_faults = 0;
@@ -367,22 +417,22 @@ int main(void)
         }
 
         /* fault logging on new latching faults; flash write only when parked and stopped */
-        /* F_PARAM (not commissioned) is not an event; undervoltage is logged only while moving (sag under load),
+        /* F_PARAM (not commissioned) and F_PACK (wrong setting) are not events; undervoltage is logged only while moving (sag under load),
            never at key-off, so a normal power-down does not write flash */
-        uint16_t newf = out.faults & ~last_faults & (F_BLOCKING & ~F_PARAM & ~(speed_kmh > 1.0f ? 0u : F_UV));
+        uint16_t newf = out.faults & ~last_faults & (F_BLOCKING & ~(F_PARAM | F_PACK) & ~(speed_kmh > 1.0f ? 0u : F_UV));
         static uint16_t logged_mask;                       /* each fault code logged once per key cycle */
         newf &= (uint16_t)~logged_mask;
         if (newf) { logged_mask |= newf; store_log_fault(newf, up_s, C.vbus, speed_kmh, t_fet, out.t_motor_est); log_dirty = true; }
         last_faults = out.faults;
         /* flash write: stopped, PWM off, PARK or FAULT, not in the first 3 s after key-on (key bounce) */
         if (log_dirty && (out.state == ST_PARK || out.state == ST_FAULT) && speed_kmh == 0.0f && !hw_pwm_enabled() &&
-            now_ms > 3000u && !(out.faults & F_UV) && C.vbus > VBUS_UV_V + 3.0f &&
+            now_ms > 3000u && !(out.faults & F_UV) && C.vbus > V.pack->uv_v + 3.0f &&
             (saves_auto == 0 || now_ms - last_save_ms >= 60000u) && saves_auto < 8u) {
             store_save(); log_dirty = false; last_save_ms = now_ms; saves_auto++;
         }
         static uint32_t last_disp;
         if (now_ms - last_disp >= 100u) { last_disp = now_ms; display_send(&out, speed_kmh, C.vbus, t_fet); }
-        cli_poll(&out, speed_kmh);
+        cli_poll(&out, speed_kmh, &V);
     }
     return 0;
 }

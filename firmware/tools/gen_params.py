@@ -13,6 +13,7 @@ T1 = json.load(open(os.path.join(ROOT, "calc", "out", "phase1_targets.json")))
 D2 = json.load(open(os.path.join(ROOT, "calc", "out", "phase2_design.json")))
 D5 = json.load(open(os.path.join(ROOT, "calc", "out", "phase5_controller.json")))
 P5 = D5["protection"]
+P60 = D5["packs"]["60V"]
 
 # ---------------------------------------------------------------- analog front end (must match the schematic)
 VREF = 3.3
@@ -74,6 +75,16 @@ lines = [
     f"#define VBUS_REGEN_ZERO_V       {P5['regen_zero_V']:.1f}f",
     f"#define VBUS_UV_V               {P5['bus_undervoltage_fw_V']:.1f}f",
     f"#define VBUS_UV_DERATE_V        {P5['undervoltage_derate_start_V']:.1f}f",
+    "",
+    "/* ---- battery packs (LiFePO4 cells in series). VBUS_* above = 72 V pack, the default; VBUS60_* = 60 V pack ---- */",
+    f"#define PACK60_SERIES           {P60['series']}u",
+    f"#define VBUS60_OV_FW_V          {P60['bus_overvoltage_fw_V']:.1f}f",
+    f"#define VBUS60_REGEN_TAPER_V    {P60['regen_taper_start_V']:.1f}f",
+    f"#define VBUS60_REGEN_ZERO_V     {P60['regen_zero_V']:.1f}f",
+    f"#define VBUS60_UV_V             {P60['bus_undervoltage_fw_V']:.1f}f",
+    f"#define VBUS60_UV_DERATE_V      {P60['undervoltage_derate_start_V']:.1f}f",
+    "",
+    "/* ---- temperature, throttle and speed limits ---- */",
     f"#define FET_T_DERATE_C          {P5['fet_temp_derate_start_C']:.1f}f",
     f"#define FET_T_CUT_C             {P5['fet_temp_cut_C']:.1f}f",
     f"#define MOTOR_T_DERATE_C        {P5['motor_temp_derate_start_C']:.1f}f",

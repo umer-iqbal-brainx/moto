@@ -4,6 +4,8 @@
 #define DMAX 0.95f
 #define VLIN 0.90f     /* SVPWM linear limit with DMAX 0.95: span = Vbus (2 DMAX - 1) */
 #define TS   (1.0f / 16000.0f)
+#define FW_SAT      0.97f   /* field weakening acts above this share of the squared voltage limit */
+#define FW_ID_MAX_A 60.0f   /* calc/pack_performance.py reads VLIN, FW_SAT and FW_ID_MAX_A from this file */
 
 void cc_init(cc_t *c)
 {
@@ -13,6 +15,7 @@ void cc_init(cc_t *c)
     c->last_duty[0] = c->last_duty[1] = c->last_duty[2] = 0.5f;
     c->id_f = c->iq_f = c->vd_f = c->vq_f = 0;
     c->oc_latched = false; c->ov_regen_block = false;
+    c->regen_zero_v = VBUS_REGEN_ZERO_V;
 }
 
 void cc_clear_fault(cc_t *c) { c->oc_latched = false; c->pid.integ = 0; c->piq.integ = 0; c->id_fw = 0; }
@@ -57,7 +60,7 @@ void cc_step(cc_t *c, const cc_in_t *in, cc_out_t *out)
     float id_ref = in->learn ? 30.0f : in->id_ref + c->id_fw;   /* learn current; lag cancelled in hl_finish */
     float iq_ref = in->learn ? 0.0f : in->iq_ref;
     /* per-cycle regen cut: if the bus rises (BMS opened, full pack) stop charging immediately */
-    c->ov_regen_block = in->vbus > VBUS_REGEN_ZERO_V;
+    c->ov_regen_block = in->vbus > c->regen_zero_v;
     if (c->ov_regen_block && iq_ref * (in->omega >= 0 ? 1.0f : -1.0f) < 0.0f) iq_ref = 0.0f;
     float w = in->learn ? 0.0f : in->omega;
     float vd_ff = -w * MOTOR_LS_H * i.q;
@@ -75,8 +78,8 @@ void cc_step(cc_t *c, const cc_in_t *in, cc_out_t *out)
 
     /* field weakening: push id negative while the voltage circle is saturated */
     float sat = (v.d * v.d + v.q * v.q) / (vmax * vmax);
-    if (sat > 0.97f && !in->learn) c->id_fw -= 2000.0f * TS; else c->id_fw += 1000.0f * TS;
-    if (c->id_fw < -60.0f) c->id_fw = -60.0f;
+    if (sat > FW_SAT && !in->learn) c->id_fw -= 2000.0f * TS; else c->id_fw += 1000.0f * TS;
+    if (c->id_fw < -FW_ID_MAX_A) c->id_fw = -FW_ID_MAX_A;
     if (c->id_fw > 0.0f) c->id_fw = 0.0f;
 
     svpwm_t d = foc_svpwm(foc_ipark(v, sn, cs), in->vbus, DMAX);

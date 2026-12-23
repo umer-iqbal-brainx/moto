@@ -1,6 +1,11 @@
 #include "store.h"
 #include "hw.h"
 #include "params_default.h"
+#include <stddef.h>
+
+/* pack_setting took a spare byte: the layout of data already saved in the field must not move */
+_Static_assert(offsetof(store_t, pack_setting) == offsetof(store_t, dir_confirmed) + 1 &&
+               offsetof(store_t, wheel_radius_m) == offsetof(store_t, phase_swap) + 4, "store layout changed: bump STORE_VERSION");
 
 store_t g_store;
 

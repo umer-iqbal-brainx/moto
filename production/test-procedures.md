@@ -1,6 +1,6 @@
 # Test Procedures and End-of-Line Limits
 
-Date: 2026-11-15 (Rev B limits 2026-12-09, review 3 changes 2026-12-10)
+Date: 2026-11-15 (Rev B limits 2026-12-09, review 3 changes 2026-12-10, 60 V pack 2026-12-23)
 Status: Internal draft. Limits marked [C] come from the design calculations. Every limit must be re-centred on the first 20 prototypes; set final limits at mean +- 4 sigma within the design tolerance.
 
 ## 1. Stator test (before and after impregnation)
@@ -43,10 +43,11 @@ Status: Internal draft. Limits marked [C] come from the design calculations. Eve
 | Test | Limit |
 |---|---|
 | Supply rails with 72 V on KSI | 15 V +-5 %, 5 V +-3 %, 3.3 V +-2 % |
-| Quiescent current at 72 V, PWM off | Record (expect < 60 mA). Bench supply 72 V current-limited to 0.5 A: below 43 V the regulator does not start, below 67.2 V the firmware shows F_UV (`diag` and `gate` still work in FAULT) |
+| Quiescent current at 72 V, PWM off | Record (expect < 60 mA). Bench supply 72 V current-limited to 0.5 A: below 43 V the regulator does not start, below 67.2 V the firmware shows F_UV (`diag` and `gate` still work in FAULT). These are 72 V setting values; for 60 V controllers see the pack test below |
 | Current-sensor offsets (3 channels) | `diag` command: off_u/v/w = 2010 +-200 counts (1.62 V bias; firmware limit 1810 to 2210) |
 | Current scaling | 20.0 A DC through each shunt (bench supply, FET held on by the fixture): `diag` iu_x10 / iv_x10 / iw_x10 reads 200 +-6. Also with 100 A through the adjacent phase shunt: reading of the unpowered phase changes < 2 A (ground-drop check, OI-23) |
-| Bus voltage reading | `diag` vbus_x10: +-1 % at 72.0 V and 87.6 V |
+| Bus voltage reading | `diag` vbus_x10: +-1 % at 72.0 V and 87.6 V. Controllers for a 60 V pack: also at 60.0 V |
+| Battery pack setting | New board: `pack` shows `pack=72`. At 64 V, `pack 60` replies `pack saved` and `status` shows `pack=60 pack_check=0`; key off and on, still 60. Lower the supply: F_UV (4) appears at 56.0 V +-0.6 V. At 75.5 V (+-0.5 V), key off and on: after 1 s `status` shows F_PACK and F_PARAM (18432) and `pack 60` is refused. Stay below 76.7 V: above it an overvoltage entry is saved in the fault log, which must be empty at the end of section 5. For a 72 V order, finish with `pack 72` at 75.5 V |
 | Inputs | `diag` in= bitmask: each switch input toggles its bit. thr_mv reads 800 / 2500 / 4200 within +-2 %. tfet and tmot read room temperature +-3 C |
 | Gate drive | Type `gate` (PARK or FAULT, wheel still): 50 % PWM on all legs for 3 s. Scope all 6 gates: 15 V high, 0 V low, dead time 1000 +-100 ns, no overlap; off gate stays below 2.5 V during the opposite edge |
 | Hardware overcurrent trip | During `gate`, drive each comparator node IU_CMP / IV_CMP / IW_CMP DIRECTLY (stiff source, under 10 ohm, no series resistor) to 3.0 V, then to 0.30 V: BKIN asserts and all gates go low within 3 us each time. These are about 0.26 V past the trip points (2.74 V / 0.56 V for +289 / -273 A) so tolerances cannot hide a fault [C]. Also check NO trip at 2.55 V and 0.75 V |
@@ -61,7 +62,7 @@ Status: Internal draft. Limits marked [C] come from the design calculations. Eve
 | Commissioning on reference motor | Section 5 sequence completes: learn, spin, confirm, save |
 | Run at 50 A phase, 500 rpm | Current ripple < 10 % pk-pk, no faults |
 | Peak current | 225 A phase peak on locked rotor (dyno brake) for 0.9 s: no trip. Hold the throttle: after 1.0 s +-0.1 s the current falls to 80 A and `status` shows F_STALL (512). FET NTC rise recorded |
-| Regen | 40 A regen at 600 rpm into the supply: bus stays < 90 V, battery current limited to 15 A |
+| Regen | 40 A regen at 600 rpm into the supply: bus stays < 90 V (60 V setting, supply at 66 V: < 75 V), battery current limited to 15 A |
 | Thermal | 60 A rms for 10 min at 50 C ambient: FET NTC < 85 C |
 | Insulation | 500 V DC between power terminals and case > 10 MOhm |
 
@@ -69,19 +70,22 @@ Status: Internal draft. Limits marked [C] come from the design calculations. Eve
 
 The controller ships blank: it powers up in PARK with F_PARAM (2048) set and cannot drive. This is normal.
 
-1. Wheel lifted, bike on the centre stand, key on, PARK. Type `status`: expect `state=1`, `faults=2048`.
+1. Wheel lifted, bike on the centre stand, key on, PARK. **Read the battery label first.**
+   - **72 V pack (24S):** type `status`: expect `state=1`, `faults=2048`, `pack=72`.
+   - **60 V pack (20S):** the controller first shows undervoltage (`state=4`, `faults=2052`). A freshly charged pack may not show it. Type `pack 60`, expect `pack saved`, then `status`: `state=1`, `faults=2048`, `pack=60`.
+   - If the reply says CHECK THE PACK LABEL, the voltage fits both packs. Go by the label.
 2. Type `learn`. The wheel turns slowly forward and back for about 10 s. Expect `learn ok`.
 3. Type `spin`. The wheel turns for 2 s at no more than 6 km/h.
 4. Look at the wheel:
    - It turned FORWARD (the way the bike moves): type `confirm`.
    - It turned BACKWARD: type `swap`, then repeat from step 2 (`learn`, `spin`, `confirm`).
    - **Never swap motor phase wires to fix direction.** If wires are ever changed, run the whole sequence again.
-5. Type `save`, wait for `saved`. Key off, key on, `status`: expect `state=1`, `faults=0`.
+5. Type `save`, wait for `saved`. Key off, key on, `status`: expect `state=1`, `faults=0` and the correct `pack=`.
 6. Type `faults`: the log must be empty (normal key-on and key-off do not create entries).
 
 ## 6. Vehicle test (each converted bike)
 
-1. Static checks: wheel alignment, torque plate bolts, brake function, all lights, side-stand interlock (no drive with stand down), throttle return.
+1. Static checks: `pack=` matches the battery label and the charger (72 V: 87.6 V, 60 V: 73.0 V), wheel alignment, torque plate bolts, brake function, all lights, side-stand interlock (no drive with stand down), throttle return.
 2. Wheel lifted: commission per section 5 (once per controller), then all 3 modes reach their speed limits (35 / 50 / 60 km/h on the display), reverse limited to 6 km/h.
 3. Road (closed area): brake-regen, cruise engage and cancel, park mode, emergency stop by key off.
 4. Record controller fault log (`faults`) after the test ride: must be empty.

@@ -1,0 +1,48 @@
+BATTERY PACK COMPARISON ([C] unless labelled; two riders, hot motor, firmware voltage limit)
+========================================================================================
+Same motor, controller and limits: 225 A phase, 55 A battery. Usable phase voltage 0.9 x Vbus / sqrt(3).
+                                                                 72 V (24S)  60 V (20S)
+1. Pack voltages and firmware limits, V
+   nominal_V                                                           76.8        64.0
+   full_V                                                              87.6        73.0
+   low_loaded_V                                                        72.0        60.0
+   bus_undervoltage_fw_V                                               67.2        56.0
+   undervoltage_derate_start_V                                         70.0        58.3
+   regen_taper_start_V                                                 86.0        71.7
+   regen_zero_V                                                        89.5        74.6
+   bus_overvoltage_fw_V                                                92.0        76.7
+2. Low pack under load (3.0 V per cell)
+   Phase voltage before field weakening starts, V                      36.8        30.7
+   Phase voltage needed at 60 km/h without field weakening, V          33.1        33.1
+   Highest flat speed without field weakening, km/h                    66.5        55.8
+   Highest flat speed, speed limiter ignored, km/h                     69.1        63.4
+   Cruise 60 km/h: field-weakening current, A                           0.0       -33.4
+   Cruise 60 km/h, cold motor: field-weakening current, A               0.0       -61.9
+   Cruise 60 km/h: phase current, A peak                               52.0        61.8
+   Cruise 60 km/h: battery current, A                                  38.5        46.9
+   Cruise 60 km/h: battery power, W                                    2772        2813
+   Cruise 60 km/h: steady winding temperature in 50 C air, C          108.5       119.0
+   10 % grade at 30 km/h: battery current needed, A                    47.1        56.6
+   10 % grade: highest speed, km/h                                     34.5        29.2
+   Most battery power at the current limit, W                          3960        3300
+3. Nominal voltage (3.2 V per cell)
+   Phase voltage before field weakening starts, V                      39.3        32.8
+   Phase voltage needed at 60 km/h without field weakening, V          33.1        33.1
+   Highest flat speed without field weakening, km/h                    70.7        59.4
+   Highest flat speed, speed limiter ignored, km/h                     70.9        65.4
+   Cruise 60 km/h: field-weakening current, A                           0.0        -4.6
+   Cruise 60 km/h, cold motor: field-weakening current, A               0.0       -33.4
+   Cruise 60 km/h: phase current, A peak                               52.0        52.2
+   Cruise 60 km/h: battery current, A                                  36.1        43.3
+   Cruise 60 km/h: battery power, W                                    2772        2773
+   Cruise 60 km/h: steady winding temperature in 50 C air, C          108.5       108.7
+   10 % grade at 30 km/h: battery current needed, A                    44.2        53.0
+   10 % grade: highest speed, km/h                                     36.5        31.0
+   Most battery power at the current limit, W                          4224        3520
+4. Other
+   Usable energy at 30 Ah, Wh                                          2074        1728
+   Range at 60 km/h two up, km                                           44          37
+   BMS continuous rating (1.4 x low-pack cruise, next 10 A), A           60          70
+   Speed where back-EMF equals the full pack, hot motor, km/h            95          79
+   Speed where back-EMF equals the full pack, cold motor, km/h           88          74
+   Above that speed (downhill only) the FET diodes charge the pack and the firmware cannot stop it.

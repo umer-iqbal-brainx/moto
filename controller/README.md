@@ -9,7 +9,8 @@ Status: Internal draft. **Schematic passes KiCad ERC (0 errors, 0 warnings). Sta
 
 | Item | Value |
 |---|---|
-| Battery | 24S LiFePO4, 67 to 87.6 V (absolute max 96 V, hardware trip) |
+| Battery (default) | 72 V: 24S LiFePO4, 67.2 to 87.6 V (absolute max 96 V, hardware trip) |
+| Battery (option) | 60 V: 20S LiFePO4, 56.0 to 73.0 V. Same board, chosen by a saved setting (section 1.1) |
 | Battery current | 55 A max (sport), 42 A (normal), 30 A (eco); regen 15 A |
 | Phase current | 225 A peak (159 A rms) for 60 s; 118 A peak (83 A rms) for 18 min; 52 A peak continuous |
 | Control | Field-oriented control, hall sensors, 16 kHz centre-aligned PWM, 1.0 us dead time |
@@ -17,6 +18,36 @@ Status: Internal draft. **Schematic passes KiCad ERC (0 errors, 0 warnings). Sta
 | Protection | Hardware OC (+289 / -273 A, all phases, both directions; 1 us filtered copy of each current signal) and bus OV (96 V) on comparators straight to the timer break input. Firmware: phase and battery current limits, OV/UV, FET and motor temperature derate, motor thermal model, stall limit, throttle fault, hall fault, watchdog |
 | Efficiency | about 99 % at cruise [C] |
 | Enclosure | Finned 6063 aluminum extrusion 260 x 225 x 72 mm (272 x 225 x 87 over fins and glands), IP65 with glands |
+
+### 1.1 Battery pack setting
+
+One firmware supports both packs. New controllers, and controllers updated from older firmware, start as 72 V.
+
+| Firmware limit | Per cell | 72 V (24S) | 60 V (20S) |
+|---|---|---|---|
+| Undervoltage stop | 2.80 V | 67.2 V | 56.0 V |
+| Undervoltage derate starts | 2.917 V | 70.0 V | 58.3 V |
+| Regen starts to fade | 3.583 V | 86.0 V | 71.7 V |
+| Regen off | 3.729 V | 89.5 V | 74.6 V |
+| Overvoltage stop | 3.833 V | 92.0 V | 76.7 V |
+
+- **Set it** on the config port: `pack 60` or `pack 72`. The command saves at once. `pack` or `status` shows the setting.
+- **When:** at standstill in PARK. It is also accepted in FAULT when bus voltage is the only fault, because a 60 V pack on a new controller shows undervoltage.
+- **Not guessed:** between 67.2 V and 74.6 V the pack could be a nearly full 60 V or a nearly empty 72 V. The command then warns you to check the pack label (`pack_check=1`). A wrong setting in this range is not detected, and only the BMS protects the pack (OI-37).
+- **Refused:** a pack that cannot give the measured voltage.
+- **Drive blocked (F_PACK, 16384):** the saved value is unknown, or the bus is above 74.6 V at rest on the 60 V setting.
+- **The 96 V hardware trip protects the board, not a 60 V pack** (4.8 V per cell). That pack relies on the firmware limits and its BMS (OI-37).
+- **Other cell counts** (for example 19S): change `CELLS_SERIES_60V` in `calc/params.py`, then run `calc/pack_performance.py`, `calc/phase5_controller.py` and `make -C firmware params`. A controller saved with the old count then blocks drive until the pack is chosen again.
+
+**No schematic change is needed for 60 V** (`calc/out/phase5_report.txt` section 6):
+
+| Check at 60 V | Result |
+|---|---|
+| 15 V supply | Starts by 45.6 V and runs down to 42.4 V (worst case), at least 10 V below the 56 V cutoff. Gate drive stays at 15 V |
+| Voltage reading | 27 mV per count. The 2.3 V derate band is 84 counts |
+| MOSFETs | Within 3 C of the 72 V case; hottest 112 C (limit 135 C) |
+| Capacitor ripple | 97 A rms at peak torque (72 V: 93 A), 1.69x inside the listed rating for 60 s |
+| Connect inrush | Lower: 1.6 J against 2.3 J |
 
 ## 2. Architecture
 

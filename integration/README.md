@@ -47,6 +47,32 @@ Reuse the stock CD 70 brake panel, shoes, cam lever, rod and pedal. The panel si
 | Protection | IP65 box or better. Drain hole at the lowest point. Mount the pack above the swingarm pivot height so it does not sit in standing water |
 | Weight | About 22 to 25 kg with box, so the bike's centre of gravity stays close to stock |
 
+### 4.1 60 V pack option
+
+The same motor and controller also run on a 60 V pack. **Assumption: "60 V" means 20S LiFePO4** (64 V nominal, 73 V full), the usual type on sale. 19S packs exist, so confirm the cell count with the supplier (OI-36).
+
+| Item | 72 V (default) | 60 V |
+|---|---|---|
+| Pack | 24S, 30 to 32 Ah, about 2.3 kWh | 20S, 30 to 32 Ah, about 1.9 kWh |
+| Charger | 87.6 V LiFePO4 | **73.0 V LiFePO4. Never use the 87.6 V charger** |
+| BMS | 60 A continuous, 90 A for 10 s | **70 A continuous**, 90 A for 10 s, for 20 cells |
+| BMS charge limit, pre-charge, temperature cut-off | As above | Same |
+| Main fuse and 10 mm2 battery cable | 80 A | Same: the controller limit stays 55 A |
+| DC-DC (40 to 120 V input), key and DC-DC fuses | As section 6 | Same |
+| Controller setting | None (default) | **`pack 60` before the first ride** |
+
+| Two riders, calculated | 72 V | 60 V |
+|---|---|---|
+| Top speed, flat | 60 km/h (limiter) | 60 km/h (limiter) |
+| Speed on a 10 % grade | 34 km/h | 29 km/h |
+| Battery current at 60 km/h, low pack | 39 A | 47 A |
+| Most battery power | 4.0 kW | 3.3 kW |
+| 0 to 40 km/h | 8.4 s | 9.8 s |
+| Range at 60 km/h, 30 Ah | 44 km | 37 km |
+
+- **Use different charger plugs for the two packs, and label the bike and the pack** with the pack voltage.
+- **Set the pack again if you change between 60 V and 72 V.** A freshly charged 60 V pack on the 72 V setting can run without a fault, and regen could then overcharge it. A nearly empty 72 V pack on the 60 V setting can be drained too far (56 V, 2.33 V per cell). Only the BMS would stop either one (OI-37).
+
 ## 5. Controller
 
 The enclosure is 260 x 225 x 72 mm (body; 272 x 225 x 87 over fins and glands). Mount it under the seat or behind the left side cover, fins vertical and in airflow, away from rain splash from the rear wheel. Fit M16 cable glands on the power end. Main harness and sensor connectors go on the other end, pointing down so water drains off.

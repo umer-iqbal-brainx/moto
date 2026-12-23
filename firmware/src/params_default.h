@@ -29,6 +29,16 @@
 #define VBUS_REGEN_ZERO_V       89.5f
 #define VBUS_UV_V               67.2f
 #define VBUS_UV_DERATE_V        70.0f
+
+/* ---- battery packs (LiFePO4 cells in series). VBUS_* above = 72 V pack, the default; VBUS60_* = 60 V pack ---- */
+#define PACK60_SERIES           20u
+#define VBUS60_OV_FW_V          76.7f
+#define VBUS60_REGEN_TAPER_V    71.7f
+#define VBUS60_REGEN_ZERO_V     74.6f
+#define VBUS60_UV_V             56.0f
+#define VBUS60_UV_DERATE_V      58.3f
+
+/* ---- temperature, throttle and speed limits ---- */
 #define FET_T_DERATE_C          85.0f
 #define FET_T_CUT_C             105.0f
 #define MOTOR_T_DERATE_C        125.0f

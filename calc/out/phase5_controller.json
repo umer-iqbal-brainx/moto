@@ -62,6 +62,58 @@
     ],
     "throttle_off_V": 1.0
   },
+  "packs": {
+    "72V": {
+      "series": 24,
+      "nominal_V": 76.8,
+      "full_V": 87.6,
+      "low_loaded_V": 72.0,
+      "bus_undervoltage_fw_V": 67.2,
+      "undervoltage_derate_start_V": 70.0,
+      "regen_taper_start_V": 86.0,
+      "regen_zero_V": 89.5,
+      "bus_overvoltage_fw_V": 92.0
+    },
+    "60V": {
+      "series": 20,
+      "nominal_V": 64.0,
+      "full_V": 73.0,
+      "low_loaded_V": 60.0,
+      "bus_undervoltage_fw_V": 56.0,
+      "undervoltage_derate_start_V": 58.3,
+      "regen_taper_start_V": 71.7,
+      "regen_zero_V": 74.6,
+      "bus_overvoltage_fw_V": 76.7
+    }
+  },
+  "check_60V": {
+    "cases": {
+      "Cruise 60 km/h two up": {
+        "p_total_W": 26.7,
+        "Tj": 68.1,
+        "ripple_A": 21.3
+      },
+      "10 % grade 30 km/h two up": {
+        "p_total_W": 65.2,
+        "Tj": 93.4,
+        "ripple_A": 52.6
+      },
+      "Peak torque": {
+        "p_total_W": 175.2,
+        "Tj": 112.3,
+        "ripple_A": 97.4
+      },
+      "Peak torque at standstill (stall)": {
+        "p_total_W": 484.0,
+        "Tj": 112.3,
+        "ripple_A": 65.2
+      }
+    },
+    "reg_start_V": 45.6,
+    "reg_stop_V": 42.4,
+    "fb_ripple_mV": 23.4,
+    "vbus_lsb_V": 0.0275
+  },
   "eta_ctrl_cruise": 0.9892324901478289,
   "temps": {
     "3_Cruise 60 km/h two up": {

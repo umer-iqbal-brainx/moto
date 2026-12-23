@@ -7,6 +7,8 @@
 #include "../src/hall.h"
 #include "../src/vehicle.h"
 #include "../src/ntc.h"
+#include "../src/pack.h"
+#include "../src/ctrl.h"
 #include "../src/params_default.h"
 
 static int fails = 0, checks = 0;
@@ -328,8 +330,112 @@ static void test_vehicle(void)
     CHECK(o.state == ST_LOCK && o.lock_zero_vector && !o.pwm_enable, "anti-theft lock");
 }
 
+/* ---------------- battery packs: the same limits test on both, then the setting itself */
+static void ready(vehicle_t *v, veh_in_t *in, veh_out_t *o, const pack_t *p, float vbus)
+{
+    vehicle_init(v); vehicle_set_pack(v, p);
+    *in = base_in(); in->vbus = vbus;
+    run(v, in, o, 0.5f); press_park(v, in, o);
+}
+
+static void test_pack_limits(const pack_t *p, float nominal)
+{
+    vehicle_t v; veh_in_t in; veh_out_t o;
+    const int n = p->name_v;
+
+    ready(&v, &in, &o, p, nominal);
+    CHECK(o.state == ST_READY && o.faults == 0, "%d V pack: arms at %.1f V (state %d faults 0x%x)", n, nominal, o.state, o.faults);
+
+    /* undervoltage: runs just above the cutoff, stops just below, half torque in the middle of the derate band */
+    in.throttle_v = THR_FULL_V; in.speed_kmh = 10;
+    in.vbus = p->uv_derate_v + 0.1f; run(&v, &in, &o, 1.0f);
+    CHECK(fabsf(o.iq_ref - PHASE_I_MAX_A) < 1.0f, "%d V pack: full torque above the derate start: %f", n, o.iq_ref);
+    in.vbus = 0.5f * (p->uv_v + p->uv_derate_v); run(&v, &in, &o, 1.0f);
+    CHECK(fabsf(o.iq_ref - 0.5f * PHASE_I_MAX_A) < 2.0f, "%d V pack: half torque in mid derate: %f", n, o.iq_ref);
+    in.vbus = p->uv_v + 0.05f; run(&v, &in, &o, 0.5f);
+    CHECK(!(o.faults & F_UV), "%d V pack: no UV just above the cutoff", n);
+    in.vbus = p->uv_v - 0.05f; run(&v, &in, &o, 0.01f);
+    CHECK((o.faults & F_UV) && !o.pwm_enable, "%d V pack: UV stops drive just below the cutoff", n);
+
+    /* regen: full below the taper, half in the middle, zero at the end */
+    ready(&v, &in, &o, p, nominal);
+    in.brake = true; in.speed_kmh = 30;
+    in.vbus = p->regen_taper_v - 0.1f; run(&v, &in, &o, 0.5f);
+    CHECK(fabsf(o.iq_ref + REGEN_IQ_MAX_A) < 0.5f, "%d V pack: full regen below the taper: %f", n, o.iq_ref);
+    in.vbus = 0.5f * (p->regen_taper_v + p->regen_zero_v); run(&v, &in, &o, 0.5f);
+    CHECK(fabsf(o.iq_ref + 0.5f * REGEN_IQ_MAX_A) < 0.5f, "%d V pack: half regen in mid taper: %f", n, o.iq_ref);
+    in.vbus = p->regen_zero_v; run(&v, &in, &o, 0.5f);
+    CHECK(fabsf(o.iq_ref) < 0.1f, "%d V pack: no regen at the zero voltage: %f", n, o.iq_ref);
+
+    /* overvoltage stop: latched, released 2 V lower */
+    in.brake = false; in.vbus = p->ov_v - 0.05f; run(&v, &in, &o, 0.05f);
+    CHECK(!(o.faults & F_OV), "%d V pack: no OV just below the stop", n);
+    in.vbus = p->ov_v + 0.05f; run(&v, &in, &o, 0.01f);
+    CHECK((o.faults & F_OV) && !o.pwm_enable, "%d V pack: OV stops drive", n);
+    in.speed_kmh = 0; in.vbus = p->ov_v - 1.9f; run(&v, &in, &o, 3.0f);
+    CHECK(o.faults & F_OV, "%d V pack: OV held until 2 V below the stop", n);
+    in.vbus = nominal; run(&v, &in, &o, 2.5f);
+    CHECK(!(o.faults & F_OV), "%d V pack: OV clears", n);
+
+    /* per-cycle regen cut in the 16 kHz loop */
+    cc_t c; cc_out_t co; cc_init(&c); c.regen_zero_v = p->regen_zero_v;
+    cc_in_t ci; memset(&ci, 0, sizeof ci); ci.enable = true; ci.omega = 500.0f; ci.iq_ref = -40.0f;
+    ci.vbus = p->regen_zero_v - 0.1f; cc_step(&c, &ci, &co); CHECK(!c.ov_regen_block, "%d V pack: loop allows regen", n);
+    ci.vbus = p->regen_zero_v + 0.1f; cc_step(&c, &ci, &co); CHECK(c.ov_regen_block, "%d V pack: loop cuts regen", n);
+
+    /* order of the limits, and all of them inside the 96 V hardware trip */
+    CHECK(p->uv_v < p->uv_derate_v && p->uv_derate_v < p->regen_taper_v && p->regen_taper_v < p->regen_zero_v &&
+          p->regen_zero_v < p->ov_v && p->ov_v < 96.0f, "%d V pack: limits in order", n);
+}
+
+static void test_pack_setting(void)
+{
+    const pack_t *p72 = pack_from_name(72), *p60 = pack_from_name(60);
+    CHECK(p72 && p60 && p72 == pack_default() && p72 == pack_from_setting(0), "72 V is the default and is stored as 0");
+    CHECK(p72->uv_v == 67.2f && p72->uv_derate_v == 70.0f && p72->regen_taper_v == 86.0f && p72->regen_zero_v == 89.5f &&
+          p72->ov_v == 92.0f, "72 V limits are the Rev B values");
+    CHECK(p60 == pack_from_setting(PACK60_SERIES), "60 V is stored as its series count");
+    int known = 0;
+    for (int i = 0; i < 256; i++) known += pack_from_setting((uint8_t)i) != NULL;
+    CHECK(known == 2, "every other stored value is unknown (%d known)", known);
+    CHECK(!pack_from_name(0) && !pack_from_name(6) && !pack_from_name(48), "only 60 and 72 can be chosen");
+
+    /* voltage check */
+    CHECK(pack_check(p72, 78.0f) == PACK_FITS && pack_check(p60, 78.0f) == PACK_IMPOSSIBLE, "78 V is a 72 V pack");
+    CHECK(pack_check(p60, 64.0f) == PACK_FITS && pack_check(p72, 64.0f) == PACK_IMPOSSIBLE, "64 V is a 60 V pack");
+    CHECK(pack_check(p60, 71.0f) == PACK_FITS_BOTH && pack_check(p72, 71.0f) == PACK_FITS_BOTH, "71 V can be either pack");
+    CHECK(pack_check(p60, 40.0f) == PACK_IMPOSSIBLE && pack_check(p72, 95.0f) == PACK_IMPOSSIBLE, "outside both packs");
+
+    vehicle_t v; veh_in_t in; veh_out_t o;
+    /* unknown setting: never drives, stays in PARK so the CLI can fix it */
+    ready(&v, &in, &o, NULL, 78.0f);
+    in.throttle_v = THR_FULL_V; run(&v, &in, &o, 0.5f);
+    CHECK(o.state == ST_PARK && !o.pwm_enable && o.iq_ref == 0.0f && (o.faults & F_PACK) && (o.faults & F_PARAM),
+          "unknown pack blocks drive (state %d faults 0x%x)", o.state, o.faults);
+    in.throttle_v = 0.85f; vehicle_set_pack(&v, p72); run(&v, &in, &o, 0.1f); press_park(&v, &in, &o);
+    CHECK(o.state == ST_READY && o.faults == 0, "choosing a pack clears it");
+
+    /* 24S pack on the 60 V setting: below its OV stop, only the mismatch check can see it. Held even if the bus drops */
+    ready(&v, &in, &o, p60, 75.5f);
+    run(&v, &in, &o, 0.6f); in.vbus = 72.0f; run(&v, &in, &o, 0.5f); press_park(&v, &in, &o);
+    CHECK((o.faults & F_PACK) && o.state == ST_PARK && !o.pwm_enable, "bus too high for the 60 V setting blocks drive (0x%x)", o.faults);
+    /* park pressed after INIT (0.3 s) but before the check has run its 0.5 s: must not arm */
+    vehicle_init(&v); vehicle_set_pack(&v, p60); in = base_in(); in.vbus = 75.5f;
+    run(&v, &in, &o, 0.32f); press_park(&v, &in, &o);
+    CHECK(o.state == ST_PARK && !o.pwm_enable, "early park press does not beat the mismatch check (state %d)", o.state);
+    ready(&v, &in, &o, p60, 73.7f);   /* full 20S pack read 1 % high */
+    CHECK(o.state == ST_READY && !(o.faults & F_PACK), "a full 60 V pack is accepted");
+    /* regen overshoot while riding is not a wrong pack */
+    in.speed_kmh = 40; in.vbus = 75.5f; run(&v, &in, &o, 2.0f);
+    CHECK(!(o.faults & F_PACK) && o.state == ST_READY, "high bus while riding is not a mismatch (0x%x)", o.faults);
+    /* a 60 V pack on the 72 V setting stops on undervoltage, as before */
+    ready(&v, &in, &o, p72, 64.0f);
+    CHECK((o.faults & F_UV) && !(o.faults & F_PACK) && !o.pwm_enable, "60 V pack on the 72 V setting: UV (0x%x)", o.faults);
+}
+
 int main(void)
 {
+    test_pack_limits(pack_default(), 78.0f); test_pack_limits(pack_from_name(60), 65.0f); test_pack_setting();
     test_sincos(); test_atan2(); test_transforms(); test_svpwm(); test_pi(); test_hall(); test_vehicle();
     printf("%d checks, %d failures\n", checks, fails);
     return fails ? 1 : 0;

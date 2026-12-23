@@ -10,7 +10,7 @@ A design for a 72 V hub motor and controller to convert a Honda CD 70 (Pakistan)
 |---|---|
 | Motor | Rear 17 inch integrated cast-wheel hub motor, 36/32, stator 244 mm, N38UH, 1500 W nameplate, **2.5 kW continuous, 169 Nm peak (FEA, 225 A)** |
 | Speed / climb | 60 km/h (firmware limit); 15 % hill start with two riders |
-| Battery | 24S LiFePO4 30 Ah (bought complete), 60 A BMS |
+| Battery | 72 V: 24S LiFePO4 30 Ah (bought complete), 60 A BMS. Option: 60 V, 20S, 70 A BMS, chosen by a controller setting (`integration/README.md` section 4.1) |
 | Controller | 72 V, 55 A battery / 225 A phase, sine-wave FOC, STM32G431, 24 x 150 V MOSFETs |
 | Frame | New swingarm rear (stock pivot tube and shock brackets re-used), 154 mm dropouts |
 | Brake | Stock CD 70 rear drum, shoes, rod and pedal |
@@ -27,7 +27,7 @@ A design for a 72 V hub motor and controller to convert a Honda CD 70 (Pakistan)
 | Folder | Content |
 |---|---|
 | `docs/` | Phase reports 0 to 10, assumptions, open issues, measurement list |
-| `calc/` | Python calculations (`phase1` vehicle, `phase2` motor EM, `phase3` thermal/mechanical, `phase5` controller), `params.py` inputs, `out/` results, `fea/` FEMM script |
+| `calc/` | Python calculations (`phase1` vehicle, `phase2` motor EM, `phase3` thermal/mechanical, `pack_performance` 72 V and 60 V packs, `phase5` controller), `params.py` inputs, `out/` results, `fea/` FEMM script |
 | `motor/` | Build package, winding procedure, `cad/` generator plus STEP / DXF / PNG outputs |
 | `controller/` | Controller README with layout rules, `kicad/` schematic generator, schematic, symbols, BOM, netlist checker |
 | `firmware/` | STM32G431 firmware source, host unit tests, Makefile, linker script, vendor headers |
@@ -37,7 +37,7 @@ A design for a 72 V hub motor and controller to convert a Honda CD 70 (Pakistan)
 ## Regenerating everything
 
 ```bash
-cd calc && ../.venv/bin/python phase1_vehicle.py && ../.venv/bin/python phase2_motor_em.py && ../.venv/bin/python phase3_thermal_mech.py && ../.venv/bin/python phase5_controller.py
+cd calc && ../.venv/bin/python phase1_vehicle.py && ../.venv/bin/python phase2_motor_em.py && ../.venv/bin/python phase3_thermal_mech.py && ../.venv/bin/python pack_performance.py && ../.venv/bin/python phase5_controller.py
 ```
 
 ```bash

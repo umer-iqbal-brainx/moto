@@ -72,6 +72,15 @@ V_CELL_NOM = (3.2, "[S] LFP nominal")
 V_CELL_FULL = (3.65, "[S] LFP charge voltage")
 V_CELL_LOW_LOADED = (3.0, "[A] cell voltage under load near 15 percent SoC")
 V_CELL_CUTOFF = (2.8, "[A] controller low-voltage cutoff per cell")
+# Per-cell controller limits. At 24S they give the Rev B values 70.0 / 86.0 / 89.5 / 92.0 V.
+V_CELL_UV_DERATE = (2.917, "[A] undervoltage derate starts")
+V_CELL_REGEN_TAPER = (3.583, "[A] regen starts to fade")
+V_CELL_REGEN_ZERO = (3.729, "[A] regen fully off (0.08 V above the charge voltage)")
+V_CELL_OV = (3.833, "[A] firmware overvoltage stop")
+# Second supported pack, chosen by a saved controller setting. "60 V" LFP is sold mostly as 20S with a 73 V charger;
+# 19S (60.8 V nominal) also exists. For another count change this one number, then rerun pack_performance.py,
+# phase5_controller.py and gen_params.py.
+CELLS_SERIES_60V = (20, "[A] 60 V pack = 20S LiFePO4 (64 V nominal, 73 V full)")
 PACK_AH = (30.0, "[D] 30 to 32 Ah, lower value used")
 PACK_USABLE = (0.90, "[A] usable fraction of rated capacity")
 PACK_R_OHM = (0.075, "[A] pack plus BMS plus wiring resistance")
@@ -82,6 +91,9 @@ ETA_MOTOR_PEAK = (0.80, "[A] at peak torque")
 ETA_CTRL = (0.97, "[A]")
 AUX_LOAD_W = (35.0, "[A] lights, horn, display, DC-DC losses")
 
+# ---------------- Controller limits ----------------
+PHASE_LIMIT_A = (225.0, "[D] firmware phase current limit, A peak (review: FEA saturation)")
+
 # ---------------- Controller voltage use ----------------
 SVPWM_MOD_MAX = (0.95, "[A] usable fraction of Vdc/sqrt(3)")
 
@@ -89,3 +101,17 @@ SVPWM_MOD_MAX = (0.95, "[A] usable fraction of Vdc/sqrt(3)")
 def v(x):
     """Return the numeric value of a (value, label) tuple."""
     return x[0] if isinstance(x, tuple) else x
+
+
+def pack_limits(n):
+    """Pack voltages and the five controller limits for n LiFePO4 cells in series, from the cell voltages."""
+    return {
+        "series": n,
+        "nominal_V": round(n * v(V_CELL_NOM), 1), "full_V": round(n * v(V_CELL_FULL), 1),
+        "low_loaded_V": round(n * v(V_CELL_LOW_LOADED), 1),
+        "bus_undervoltage_fw_V": round(n * v(V_CELL_CUTOFF), 1),
+        "undervoltage_derate_start_V": round(n * v(V_CELL_UV_DERATE), 1),
+        "regen_taper_start_V": round(n * v(V_CELL_REGEN_TAPER), 1),
+        "regen_zero_V": round(n * v(V_CELL_REGEN_ZERO), 1),
+        "bus_overvoltage_fw_V": round(n * v(V_CELL_OV), 1),
+    }

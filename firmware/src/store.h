@@ -21,7 +21,8 @@ typedef struct {
     hall_cal_t hall;
     uint8_t  phase_swap;          /* 1: firmware swaps V and W (set by hall learn) */
     uint8_t  dir_confirmed;       /* 1: forward direction confirmed by the "spin" test */
-    uint8_t  pad[2];
+    uint8_t  pack_setting;        /* battery pack, see pack.h. 0 = 72 V: this byte was zero padding before, so old data still loads */
+    uint8_t  pad;
     float    wheel_radius_m;
     uint32_t fault_head;
     fault_rec_t log[FAULT_LOG_N];

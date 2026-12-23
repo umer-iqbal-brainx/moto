@@ -31,6 +31,13 @@ The bank (10 x 10 uF film at 8.5 A each, plus 6 x 330 uF 160 V electrolytic) is 
 
 Current sensing: 0.5 mOhm shunts with gain about 15.5 give ±213 A full scale. The hardware trip is at 200 A.
 
+### 60 V pack (added 2026-12-23)
+
+The same board runs a 20S (60 V) pack. No part or schematic change is needed.
+- Limits for both packs come from the cell voltages in `calc/params.py` (`pack_limits`).
+- `calc/pack_performance.py` compares the two packs. `calc/phase5_controller.py` section 6 checks the hardware at 60 V.
+- Results are in `controller/README.md` section 1.1.
+
 ## 2. Schematic
 
 Generated from `controller/kicad/gen_schematic.py` (single sheet, net labels on pin ends):
